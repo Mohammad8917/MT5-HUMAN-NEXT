@@ -76,7 +76,7 @@ Where a repository port's exact owner is not yet established, this document mark
 
 - **Semantic owner:** `feature/windows-platform` for OS display geometry and primitive capability semantics.
 - **Consumers:** `feature/chart-engine` for display geometry metadata; `feature/mt5-interaction` for explicitly authorized input primitives.
-- **Minimum information:** display bounds, scaling/DPI context, coordinate-space identity, and the status of narrowly scoped desktop capabilities. Exact units and coordinate conventions must be selected and documented in PH-01.
+- **Minimum information:** display bounds, scaling/DPI context, coordinate-space identity, and the availability/constraints of narrowly scoped desktop capability identifiers and bounded input primitives. This contract carries no human-approval state or Interaction policy authority. Exact primitive set, units and coordinate conventions must be selected and documented in PH-01.
 - **Invariants:** coordinate spaces must be named and never implicitly mixed; a display geometry change invalidates dependent transforms; consumers must not receive unrestricted native handles or unrestricted input authority.
 - **Failure outcomes:** geometry unavailable, scaling unknown, display changed, capability unavailable, focus lost, or input primitive failed.
 - **State/lifecycle:** Windows Platform owns native display/session resources; Interaction owns authorization and action sequencing.
