@@ -1,0 +1,68 @@
+name: Engineering Constitution Gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: constitution-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  constitution-preflight:
+    name: Constitution preflight (40 sections)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the exact pull request revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Verify the complete constitution and required acknowledgement
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          document = Path("docs/ENGINEERING_CONSTITUTION_2026.md")
+          if not document.is_file():
+              sys.exit("FAIL: canonical 40-section constitution is missing.")
+
+          content = document.read_text(encoding="utf-8")
+          sections = [
+              int(match.group(1))
+              for match in re.finditer(r"^##\s+(\d+)\.\s+", content, re.MULTILINE)
+          ]
+          expected = list(range(1, 41))
+          if sections != expected:
+              sys.exit(
+                  "FAIL: constitution must contain exactly the sequential "
+                  "numbered sections 1 through 40; found: "
+                  + repr(sections)
+              )
+
+          body = os.environ.get("PR_BODY") or ""
+          required = (
+              "- [x] I have read and checked all 40 sections of "
+              + chr(96) + "docs/ENGINEERING_CONSTITUTION_2026.md" + chr(96)
+              + " and verified this change against the applicable requirements."
+          )
+          if required not in body:
+              sys.exit(
+                  "FAIL: PR description must contain the exact checked "
+                  "constitution acknowledgement. A checked box is a required "
+                  "human attestation; CI cannot prove that a person actually read it."
+              )
+
+          print("PASS: canonical constitution contains sections 1–40 in order.")
+          print("PASS: required PR constitution acknowledgement is present.")
+          PY
