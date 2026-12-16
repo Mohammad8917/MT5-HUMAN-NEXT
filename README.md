@@ -94,9 +94,9 @@ This repository is currently at the **documentation and planning stage**.
 - Release/package: **not available**.
 - Independent product evaluation: **not yet performed**.
 
-The first execution phase is PH-00: re-audit the source repository and its exact current revision, establish a reproducible baseline, reconcile source evidence with requirements, and record gaps before authorizing code transfer or implementation.
+The first execution phase is PH-00: establish this repository's own immutable baseline, finalize product requirements and capability IDs, inventory its own dependencies and workflows, define the target-environment evidence plan, and record all unknowns before implementation.
 
-Do not interpret passing tests in a separate source repository, historical branches, or documentation checks as proof that this destination repository implements the product.
+MT5-HUMAN-NEXT is a greenfield product. No legacy codebase, historical test result, inherited architecture, or documentation-only check is accepted as evidence that this repository implements a capability.
 
 ## Roadmap
 
@@ -104,7 +104,7 @@ The implementation roadmap is dependency-ordered and checkpoint-gated:
 
 | Phase | Focus |
 |---|---|
-| PH-00 | Source audit and verified baseline |
+| PH-00 | Independent project baseline and requirements freeze |
 | PH-01 | Requirements, capability map, acceptance criteria, threat model, test strategy |
 | PH-02 | Build system, quality tooling, reproducible CI |
 | PH-03 | Domain contracts, ports, composition root, architecture boundaries |
