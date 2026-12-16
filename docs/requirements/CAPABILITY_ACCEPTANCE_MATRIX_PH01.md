@@ -4,7 +4,7 @@
 **Phase:** PH-01 — requirements-to-verification specification  
 **Date:** 2026-12-16  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
-**Working branch:** `docs/engineering-constitution-2026`  
+**Working branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Inputs:** PH-00 capability register, Engineering Constitution 2026, System Architecture Map 2026, Cross-Workstream Contracts and Dependency Design 2026.
 
 > This document defines what must be proven before a capability can be accepted. It does not claim that any capability is implemented, that tests already exist, or that a target environment has passed. A test design, mock, simulation, screenshot, or green CI job proves only the scope it actually exercises.
@@ -24,18 +24,21 @@ Every acceptance claim MUST identify:
 
 A result without enough provenance to reproduce or independently inspect it is **NOT EVIDENCE**.
 
-### 1.2 Status vocabulary
+### 1.2 Acceptance-evidence status vocabulary
 
 | Status | Meaning |
 |---|---|
-| PASS | All required assertions for the stated scope passed with inspectable evidence. |
+| PASS | All required assertions for the stated scope passed with inspectable, reproducible evidence. |
 | FAIL | A required assertion failed. |
-| BLOCKED | The test could not be run because a prerequisite, target, permission, or evidence source is unavailable. |
-| OPEN | Acceptance definition or required evidence is not yet complete. |
+| BLOCKED | The test could not be run because a specific prerequisite, target, permission, or evidence source is unavailable. |
+| OPEN | The acceptance definition or required evidence criteria are not yet complete. |
+| NOT PROVEN | Available evidence is absent, stale, mismatched to the claimed SHA/environment, non-reproducible, or does not exercise the claim. It is not equivalent to BLOCKED or OPEN. |
 | NOT APPLICABLE | Allowed only with a written scope rationale and approval; never used to hide a failed or inconvenient test. |
 | DEFERRED | Explicitly assigned to a later approved phase; not counted as current-phase PASS. |
 
-No aggregate percentage may convert FAIL, BLOCKED, OPEN, or DEFERRED into PASS. A capability is accepted only when all mandatory gates for its declared release scope are PASS.
+`NOT STARTED` and `IN PROGRESS` are work-lifecycle statuses, not acceptance-test verdicts; they are defined in the PH-00 capability register. Do not silently convert one status into another. In particular, missing or weak evidence is `NOT PROVEN`, a test prevented by a known prerequisite is `BLOCKED`, and an incomplete acceptance definition is `OPEN`.
+
+No aggregate percentage may convert `FAIL`, `BLOCKED`, `OPEN`, `NOT PROVEN`, or `DEFERRED` into `PASS`. A capability is accepted only when all mandatory gates for its declared release scope are `PASS`.
 
 ### 1.3 Test layers — no substitution
 
