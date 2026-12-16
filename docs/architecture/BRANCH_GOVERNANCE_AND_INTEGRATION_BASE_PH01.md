@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED — NOT ENFORCED  
 **Scope:** Git collaboration, branch lifecycle, pull-request flow, and controlled integration for the ten declared workstreams.  
-**Working branch:** `docs/engineering-constitution-2026`  
+**Working branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Decision authority:** Repository owner approval is required before this proposal is treated as an approved operating policy.
 
 ## 1. Purpose and non-goals
@@ -15,7 +15,7 @@ A branch is a collaboration and change-isolation mechanism. It is not automatica
 
 ## 2. Verified repository snapshot
 
-The following facts were read from GitHub during this audit on 2026-12-16:
+The following table is the original audit snapshot captured earlier on 2026-12-16. It is retained as historical evidence and must not be interpreted as the current live-ref state:
 
 | Ref | Observed HEAD | Relation |
 |---|---|---|
@@ -24,7 +24,7 @@ The following facts were read from GitHub during this audit on 2026-12-16:
 | `docs/engineering-constitution-2026` | `7f29fb336a461392d49bfa67ba8ff4499f54ab09` | 49 commits ahead of main; 31 ahead of development, 0 behind |
 | All ten `feature/*` refs | `b540987df9456c90ce67d9980f252d338f0a8126` | Same starting commit as development |
 
-**Snapshot validity:** The SHA and ahead/behind values in the table above are the original audit snapshot, not live branch tips. The current live-ref revalidation is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1. That inventory records the documentation-branch HEAD `884e691d197426f7496b8d3cf2b22756055469d0` immediately before the inventory amendment commit; use it for the current comparison counts and tree inventory. The integration-base recommendation below remains PROPOSED and is not approved by this snapshot update.
+**Snapshot validity:** The SHA and ahead/behind values in the table above are historical and superseded for current-state decisions. The refreshed pre-amendment snapshot is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1. The integration-base recommendation below remains PROPOSED and is not approved by this snapshot update.
 
 The ten feature refs are:
 - `feature/engineering`
@@ -41,6 +41,24 @@ The ten feature refs are:
 At the observed shared feature/development commit, the recursive Git tree contained only nine tree entries and no implementation source/package tree. The observed `main` tree contained only `README.md`. These are snapshot facts, not claims about future repository state.
 
 The repository returned an empty pull-request collection and an empty ruleset collection. The branch listing reported `protected: false` for the listed branches. A direct read of `main` branch protection was denied by the active GitHub integration; therefore no additional claim is made about hidden protection settings beyond the branch-list response. Current enforcement must be rechecked with an authorized repository-administration view before relying on it.
+
+### 2.1 Current live-ref revalidation — 2026-12-16
+
+The following values were independently re-read from GitHub immediately before the first amendment commit on `docs/live-baseline-and-python-policy-20261216`. Exact recursive tree responses were complete (`truncated=false`). See PH-00 section 1.1 for the full file inventory and tree SHAs.
+
+| Ref | HEAD | Relation to `development` / `main` | Tree entries | Files / directories |
+|---|---|---|---:|---:|
+| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | Baseline | 1 | 1 / 0 |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 18 ahead of main; 0 behind | 9 | 5 / 4 |
+| `docs/engineering-constitution-2026` | `777822044a1f38bba9f37b462ec83456eb33f48e` | 78 ahead of development; 96 ahead of main; 0 behind both | 26 | 19 / 7 |
+| `docs/live-baseline-and-python-policy-20261216` (pre-amendment base) | `777822044a1f38bba9f37b462ec83456eb33f48e` | Same pre-amendment base as documentation branch | 26 | 19 / 7 |
+| `docs/python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | 4 ahead of development; 22 ahead of main; 0 behind both | 9 | 5 / 4 |
+
+Current branch listing returned 15 refs: `main`, `development`, the documentation branch, the Python reconciliation branch, this amendment branch, and ten `feature/*` refs. All ten feature refs still point to the exact `development` HEAD; they have no independent commits in the observed graph. The Python reconciliation branch is a separate documentation-only line based on `development`; it has not been merged or transferred into the documentation branch. The amendment branch was created from the documentation branch without moving or rewriting any existing ref.
+
+At this snapshot, the pull-request collection returned 0, the Actions runs endpoint returned `total_count=0`, and the rulesets endpoint returned an empty list. Branch listing reported `protected=false` for all 15 refs. The active GitHub integration was denied direct read access to the `main` branch-protection endpoint (HTTP 403); full administrative protection configuration remains BLOCKED, not conclusively absent. No `CODEOWNERS` file appears in the complete documentation-branch tree. The constitution workflow is present on `development` and the documentation branch with identical blob SHA `d5b2263aa3819f7093c8924c214e7a211bb4a447`; it is a 40-section/PR-acknowledgement preflight only, not Engineering or Validation CI. No execution run was observed.
+
+The integration-base recommendation below remains PROPOSED and is not approved by this live-ref refresh.
 
 ## 3. Integration-base decision — recommended, pending approval
 
@@ -176,14 +194,18 @@ No gate may be bypassed by relabeling, moving files, splitting commits, changing
 
 ## 10. Current-state disposition
 
-| Item | Disposition |
+| Item | Current disposition at the 2026-12-16 pre-amendment snapshot |
 |---|---|
 | `development` as integration base | RECOMMENDED; owner approval pending |
-| Ten feature refs | RESERVED at common base; no independent implementation proven |
-| Documentation branch | Dedicated documentation authoring line; no feature-base role |
-| PR inventory | Empty at audit time |
-| Ruleset inventory | Empty at audit time |
-| Branch protection | Branch listing reported all refs unprotected; direct `main` protection detail was inaccessible to the active integration |
+| Ten feature refs | All remain at the common development SHA; no independent implementation commits proven |
+| Documentation branch | Dedicated documentation authoring line; 78 commits ahead of development; not a feature base |
+| Python reconciliation branch | Separate documentation-only branch based on development; not integrated into the documentation branch |
+| Amendment branch | Created from the documentation branch; no ref movement or merge performed |
+| Branch count | 15 refs, including ten feature refs and five non-feature refs |
+| PR inventory | 0 returned by the all-states collection |
+| Actions runs | 0 returned; no workflow execution evidence |
+| Ruleset inventory | Empty |
+| Branch protection | Branch listing reported `protected=false` for all 15 refs; direct `main` protection read was denied (HTTP 403), so full admin state is BLOCKED |
 | Enforcement | NOT VERIFIED / NOT ENFORCED |
 | Package mapping | Not authorized by branch governance |
 | Implementation readiness | Still governed by PH-01 dependency and acceptance gates |
