@@ -99,7 +99,7 @@ Where a repository port's exact owner is not yet established, this document mark
 - **Minimum information:** source-frame reference, observation kind, extracted values, confidence/quality, timestamp, coordinate-space identity, provenance, and explicit validity/uncertainty.
 - **Invariants:** raw evidence, extracted observation, and interpreted conclusion remain separate; observations are immutable; every derived observation remains traceable to its source; no consumer may infer freshness from object existence alone.
 - **Failure outcomes:** missing provenance, invalid source, conflicting observations, stale observation, or insufficient quality.
-- **State/lifecycle:** Vision owns semantic observation records; storage owns persisted representation and retention mechanism. The repository-port ownership and exact persistence boundary remain open until PH-01.
+- **State/lifecycle:** Vision owns semantic observation records and their repository-port semantics when persistence is required; Data Storage owns the concrete persistence adapter, database representation, migrations, and retention mechanism. Each domain semantic owner owns its own repository port; no universal storage-owned repository port is implied (ADR-PH01-001).
 - **Required tests:** provenance loss, source mismatch, stale timestamp, conflicting values, immutable nested data, and serialization round-trip without semantic loss.
 
 ### CT-CHART-001 — Chart identity and region context
@@ -203,8 +203,8 @@ Where a repository port's exact owner is not yet established, this document mark
 ### CT-ENG-001 — Composition and lifecycle boundary
 
 - **Mechanism owner:** `feature/engineering`.
-- **Resource owner:** each adapter/component owns its own resources; the application workflow owns orchestration and shutdown order.
-- **Consumers:** runtime application.
+- **Resource owner:** each adapter/component owns and releases its own resources. Engineering's composition root coordinates application startup and shutdown sequencing; MT5 Interaction owns stop/cancellation behavior for its sensitive UI workflows. Composition coordinates lifecycle but does not absorb domain state transitions or policy (ADR-PH01-002).
+- **Consumers:** the composed runtime; domain/workflow consumers use only their explicitly owned contracts and lifecycle interfaces.
 - **Minimum information:** explicit dependency construction, validated configuration, startup result, health/readiness state, cancellation propagation, and deterministic shutdown outcome.
 - **Invariants:** no hidden service locator or global mutable dependency registry; configuration is validated before capability activation; a failed safety-critical dependency prevents the affected capability from starting; shutdown releases owned resources.
 - **Failure outcomes:** invalid configuration, missing adapter, startup timeout, partial startup, cancellation, shutdown failure, or dependency health loss.
