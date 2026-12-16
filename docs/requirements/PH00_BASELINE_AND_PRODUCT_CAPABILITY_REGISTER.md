@@ -152,13 +152,15 @@ A capability is `PASS` only when its acceptance criteria are demonstrated by rep
 
 ## 1.1 Current repository inventory refresh — 2026-12-16
 
-This is a fresh read-only inventory of the current refs after the baseline snapshot above. It supplements the historical baseline; it does not rewrite the original snapshot.
+This section is the current live-ref inventory revalidated against GitHub immediately before this amendment. The earlier baseline snapshot above remains historical and is not rewritten. All SHA and ahead/behind values below are tied to the exact refs shown.
 
 | Ref | Commit | Recursive tree entries | Files | Directories | Truncated |
 |---|---|---:|---:|---:|---|
-| `docs/engineering-constitution-2026` | `6b7fc4761be4fbebc80392466136e94933e5d708` | 24 | 17 | 7 | false |
+| `docs/engineering-constitution-2026` | `884e691d197426f7496b8d3cf2b22756055469d0` | 26 | 19 | 7 | false |
 | `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 9 | 5 | 4 | false |
 | `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | 1 | 1 | 0 | false |
+
+The recursive-tree counts include both blobs and directory entries. The documentation branch has 19 files and 7 directories; the 26 total entries must not be reported as 26 files.
 
 ### Current documentation-branch file inventory
 
@@ -176,44 +178,51 @@ docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md
 docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md
 docs/architecture/SYSTEM_ARCHITECTURE_MAP_2026.md
 docs/assets/project-overview.svg
+docs/engineering/DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md
 docs/engineering/ENGINEERING_AND_VALIDATION_CI_FOUNDATION_DESIGN_PH01.md
 docs/engineering/GITHUB_PROTECTION_AND_CI_READINESS_AUDIT_PH01.md
+docs/engineering/PH01_TRACEABILITY_AND_ARCHITECTURE_CONSISTENCY_AUDIT.md
 docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md
 docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md
 ```
 
+This list includes the two engineering documents omitted from the earlier inventory: `DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` and `PH01_TRACEABILITY_AND_ARCHITECTURE_CONSISTENCY_AUDIT.md`.
+
 ### Implementation and quality-tooling findings
 
-The complete recursive tree for the documentation branch contains no:
-- `src/` production source tree;
-- `tests/` test suite;
-- `pyproject.toml` project/build/dependency metadata;
-- `uv.lock` dependency lock;
-- executable package or application entry point;
-- Engineering CI or Validation CI workflow beyond the constitution preflight.
+The complete recursive trees for the documentation branch, development, and main were returned with `truncated=false`. They show:
 
-The current `development` tree contains the README, constitution, project illustration, PR template, and constitution workflow. It does not contain the architecture/requirements/engineering design documents listed in the documentation branch inventory. The observed `main` tree contains only `README.md`.
+- Documentation branch: no `src/` production source tree, `tests/` test suite, `pyproject.toml`, `uv.lock`, or executable application entry point.
+- `development`: README, constitution, project illustration, PR template, and constitution workflow only; no production source or test suite.
+- `main`: only `README.md`.
 
-The constitution workflow blob is identical on the documentation branch and `development` (`d5b2263aa3819f7093c8924c214e7a211bb4a447`); it is absent from the observed `main` tree. This corrects the earlier CI audit statement that it was absent from `development`.
+Therefore, implementation-level code quality, test quality, package build, runtime behavior, and executable architecture conformance cannot be assessed from these refs. Those areas remain BLOCKED or NOT PROVEN; this is not a PASS for product implementation.
 
-### Fresh GitHub execution/governance observations
+### Current GitHub execution and governance observations
 
-- Pull requests returned: 0.
-- GitHub Actions workflow runs returned: 0.
-- The observed branch listing reports `protected: false` for `main`, `development`, and the listed feature refs.
-- Full administrative branch-protection details remain unavailable through the current connection; `protected: false` in the branch listing is not a substitute for an authorized full settings audit.
-- The documentation branch is 68 commits ahead and 0 behind `main`; it is 50 commits ahead and 0 behind `development` at this snapshot. These are history comparisons, not approval to merge or change the base.
+- Branch count: 13, including `main`, `development`, the documentation branch, and ten `feature/*` refs.
+- All ten feature refs point to `b540987df9456c90ce67d9980f252d338f0a8126`, exactly the current `development` HEAD. No independent feature-branch commit history is demonstrated.
+- Documentation branch comparison: 75 commits ahead of `development`, 0 behind; 93 commits ahead of `main`, 0 behind. These are history comparisons, not approval to merge or change the integration base.
+- Pull requests returned by the repository's `state=all` collection: 0.
+- GitHub Actions workflow runs returned by the runs endpoint: `total_count=0`.
+- Rulesets endpoint returned an empty list.
+- Branch listing reported `protected=false` for all listed refs. A direct read of `main` branch protection returned HTTP 403 (integration permission denied); full administrative protection state is therefore BLOCKED, not conclusively absent.
+- No `CODEOWNERS` file appears anywhere in the complete documentation-branch recursive tree.
+- The constitution workflow blob is identical on `development` and the documentation branch; it is absent from the observed `main` tree. It checks the 40-section document structure and exact PR acknowledgement only; it is not Engineering CI or Validation CI.
 
 ### PH-00 inventory status
 
 | Requirement | Result | Status |
 |---|---|---|
-| Recursive tree captured for all three integration/documentation refs | Complete, `truncated=false` | PASS |
-| Current documentation file inventory | Recorded above | PASS |
+| Recursive trees for all three refs | Complete; all `truncated=false` | PASS |
+| Current documentation file inventory | 19 files and 7 directories recorded above | PASS |
 | Source/test/build/dependency inventory | No implementation or project metadata found in inspected trees | PASS — absence recorded |
-| Existing workflow inventory | Constitution preflight only; branch locations recorded | PASS — scope recorded |
-| Reproducible implementation baseline | Cannot be established without project metadata, lockfile, source and tests | BLOCKED |
+| Independent feature-branch histories | All ten feature refs share the development HEAD | NOT PROVEN |
+| Existing workflow inventory | Constitution preflight only; no Engineering/Validation CI | PASS — scope recorded |
+| Pull request and Actions-run evidence | No PRs and no workflow runs returned | NOT PROVEN for enforcement |
+| Full branch-protection configuration | Direct administrative read denied | BLOCKED |
+| Reproducible implementation baseline | No source, tests, project metadata, or lockfile | BLOCKED |
 | Product runtime/MT5 target evidence | Not present in this repository snapshot | BLOCKED |
-| PH-00 completion | All required baseline and environment evidence not yet available | BLOCKED |
+| PH-00 completion | Required reproducibility and target-environment evidence unavailable | BLOCKED |
 
-**Interpretation:** The repository inventory is now explicit, including the absence of implementation assets. This is not a green implementation baseline. PH-00 remains BLOCKED until its outstanding reproducibility and target-environment evidence requirements are resolved.
+**Interpretation:** This inventory is a read-only observation of the exact refs above. It does not authorize merge, branch movement, or a change to the integration base. PH-00 remains BLOCKED until implementation, reproducible build/test evidence, and target-environment qualification exist.
