@@ -171,7 +171,7 @@ Where a repository port's exact owner is not yet established, this document mark
 ### CT-INT-002 — Narrow desktop action execution
 
 - **Policy owner:** `feature/mt5-interaction`.
-- **Primitive implementation owner:** `feature/windows-platform`.
+- **Platform adapter owner:** `feature/windows-platform` implements only the narrow desktop primitives exposed under CT-WIN-003; it does not consume CT-INT-002 or receive Interaction policy authority.
 - **Consumer:** Interaction workflow only.
 - **Minimum information:** one bounded, allowlisted UI primitive, verified target identity, action-specific coordinates/keys only where allowed, and a cancellation/deadline context. Exact primitive set must be approved in PH-01.
 - **Invariants:** no unrestricted mouse/keyboard macro surface; no order/account-changing primitive; target identity and focus are revalidated immediately before action; coordinate-dependent actions require fresh CT-CHART-002; one action is executed at a time unless a separately approved atomic workflow exists.
