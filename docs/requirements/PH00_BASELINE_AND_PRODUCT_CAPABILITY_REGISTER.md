@@ -148,3 +148,72 @@ PH-01 cannot be marked complete until:
 Use only: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, or `DEFERRED`.
 
 A capability is `PASS` only when its acceptance criteria are demonstrated by reproducible tests and the required target-environment evidence. Documentation, branch existence, file existence, mocked tests alone, or a green unrelated CI run are not proof of runtime capability.
+
+
+## 1.1 Current repository inventory refresh — 2026-12-16
+
+This is a fresh read-only inventory of the current refs after the baseline snapshot above. It supplements the historical baseline; it does not rewrite the original snapshot.
+
+| Ref | Commit | Recursive tree entries | Files | Directories | Truncated |
+|---|---|---:|---:|---:|---|
+| `docs/engineering-constitution-2026` | `17e08d887894b4b896b416e5d99a7b78e7666890` | 24 | 17 | 7 | false |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 9 | 5 | 4 | false |
+| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | 1 | 1 | 0 | false |
+
+### Current documentation-branch file inventory
+
+```text
+.github/pull_request_template.md
+.github/workflows/constitution-gate.yml
+README.md
+docs/ENGINEERING_CONSTITUTION_2026.md
+docs/architecture/ARCHITECTURE_DECISION_001_RESPONSIBILITY_DEPENDENCIES_CONTRACTS.md
+docs/architecture/BRANCH_GOVERNANCE_AND_INTEGRATION_BASE_PH01.md
+docs/architecture/CROSS_WORKSTREAM_CONTRACTS_AND_DEPENDENCY_DESIGN_2026.md
+docs/architecture/DEPENDENCY_CYCLE_AUDIT_AND_INTEGRATION_SEQUENCE_PH01.md
+docs/architecture/DEPENDENCY_EDGE_AUTHORIZATION_MATRIX_PH01.md
+docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md
+docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md
+docs/architecture/SYSTEM_ARCHITECTURE_MAP_2026.md
+docs/assets/project-overview.svg
+docs/engineering/ENGINEERING_AND_VALIDATION_CI_FOUNDATION_DESIGN_PH01.md
+docs/engineering/GITHUB_PROTECTION_AND_CI_READINESS_AUDIT_PH01.md
+docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md
+docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md
+```
+
+### Implementation and quality-tooling findings
+
+The complete recursive tree for the documentation branch contains no:
+- `src/` production source tree;
+- `tests/` test suite;
+- `pyproject.toml` project/build/dependency metadata;
+- `uv.lock` dependency lock;
+- executable package or application entry point;
+- Engineering CI or Validation CI workflow beyond the constitution preflight.
+
+The current `development` tree contains the README, constitution, project illustration, PR template, and constitution workflow. It does not contain the architecture/requirements/engineering design documents listed in the documentation branch inventory. The observed `main` tree contains only `README.md`.
+
+The constitution workflow blob is identical on the documentation branch and `development` (`d5b2263aa3819f7093c8924c214e7a211bb4a447`); it is absent from the observed `main` tree. This corrects the earlier CI audit statement that it was absent from `development`.
+
+### Fresh GitHub execution/governance observations
+
+- Pull requests returned: 0.
+- GitHub Actions workflow runs returned: 0.
+- The observed branch listing reports `protected: false` for `main`, `development`, and the listed feature refs.
+- Full administrative branch-protection details remain unavailable through the current connection; `protected: false` in the branch listing is not a substitute for an authorized full settings audit.
+- The documentation branch is 53 commits ahead and 0 behind `main`; it is 35 commits ahead and 0 behind `development` at this snapshot. These are history comparisons, not approval to merge or change the base.
+
+### PH-00 inventory status
+
+| Requirement | Result | Status |
+|---|---|---|
+| Recursive tree captured for all three integration/documentation refs | Complete, `truncated=false` | PASS |
+| Current documentation file inventory | Recorded above | PASS |
+| Source/test/build/dependency inventory | No implementation or project metadata found in inspected trees | PASS — absence recorded |
+| Existing workflow inventory | Constitution preflight only; branch locations recorded | PASS — scope recorded |
+| Reproducible implementation baseline | Cannot be established without project metadata, lockfile, source and tests | BLOCKED |
+| Product runtime/MT5 target evidence | Not present in this repository snapshot | BLOCKED |
+| PH-00 completion | All required baseline and environment evidence not yet available | BLOCKED |
+
+**Interpretation:** The repository inventory is now explicit, including the absence of implementation assets. This is not a green implementation baseline. PH-00 remains BLOCKED until its outstanding reproducibility and target-environment evidence requirements are resolved.
