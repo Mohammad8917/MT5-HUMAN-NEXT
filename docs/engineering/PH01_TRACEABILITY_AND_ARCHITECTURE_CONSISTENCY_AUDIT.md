@@ -110,6 +110,19 @@ This is an identifier-level coverage result, not a semantic sufficiency verdict.
 
 These are design blockers, not permission to choose convenient defaults. They remain OPEN until evidence and explicit decisions close them.
 
+### 3.6 Capture contract semantic ownership versus consumer requirements
+
+**Finding:** CT-WIN-002 named Vision as semantic owner, while the PH-00 capability register, Domain Ownership Matrix, and dependency authorization matrix assign pixel capture request/result semantics to Windows Platform and make Vision its consumer.
+
+**Risk:** The mismatch could reverse the intended compile-time dependency or create two competing owners for the capture-frame contract.
+
+**Correction recorded:**
+- Windows Platform now owns CT-WIN-002 capture request/result semantics and the capture adapter.
+- Vision owns image-quality and perception-input requirements applied after receipt of a valid frame; those consumer requirements do not make Vision the owner of the desktop capture contract.
+- The existing Vision → Windows Platform conditional dependency for CT-WIN-001/002 now matches the declared semantic ownership and consumer direction.
+
+**Governing records:** PH-00 CAP-OBS-002, Domain Ownership Matrix, DEP-001, CT-WIN-002.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
