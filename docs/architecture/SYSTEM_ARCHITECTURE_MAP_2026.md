@@ -45,7 +45,7 @@ The following layers describe dependency and responsibility, not mandatory deplo
 | Layer | Responsibility | Must not own |
 |---|---|---|
 | Domain | Product concepts, invariants, domain decisions, domain policies | OS APIs, SQLite, GUI automation libraries |
-| Application | Use-case orchestration, workflow sequencing, authorization coordination | Platform-specific mechanics, persistence implementation |
+| Application-facing coordination (logical role only; not a standalone workstream/package) | Use-case sequencing only where assigned to an approved semantic owner; sensitive MT5 UI workflows belong to MT5 Interaction | A generic Application package/workstream, platform mechanics, persistence implementation |
 | Contracts / Ports | Stable typed boundaries, input/output semantics, error contracts | Business workflows or infrastructure implementations |
 | Adapters | OS, MT5 desktop, OCR engine, database, and other external integrations | Domain policy or hidden cross-domain decisions |
 | Composition root | Explicit construction and dependency wiring | Domain logic, business decisions, global service locator |
@@ -63,7 +63,7 @@ A Git branch is a workstream, not automatically a bounded context, package, serv
 | `feature/intelligence` | Domain capability: chart interpretation | Descriptive chart-state interpretation, uncertainty handling, analysis results | Pixel capture, native UI control, order execution |
 | `feature/chart-engine` | Domain capability: chart geometry | Chart regions, viewport model, price/time-to-pixel transforms, coordinate validity | Mouse injection, OCR engine, trading decisions |
 | `feature/mt5-tools` | Domain capability: native chart-tool and indicator lifecycle | Runtime tool catalog semantics, tool suitability, drawing/indicator specifications and ownership model | Desktop input mechanics, generic chart geometry implementation |
-| `feature/mt5-interaction` | Application capability and interaction policy boundary | Authorized interaction workflows, allowlist enforcement, human-confirmation coordination, post-action verification | Windows API implementation, chart interpretation |
+| `feature/mt5-interaction` | Domain-owned interaction capability and sensitive application-facing workflow boundary | Authorized interaction workflows, allowlist enforcement, human-confirmation coordination, post-action verification | Windows API implementation, chart interpretation, generic application framework |
 | `feature/windows-platform` | Platform adapter | Windows process/window identity, focus, capture and input primitives, DPI/display mechanics | Domain policy, chart analysis, tool selection |
 | `feature/android-platform` | Future platform/client adapter | Future Android client lifecycle and application-facing integration | Direct MT5 desktop control, current-release core behavior |
 | `feature/data-storage` | Infrastructure adapter | Database schema/migrations, repositories, transactions, evidence storage, backup/restore and retention | Domain decisions and workflow orchestration |
@@ -81,7 +81,7 @@ The expected high-level information flow is:
 3. Chart engine establishes chart-region and viewport geometry and provides validated coordinate transforms.
 4. Intelligence consumes observations and chart context to produce descriptive chart-state results with uncertainty.
 5. MT5 tools consumes chart context and analysis results to propose appropriate native drawing/indicator specifications.
-6. Application interaction workflow checks policy, freshness, target identity, allowlist, and required human approval before any permitted UI action.
+6. MT5 Interaction workflow checks policy, freshness, target identity, allowlist, and required human approval before any permitted UI action.
 7. Windows adapter performs the authorized primitive; the workflow verifies the observed result.
 8. Data-storage adapters persist records and evidence through owned repository contracts.
 9. Validation independently tests each contract and the complete permitted workflow.
@@ -93,7 +93,7 @@ This is not a requirement that every flow call every domain. Use-case-specific o
 The intended dependency direction is inward toward domain semantics and outward through ports:
 
 - Domain modules must not import platform or infrastructure implementations.
-- Application orchestration may depend on domain contracts and ports, but not on concrete OS/database/OCR implementations.
+- Use-case orchestration owned by MT5 Interaction may depend on approved domain contracts and narrow ports, but not on concrete OS/database/OCR implementations. This is a responsibility within the existing workstream, not authorization for a generic Application package.
 - Adapters implement ports and may depend on the relevant external libraries.
 - The composition root is the only place that wires concrete implementations together.
 - Validation may depend on public contracts and test fixtures; production packages must not depend on test code.
@@ -156,8 +156,8 @@ Cross-cutting concerns require one policy owner and explicit enforcement points,
 
 | Concern | Policy / semantic owner | Enforcement locations |
 |---|---|---|
-| Product safety invariants | Engineering Constitution / approved architecture governance | Application interaction boundary, platform adapter, domain validation, tests |
-| Authorization and human confirmation | MT5 Interaction | Application workflow and Windows adapter capability boundary |
+| Product safety invariants | Engineering Constitution / approved architecture governance | MT5 Interaction boundary, narrow platform adapter, domain validation, tests |
+| Authorization and human confirmation | MT5 Interaction | MT5 Interaction workflow and Windows adapter capability boundary |
 | Time and clock semantics | Event producer owns timestamp meaning; each consumer owns any required narrow clock port; Engineering supplies adapters through composition | Capture, observation, persistence, diagnostics |
 | Logging and correlation | Engineering standards; per-domain event ownership | Application, adapters, storage |
 | Configuration validation | Engineering owns configuration mechanism; domain owners own their settings semantics | Composition root and owning module |
@@ -172,7 +172,7 @@ Do not create a global utility package for unrelated cross-cutting helpers. Shar
 The default target is one application process with explicit composition:
 
 - Domain packages remain importable and independently testable.
-- Application use cases orchestrate workflows.
+- MT5 Interaction owns sensitive UI use cases and their workflow orchestration. Engineering owns composition-root construction and dependency wiring; no generic Application package/workstream is approved (ADR-PH01-002).
 - Adapters are selected and wired in one composition root.
 - Runtime resources have explicit owners and deterministic shutdown.
 - No module uses hidden global mutable state or a service locator.
