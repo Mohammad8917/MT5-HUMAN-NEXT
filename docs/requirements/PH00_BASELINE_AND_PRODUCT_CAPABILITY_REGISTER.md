@@ -143,9 +143,29 @@ PH-01 cannot be marked complete until:
 
 **No implementation package or placeholder file should be created merely to populate a branch.** A source file is created only after its owning capability, consumer, public contract, dependencies, lifecycle, failure behavior, and tests are defined.
 
-## 9. Status vocabulary
+## 9. Status vocabulary and scope
 
-Use only: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, or `DEFERRED`.
+Do not mix work-lifecycle status with acceptance-evidence status. They answer different questions and must not be used interchangeably.
+
+### 9.1 Capability/work-lifecycle status
+
+Use only:
+
+- `NOT STARTED` — the scoped work or required test execution has not begun.
+- `IN PROGRESS` — work is active; no final acceptance verdict exists.
+- `PASS` — all mandatory acceptance criteria for the stated scope are demonstrated by reproducible evidence.
+- `FAIL` — one or more mandatory acceptance assertions failed.
+- `BLOCKED` — work or execution cannot proceed because a specific prerequisite, target, permission, or evidence source is unavailable.
+- `NOT PROVEN` — the claim cannot be established from the evidence currently available, for example because evidence is absent, stale, tied to another SHA, non-reproducible, mock-only, or unrelated to the claim. This is not equivalent to `NOT STARTED` or `BLOCKED`.
+- `DEFERRED` — explicitly assigned to a later approved phase; it is not a current-phase PASS.
+
+### 9.2 Acceptance-evidence status
+
+Individual acceptance rows use the more specific vocabulary defined in `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md`: `PASS`, `FAIL`, `BLOCKED`, `OPEN`, `NOT APPLICABLE`, `DEFERRED`, or `NOT PROVEN`.
+
+- `OPEN` means the acceptance definition or required evidence criteria are incomplete.
+- `NOT APPLICABLE` requires a written scope rationale and approval; it must never hide a failed or inconvenient test.
+- `NOT STARTED` and `IN PROGRESS` describe work lifecycle, not the result of an acceptance test.
 
 A capability is `PASS` only when its acceptance criteria are demonstrated by reproducible tests and the required target-environment evidence. Documentation, branch existence, file existence, mocked tests alone, or a green unrelated CI run are not proof of runtime capability.
 
