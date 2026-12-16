@@ -189,7 +189,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-CHART-001 — Chart identity and region
 
 **Owner:** `feature/chart-engine`  
-**Consumers:** Intelligence, MT5 Tools, Interaction  
+**Consumers:** Intelligence, MT5 Tools, MT5 Interaction  
 **Criticality:** P0.
 
 **Acceptance assertions**
@@ -215,7 +215,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-CHART-002 — Viewport, geometry and coordinate transforms
 
 **Owner:** `feature/chart-engine`  
-**Consumers:** MT5 Tools, Interaction  
+**Consumers:** MT5 Tools, MT5 Interaction  
 **Criticality:** P0.
 
 **Acceptance assertions**
@@ -297,7 +297,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-TOOLS-002 — Tool and indicator suitability selection
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** Intelligence, Interaction  
+**Consumers:** Intelligence, MT5 Interaction  
 **Criticality:** P1.
 
 **Acceptance assertions**
@@ -325,7 +325,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-DRAW-001 — System-owned drawing lifecycle
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** Chart Engine, Interaction, Storage  
+**Consumers:** Chart Engine, MT5 Interaction, Data Storage  
 **Criticality:** P1.
 
 **Acceptance assertions**
@@ -353,7 +353,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-IND-001 — Native indicator lifecycle
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** Interaction, Validation  
+**Consumers:** MT5 Interaction, Validation  
 **Criticality:** P1.
 
 **Acceptance assertions**
