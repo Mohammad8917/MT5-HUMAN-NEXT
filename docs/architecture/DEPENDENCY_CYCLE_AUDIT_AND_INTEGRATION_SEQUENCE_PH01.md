@@ -53,6 +53,8 @@ GitHub comparison evidence:
 - `docs/engineering-constitution-2026` versus `main`: 48 commits ahead, 0 behind. This is a documentation workstream, not a feature implementation branch.
 - Pull request listing returned no PRs in the repository at the time of this check.
 
+**Snapshot validity:** The commit and ahead/behind values in this section are historical values from the original review. The current live-ref revalidation is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1, against documentation-branch HEAD `884e691d197426f7496b8d3cf2b22756055469d0` immediately before the inventory amendment commit. Use that record for current branch comparisons; this design audit does not authorize changing the integration base or merging any branch.
+
 **Interpretation:** the ten feature branches exist as refs, but they do not yet have distinct branch histories or demonstrated feature work. Do not call them independently developed, integrated, tested, or merge-ready. Do not merge the shared initial commit ten times. The divergence between `development`, the docs branch and `main` must be handled through a separately approved integration/PR plan; it is not solved by merging feature refs.
 
 ## 3. Declared dependency graph — topological review
