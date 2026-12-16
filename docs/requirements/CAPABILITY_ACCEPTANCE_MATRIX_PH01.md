@@ -271,7 +271,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-TOOLS-001 — Installed-build native tool catalog
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** Intelligence, MT5 Interaction, Validation  
+**Consumers:** MT5 Interaction, Validation  
 **Criticality:** P1.
 
 **Acceptance assertions**
