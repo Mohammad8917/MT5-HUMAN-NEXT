@@ -103,7 +103,7 @@ Tests must not be deleted, weakened, skipped, or marked expected-failure to sati
 
 This decision permits a modular monolith and does not require microservices, separate repositories, separate processes, or one service per branch. It allows module boundaries to evolve when evidence demonstrates that cohesion, independent change, fault isolation, security, or deployment needs justify the change.
 
-This decision does not define the final ownership map for the ten feature branches. That mapping is a subsequent architecture task and must be documented separately before implementation or code transfer.
+This decision does not define the final ownership map for the ten feature branches. That mapping is a subsequent architecture task and must be documented separately before implementation.
 
 ## 10. Governance
 
