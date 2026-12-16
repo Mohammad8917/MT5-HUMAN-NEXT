@@ -1,5 +1,14 @@
 # MT5-HUMAN-NEXT
 
+> **MANDATORY ENGINEERING PRE-FLIGHT — READ BEFORE ANY WORK**
+>
+> The canonical governing document is **[MT5-HUMAN-NEXT — Engineering Constitution 2026 (40 Sections)](docs/ENGINEERING_CONSTITUTION_2026.md)**.
+>
+> Every contributor, reviewer, coding agent, and automation must read and check the complete current 40-section document before planning, copying/transferring code, editing files, running implementation work, or approving a change. Confirm that the document contains sections **1 through 40**, review the requirements relevant to the proposed change, and verify compliance with its safety boundaries, phase order, acceptance gates, and change-control rules.
+>
+> **If the constitution has not been fully checked, work must not start or proceed.** If a proposed change conflicts with it, stop and resolve the conflict through an explicitly approved constitution update. A passing CI run or README review does not replace this mandatory check.
+
+
 **A safety-first, visual-only intelligence system for MetaTrader 5.**
 
 > **Project status: Architecture and engineering constitution in progress. Product implementation has not started in this repository.**
