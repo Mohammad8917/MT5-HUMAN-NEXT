@@ -16,7 +16,7 @@
 
 > **Project status: Architecture and engineering constitution in progress. Product implementation has not started in this repository.**
 >
-> This repository currently contains the approved engineering constitution and implementation roadmap. A documented capability is not evidence that it has been implemented, tested, or released.
+> This repository currently contains the engineering-constitution draft and implementation-planning material. Product implementation has not started in this repository. A documented capability is not evidence that it has been implemented, tested, or released.
 
 ## Project overview illustration
 
