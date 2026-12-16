@@ -61,8 +61,9 @@ Where a repository port's exact owner is not yet established, this document mark
 
 ### CT-WIN-002 — Visual capture frame
 
-- **Semantic owner:** `feature/vision` owns the meaning and quality requirements of an image supplied for perception.
+- **Semantic owner:** `feature/windows-platform` owns the capture request/result contract, including frame identity, capture time, display context, validity and capture failure semantics.
 - **Implementation owner:** `feature/windows-platform` owns the capture adapter.
+- **Consumer requirement owner:** `feature/vision` defines the image-quality and perception-input requirements applied after receiving a valid frame; this does not transfer ownership of the desktop capture contract to Vision.
 - **Consumers:** `feature/vision`; approved diagnostics/evidence persistence workflow.
 - **Minimum information:** pixel payload or bounded frame reference, dimensions, pixel format/color interpretation, capture timestamp, source window identity reference, display/DPI context where relevant, and capture validity.
 - **Preconditions:** CT-WIN-001 identity is valid for the capture; the capture surface and pixel format are supported.
