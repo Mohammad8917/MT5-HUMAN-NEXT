@@ -80,6 +80,19 @@ This is an identifier-level coverage result, not a semantic sufficiency verdict.
 
 **Correction recorded:** Acceptance consumer references were standardized to “MT5 Interaction” and “Data Storage” where those workstreams are intended.
 
+### 3.4 Persistence-port and lifecycle ownership wording
+
+**Finding:** CT-VIS-002 still described repository-port ownership as unresolved, although ADR-PH01-001 had already assigned each domain semantic owner its own repository port and Data Storage the concrete adapter. CT-ENG-001 also described the application workflow as owning orchestration and shutdown order, which was broader than ADR-PH01-002.
+
+**Risk:** These phrases could cause domain repository semantics to migrate into Data Storage or cause composition-root lifecycle coordination to be confused with sensitive UI workflow ownership.
+
+**Correction recorded:**
+- CT-VIS-002 now assigns Vision the semantic observation/repository-port responsibility and Data Storage the concrete persistence adapter and infrastructure mechanism, consistent with ADR-PH01-001.
+- CT-ENG-001 now assigns startup/shutdown sequencing to Engineering's composition root, component resource release to each resource owner, and sensitive UI workflow stop/cancellation to MT5 Interaction, consistent with ADR-PH01-002.
+- The generic runtime consumer wording was narrowed to the composed runtime and explicitly owned contracts/lifecycle interfaces.
+
+**Governing decisions:** ADR-PH01-001 and ADR-PH01-002.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
