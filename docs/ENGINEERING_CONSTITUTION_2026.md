@@ -576,85 +576,46 @@ https://github.com/Mohammad8917/mt5-human/actions/runs/49657937600
 ~~~text
 MT5-HUMAN-NEXT/
 ├── .github/
-│   ├── workflows/
-│   │   ├── ci.yml
-│   │   ├── compatibility.yml
-│   │   ├── quality.yml
-│   │   ├── security.yml
-│   │   └── release.yml
+│   ├── workflows/                  # CI, compatibility, quality, security, release
 │   ├── dependabot.yml
 │   └── CODEOWNERS
 ├── docs/
 │   ├── ENGINEERING_CONSTITUTION_2026.md
-│   ├── architecture/
-│   │   ├── system-context.md
-│   │   ├── runtime-sequence.md
-│   │   ├── package-map.md
-│   │   ├── dependency-rules.md
-│   │   ├── data-flow-and-evidence.md
-│   │   └── decision-records/
-│   ├── product/
-│   │   ├── scope-and-non-goals.md
-│   │   ├── capability-catalog.md
-│   │   └── interaction-catalog.md
-│   ├── safety/
-│   │   ├── safety-case.md
-│   │   ├── prohibited-actions.md
-│   │   └── human-authorization.md
-│   ├── security/
-│   │   ├── threat-model.md
-│   │   ├── data-classification.md
-│   │   └── vulnerability-response.md
-│   ├── quality/
-│   │   ├── test-strategy.md
-│   │   ├── compatibility-matrix.md
-│   │   └── coverage-and-mutation.md
-│   ├── operations/
-│   │   ├── installation.md
-│   │   ├── configuration.md
-│   │   ├── troubleshooting.md
-│   │   ├── backup-and-recovery.md
-│   │   └── release-and-rollback.md
-│   ├── audits/
-│   │   ├── source-inventory/
-│   │   ├── architecture/
-│   │   ├── security/
-│   │   └── releases/
-│   └── decisions/
-│       └── ADR-NNNN-short-title.md
+│   ├── architecture/               # context, runtime, package map, dependency rules, ADRs
+│   ├── product/                    # scope, capability catalog, interaction catalog
+│   ├── safety/                     # safety case, prohibited actions, human authorization
+│   ├── security/                   # threat model, data classification, vulnerability response
+│   ├── quality/                    # test strategy, compatibility, coverage/mutation
+│   ├── operations/                 # installation, configuration, backup, recovery, rollback
+│   └── audits/
 ├── src/
 │   └── mt5_human/
-│       ├── __init__.py
-│       ├── __main__.py
-│       ├── application/
-│       │   ├── __init__.py
+│       ├── domain/                 # CORE: platform-independent business concepts and rules
+│       │   ├── models/
+│       │   ├── services/
+│       │   └── policies/
+│       ├── contracts/              # CORE: typed DTOs, protocols, events, errors, schemas
+│       │   ├── models/
+│       │   ├── protocols/
+│       │   ├── events/
+│       │   └── errors/
+│       ├── ports/                  # CORE: explicit inbound/outbound capability boundaries
+│       │   ├── desktop.py
+│       │   ├── vision.py
+│       │   ├── storage.py
+│       │   └── notifications.py
+│       ├── application/            # CORE: use cases, orchestration, lifecycle, state
 │       │   ├── bootstrap.py
 │       │   ├── lifecycle.py
 │       │   ├── orchestration.py
 │       │   ├── state/
 │       │   └── events/
-│       ├── contracts/
-│       │   ├── __init__.py
-│       │   ├── models/
-│       │   ├── protocols/
-│       │   ├── events/
-│       │   └── errors/
-│       ├── desktop/
-│       │   ├── __init__.py
-│       │   ├── runtime/
-│       │   ├── windows/
-│       │   ├── focus/
-│       │   ├── capture/
-│       │   └── input/
-│       ├── vision/
-│       │   ├── __init__.py
-│       │   ├── preprocessing/
-│       │   ├── ocr/
-│       │   ├── recognition/
-│       │   ├── quality/
-│       │   └── evidence/
-│       ├── charts/
-│       │   ├── __init__.py
+│       ├── adapters/               # CORE/FUTURE: implementations of ports; one-way dependency
+│       │   ├── desktop/            # Windows MT5 process/window/capture/input
+│       │   ├── vision/             # OCR and computer-vision engines
+│       │   ├── persistence/        # database and evidence repositories
+│       │   └── integrations/       # FUTURE: Telegram, Email
+│       ├── charts/                 # CORE: chart recognition, viewport, coordinates, drawing
 │       │   ├── recognition/
 │       │   ├── coordinates/
 │       │   ├── viewport/
@@ -663,8 +624,13 @@ MT5-HUMAN-NEXT/
 │       │   ├── tool_catalog/
 │       │   ├── object_lifecycle/
 │       │   └── verification/
-│       ├── intelligence/
-│       │   ├── __init__.py
+│       ├── indicators/             # CORE: native MT5 indicator catalog and lifecycle
+│       │   ├── catalog/
+│       │   ├── selection/
+│       │   ├── configuration/
+│       │   ├── lifecycle/
+│       │   └── verification/
+│       ├── intelligence/           # CORE: visual perception and descriptive reasoning
 │       │   ├── perception/
 │       │   ├── market_state/
 │       │   ├── reasoning/
@@ -672,40 +638,28 @@ MT5-HUMAN-NEXT/
 │       │   ├── planning/
 │       │   ├── confidence/
 │       │   └── verification/
-│       ├── interaction/
-│       │   ├── __init__.py
+│       ├── interaction/            # CORE: bounded UI actions and authorization workflow
 │       │   ├── authorization/
 │       │   ├── policies/
-│       │   ├── actions/
-│       │   └── safety/
-│       ├── storage/
-│       │   ├── __init__.py
+│       │   └── actions/
+│       ├── safety/                 # CORE: deny-first policy, prohibited actions, invariants
+│       ├── storage/                # CORE: schema, migrations, transactions, retention
 │       │   ├── database/
 │       │   ├── repositories/
 │       │   ├── migrations/
 │       │   └── retention/
-│       ├── interface/
-│       │   ├── __init__.py
+│       ├── interface/              # CORE: presentation; calls application contracts only
 │       │   ├── dashboard/
 │       │   ├── panels/
 │       │   └── presentation/
-│       ├── configuration/
-│       │   ├── __init__.py
-│       │   ├── settings.py
-│       │   └── validation.py
-│       ├── safety/
-│       │   ├── __init__.py
-│       │   ├── policy.py
-│       │   ├── prohibited_actions.py
-│       │   └── authorization_rules.py
-│       └── observability/
-│           ├── __init__.py
-│           ├── logging/
-│           ├── metrics/
-│           ├── tracing/
-│           └── diagnostics/
+│       ├── configuration/          # CORE: validated, immutable settings
+│       └── observability/           # CORE: logs, metrics, traces, diagnostics
+├── clients/                        # FUTURE: separately deployable client applications
+│   ├── desktop/                    # FUTURE: PC user-facing client
+│   └── android/                    # FUTURE: Android client
+├── services/                       # FUTURE: secure gateway/sync only if required
+├── deployment/                     # FUTURE: Windows installer and Android packaging
 ├── tests/
-│   ├── conftest.py
 │   ├── unit/
 │   ├── property/
 │   ├── contract/
@@ -718,37 +672,20 @@ MT5-HUMAN-NEXT/
 │   ├── platform/
 │   ├── performance/
 │   └── fixtures/
-│       ├── images/
-│       ├── ocr/
-│       ├── windows/
-│       └── datasets/
 ├── config/
-│   ├── application.example.yaml
-│   └── logging.example.yaml
-├── data/
-│   ├── .gitkeep
-│   ├── screenshots/
-│   ├── database/
-│   ├── exports/
-│   └── temporary/
-├── tools/
-│   ├── development/
-│   ├── validation/
-│   ├── audit/
-│   └── release/
+├── data/                           # runtime data; never commit secrets or user evidence by default
+├── tools/                          # development, validation, audit, release
 ├── pyproject.toml
 ├── uv.lock
 ├── README.md
 ├── LICENSE
 ├── SECURITY.md
 ├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
 ├── CHANGELOG.md
 ├── .gitignore
 ├── .gitattributes
 ├── .python-version
-├── .pre-commit-config.yaml
-└── .secrets.baseline (فقط در صورت فعال بودن ابزار متناظر)
+└── .pre-commit-config.yaml
 ~~~
 
 پوشه‌های GROWTH و زیرپوشه‌های آینده فقط هنگام وجود نیاز واقعی ایجاد می‌شوند. هر فایل باید مسئولیت یکتا، مصرف‌کننده واقعی و تست داشته باشد. هیچ package توخالی، abstraction تزئینی یا فایل placeholder پذیرفته نیست.
@@ -757,31 +694,40 @@ MT5-HUMAN-NEXT/
 
 | Package | مالکیت | خارج از مسئولیت |
 |---|---|---|
-| application | bootstrap، lifecycle، orchestration، state و هماهنگی use case | جزئیات OCR، SQL و Win32 |
-| contracts | مدل‌های typed، Protocol، event و error مشترک | I/O و orchestration |
-| desktop | process/window identity، focus، capture و ورودی UI | تفسیر نمودار و تصمیم معاملاتی |
-| vision | preprocessing، OCR، quality، visual recognition و evidence | کنترل ماوس و persistence |
-| charts | chart area، viewport، coordinates و drawing objects | سفارش و تصمیم سرمایه‌گذاری |
-| intelligence | perception، reasoning توصیفی، planning و confidence | صدور مجوز یا اجرای مستقیم |
-| interaction | authorization، allowlist، bounded UI actions و guard | معامله و دسترسی مستقیم به DB |
-| storage | schema، migration، transaction، repository و retention | تصمیم‌گیری و نمایش |
-| interface | dashboard، panels و presentation | bypass کردن policy یا دسترسی مستقیم به adapter |
-| configuration | parse، validate و ارائه تنظیمات معتبر | global mutable configuration |
+| domain | مدل‌ها و قواعد مستقل از پلتفرم | I/O، UI، شبکه و جزئیات زیرساخت |
+| contracts | DTO، Protocol، event، error و schemaهای نسخه‌بندی‌شده | اجرای I/O و orchestration |
+| ports | مرزهای صریح قابلیت‌های ورودی/خروجی | پیاده‌سازی concrete و منطق دامنه |
+| application | use case، lifecycle، orchestration و state | جزئیات Win32، OCR، SQL و شبکه |
+| adapters | پیاده‌سازی portها برای desktop، vision، persistence و integrations | تصمیم‌گیری دامنه و دورزدن safety |
+| desktop adapter | هویت process/window، focus، capture و ورودی محلی MT5 | تحلیل نمودار و منطق چندسکویی |
+| vision adapter | OCR، preprocessing و موتورهای بینایی | مجوز اقدام و persistence مستقیم |
+| charts | chart area، viewport، coordinates، drawing objects و verify | سفارش و تصمیم سرمایه‌گذاری |
+| indicators | catalog، انتخاب، پیکربندی، lifecycle و verify اندیکاتورهای بومی MT5 | توصیه معاملاتی و دسترسی به داده پنهان |
+| intelligence | perception، reasoning توصیفی، planning و confidence | صدور مجوز یا اجرای مستقیم action |
+| interaction | authorization workflow و bounded UI actions | سفارش‌گذاری و دسترسی مستقیم به DB |
 | safety | deny-first policy و ممنوعیت‌های قطعی | اعتماد به OCR به‌عنوان مجوز |
+| storage | schema، migration، transaction، repository و retention | تصمیم‌گیری و presentation |
+| interface | dashboard، panels و presentation | bypass کردن application یا safety |
+| configuration | parse، validate و ارائه تنظیمات معتبر و immutable | global mutable configuration |
 | observability | logs، metrics، traces و diagnostics | منطق دامنه |
+| clients (FUTURE) | رابط‌های مستقل PC/Android از طریق قراردادهای پایدار | مالکیت منطق دامنه و دسترسی مستقیم به MT5 internals |
+| integrations (FUTURE) | adapterهای opt-in برای Telegram و Email | دسترسی مستقیم به safety یا اجرای معامله |
+| authentication (FUTURE) | identity، sessions و secure recovery در فاز مصوب | ذخیره متن آشکار رمز و bypass مجوزها |
 
 ### 22.3 قواعد dependency direction
 
-1. contracts به هیچ package اجرایی وابسته نمی‌شود.
-2. application فقط به contracts و port/protocolها وابسته می‌شود، نه concrete adapterها.
-3. desktop، vision و storage قراردادها را پیاده می‌کنند؛ adapterها یکدیگر را دور نمی‌زنند.
-4. charts می‌تواند مدل‌های contracts و خروجی vision را مصرف کند؛ به interface یا storage وابسته نمی‌شود.
-5. intelligence فقط داده typed و evidence-bearing دریافت می‌کند؛ مجوز و اجرای action در اختیارش نیست.
-6. interaction قبل از هر input action، safety و authorization را enforce می‌کند.
-7. interface فقط application API را فراخوانی می‌کند.
-8. composition root تنها محل ساخت و اتصال concrete implementationها است.
-9. cycle در import graph یا runtime graph ممنوع است.
-10. تست معماری این قواعد را در CI enforce می‌کند؛ مستندات به‌تنهایی کافی نیستند.
+1. domain فقط به مدل‌ها و قواعد domain و کتابخانه استاندارد مجاز وابسته است؛ هیچ import از adapter، UI، شبکه یا سیستم‌عامل ندارد.
+2. contracts به domain یا زیرساخت concrete وابسته نمی‌شود؛ قراردادها باید کوچک، typed، versioned و مستقل باشند.
+3. ports قراردادهای ورودی/خروجی‌اند؛ application از آن‌ها استفاده می‌کند و adapterها آن‌ها را پیاده‌سازی می‌کنند.
+4. application به domain، contracts و ports وابسته می‌شود؛ هرگز concrete adapter را import نمی‌کند.
+5. adapters به سمت داخل (contracts/ports/domain) وابسته‌اند؛ وابستگی adapter به adapter دیگر ممنوع است مگر از طریق port صریح.
+6. intelligence فقط داده typed و evidence-bearing دریافت می‌کند؛ مجوز و اجرای action در اختیارش نیست.
+7. charts و indicators مسئول تحلیل/مدیریت اشیای بصری MT5 هستند؛ دسترسی مستقیم به database، network و OS فقط از طریق portهای مجاز است.
+8. interaction قبل از هر input action، safety و authorization را enforce می‌کند؛ مسیر اجرای سفارش در فاز فعلی وجود ندارد.
+9. interface و تمام clientها فقط application API/contract را فراخوانی می‌کنند؛ هیچ‌کدام به adapter داخلی یا storage مستقیم دسترسی ندارند.
+10. composition root تنها محل ساخت و اتصال concrete implementationها است.
+11. چرخه در import graph، runtime dependency graph یا event dependency ممنوع است.
+12. تست معماری این قواعد را در CI enforce می‌کند؛ مستندات به‌تنهایی کافی نیستند.
 
 ---
 
@@ -1454,29 +1400,29 @@ Confidence باید جداگانه برای chart identity، image quality، anc
 
 ```text
 MT5-HUMAN-NEXT/
-├── src/mt5_human/
-│   ├── domain/                 # مستقل از پلتفرم
-│   ├── application/            # use caseها و orchestration
-│   ├── contracts/              # قراردادهای نسخه‌بندی‌شده
-│   ├── ports/                  # مرزهای ورودی/خروجی
+├── src/mt5_human/               # همان هسته canonical بخش 22
+│   ├── domain/
+│   ├── contracts/
+│   ├── ports/
+│   ├── application/
 │   ├── adapters/
-│   │   ├── desktop/            # کنترل محلی MT5 روی PC
+│   │   ├── desktop/             # کنترل محلی MT5 روی Windows/PC
+│   │   ├── vision/
 │   │   ├── persistence/
-│   │   └── integrations/       # FUTURE: Telegram, Email
-│   ├── authentication/         # FUTURE: identity, sessions, recovery
-│   └── safety/
-├── clients/                    # FUTURE: desktop UI و Android app
-├── services/                   # FUTURE: ارتباط امن کلاینت‌ها، در صورت نیاز
-├── deployment/                 # FUTURE: بسته‌بندی Windows و Android
-├── docs/
-│   ├── ENGINEERING_CONSTITUTION_2026.md
-│   └── FUTURE_PLATFORM_ROADMAP.md  # در فاز مستندسازی آینده، نه اکنون
-└── tests/
-    ├── unit/
-    ├── contract/
-    ├── integration/
-    ├── security/
-    └── platform/                # FUTURE
+│   │   └── integrations/        # FUTURE: Telegram, Email
+│   ├── charts/
+│   ├── indicators/
+│   ├── intelligence/
+│   ├── interaction/
+│   ├── safety/
+│   ├── storage/
+│   ├── interface/
+│   ├── configuration/
+│   └── observability/
+├── clients/                     # FUTURE: PC UI و Android app
+├── services/                    # FUTURE: secure gateway/sync، فقط در صورت نیاز
+├── deployment/                  # FUTURE: Windows installer و Android packaging
+└── tests/                       # درخت تست canonical بخش 22
 ```
 
 این رزرو، جایگزین درخت هدف اصلی بخش 22 نیست و به معنی الزام به ساخت همه این packageها نیست. پیش از ایجاد هر package باید use case واقعی، مالکیت، مرز امنیتی، وابستگی‌ها و تست‌های آن تصویب شود. نام و محل نهایی پوشه‌ها ممکن است در ADR معماری تعیین شود.
@@ -1493,3 +1439,68 @@ MT5-HUMAN-NEXT/
 ### 37.5 اولویت زمانی و ممنوعیت اجرای زودهنگام
 
 اولویت فعلی تکمیل و ارزیابی هسته هوشمند MT5 روی PC است. قابلیت‌های Android، Telegram، Email، احراز هویت/بازیابی و همگام‌سازی فقط پس از تکمیل و ارزیابی مرحله اصلی و با تصمیم جداگانه وارد برنامه اجرایی می‌شوند. هیچ تاریخ یا مدت قطعی فرض نمی‌شود. ثبت در این سند مجوز ساخت، انتشار، اتصال حساب خارجی یا جمع‌آوری اطلاعات کاربر نیست.
+
+ 
+---
+
+## 38. تضمین توسعه‌پذیری و جلوگیری از بن‌بست معماری
+
+### 38.1 اصل معماری پایه
+
+- نسخه پایه یک **Modular Monolith** با مرزهای داخلی enforce‌شده است؛ microservice، message broker یا زیرساخت توزیع‌شده صرفاً به‌خاطر توسعه آینده اضافه نمی‌شود.
+- هدف، جداسازی منطق دامنه از سیستم‌عامل، UI، پایگاه‌داده، شبکه و ارائه‌دهندگان بیرونی است؛ نه ساخت abstractionهای بی‌مصرف.
+- بخش 22 تنها درخت canonical مخزن است. درخت بخش 37 فقط نمای رزرو قابلیت‌های آینده است و نباید با بخش 22 تعارض داشته باشد.
+- درخت، تضمین عدم بن‌بست نیست؛ تضمین فقط با پیاده‌سازی واقعی مرزها، آزمون معماری، شواهد مهاجرت و بازبینی تغییرات قابل ادعاست.
+
+### 38.2 قراردادهای توسعه و سازگاری
+
+- هر مرز بین ماژول‌ها باید قرارداد typed و مستند داشته باشد؛ قراردادهای عمومی/بین‌فرایندی versioned و دارای سیاست deprecation هستند.
+- تغییر breaking باید نسخه قرارداد را افزایش دهد، migration/compatibility plan داشته باشد و تا پایان پنجره مهاجرت، رفتار سازگاری تعریف‌شده را حفظ کند.
+- eventها باید schema version، شناسه correlation، زمان UTC و سیاست retry/idempotency مشخص داشته باشند؛ event bus داخلی به‌خودی‌خود تضمین تحویل یا exactly-once نیست.
+- هیچ ماژول نباید به جزئیات خصوصی ماژول دیگر (private class، جدول DB، مسیر فایل یا global state) وابسته شود.
+- plugin/extension system عمومی از ابتدا ساخته نمی‌شود؛ قابلیت جدید ابتدا به‌صورت ماژول داخلی و از طریق port/contract افزوده می‌شود. فقط با نیاز واقعی و threat model مستقل، مرز افزونه قابل بررسی است.
+
+### 38.3 جداسازی پلتفرم و کلاینت
+
+- منطق domain، intelligence، drawing/indicator selection و safety باید مستقل از Windows UI و Android UI بماند.
+- کنترل مستقیم ترمینال MT5 روی PC در desktop adapter اجرا می‌شود؛ Android فقط client آینده است و کنترل محلی پنجره Windows را مستقیماً انجام نمی‌دهد.
+- هر ارتباط Android–PC در آینده از gateway امن، احراز هویت‌شده، مجوزدهی per-device و API/contract نسخه‌بندی‌شده عبور می‌کند؛ اتصال مستقیم client به DB یا desktop internals ممنوع است.
+- Telegram و Email فقط adapterهای اختیاری notification/communication هستند؛ نباید مسیر فرمان حساس یا معامله ایجاد کنند.
+- نصب‌کننده‌ها و بسته‌بندی هر پلتفرم مستقل از منطق دامنه‌اند و باید release، امضا، rollback و تست سازگاری خود را داشته باشند.
+
+### 38.4 داده، ذخیره‌سازی و مهاجرت
+
+- فقط storage package مالک schema و migration است؛ هیچ ماژول دیگری SQL یا ساختار داخلی جدول‌ها را مصرف نمی‌کند.
+- migrationها باید شماره‌گذاری‌شده، قابل آزمون روی نسخه‌های واقعی پشتیبانی‌شده، دارای backup/restore plan و سیاست rollback یا forward-recovery باشند.
+- فرمت export و evidence باید schema version و provenance داشته باشد؛ تغییر فرمت بدون مهاجرت/نسخه‌بندی ممنوع است.
+- credentialها و tokenها در storage عمومی پروژه یا evidence/log ذخیره نمی‌شوند؛ secret store مخصوص پلتفرم/سرویس آینده لازم است.
+- حذف یا تغییر داده باید retention، auditability، privacy و بازیابی را رعایت کند.
+
+### 38.5 آزمون‌های ضدبن‌بست معماری
+
+پیش از پذیرش هر قابلیت جدید، این موارد باید در CI و بازبینی معماری enforce شوند:
+
+1. import-linter/architecture tests برای جهت وابستگی و منع cycle.
+2. contract tests برای هر port و adapter و client contract.
+3. تست مستقل ثابت‌ماندن domain/application هنگام تعویض adapter یا UI.
+4. migration tests از نسخه قبلی پایگاه‌داده به نسخه جدید و سناریوهای خرابی/بازیابی.
+5. compatibility tests برای نسخه‌های پشتیبانی‌شده قراردادها و schemaها.
+6. security tests برای authentication، gateway، integration tokens و revocation پیش از فعال‌سازی آن قابلیت‌ها.
+7. packaging/install/uninstall/upgrade/rollback smoke tests برای هر پلتفرم.
+8. end-to-end tests که ثابت کنند افزودن client یا integration محدودیت‌های safety را دور نمی‌زند.
+9. dependency graph و تغییرات coupling در هر PR بررسی شوند؛ افزایش coupling باید توجیه و تأیید شود.
+
+### 38.6 شرایطی که تغییر معماری مجاز است
+
+ساختار ثابت و غیرقابل تغییر نیست. اگر نیاز واقعی یا شواهد نشان دهد مرز فعلی مانع است، تغییر فقط از طریق ADR انجام می‌شود: مسئله و شواهد، گزینه‌ها، هزینه مهاجرت، اثر بر سازگاری، ریسک امنیتی، برنامه rollback و تست‌های پذیرش باید ثبت شوند. هدف جلوگیری از بازنویسی گسترده و تغییرات بی‌دلیل است، نه ممنوع‌کردن تکامل معماری.
+
+### 38.7 معیار ادعای توسعه‌پذیری
+
+تا وقتی موارد زیر در کد و CI اثبات نشده‌اند، عبارت «معماری آماده Android/Telegram/Email/Authentication» یا «بدون نیاز به بازنویسی» مجاز نیست:
+- مرزهای domain/application/contracts/ports/adapters واقعاً پیاده و import rules enforce شده باشند؛
+- یک adapter آزمایشی قابل تعویض بدون تغییر domain/application باشد؛
+- contract و schema versioning و migration tests وجود داشته باشد؛
+- threat model و security gate برای اتصال‌های بیرونی تصویب شده باشد؛
+- تست‌های architecture و compatibility در CI سبز و قابل بازتولید باشند.
+
+تا آن زمان عبارت دقیق فقط این است: «مسیر توسعه‌پذیری در طراحی پیش‌بینی شده؛ هنوز با کد و آزمون اثبات نشده است».
