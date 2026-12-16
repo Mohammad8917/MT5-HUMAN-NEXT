@@ -123,6 +123,20 @@ These are design blockers, not permission to choose convenient defaults. They re
 
 **Governing records:** PH-00 CAP-OBS-002, Domain Ownership Matrix, DEP-001, CT-WIN-002.
 
+### 3.7 Native tool catalogue consumer direction
+
+**Finding:** PH-00 and the acceptance matrix listed Intelligence as a consumer of CAP-TOOLS-001/CT-TOOLS-001, while the dependency authorization register defines the current direction as MT5 Tools consuming Intelligence analysis (DEP-006) and MT5 Interaction consuming the native catalog (DEP-008). The contract text also described Intelligence as a possible catalog consumer without an authorized current edge.
+
+**Risk:** Intelligence could become coupled to MT5-specific UI/catalog details, reversing the intended responsibility: Intelligence describes chart state; MT5 Tools selects native tools using that result and its own catalog.
+
+**Correction recorded:**
+- CAP-TOOLS-001 consumers are now MT5 Interaction and Validation.
+- CT-TOOLS-001 consumers are MT5 Tools selection logic, MT5 Interaction and Validation.
+- Intelligence remains the provider of descriptive chart-state results through CT-INTEL-001 and is not a current consumer of the MT5-specific catalog.
+- Any future catalog-summary consumer requires a concrete CAP/use case and a separately authorized dependency edge.
+
+**Governing records:** DEP-006, DEP-008, CT-INTEL-001, CT-TOOLS-001.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
