@@ -8,7 +8,7 @@
 **System map:** `docs/architecture/SYSTEM_ARCHITECTURE_MAP_2026.md`  
 **Constitution:** `docs/ENGINEERING_CONSTITUTION_2026.md`
 
-> This matrix establishes proposed single ownership and dependency boundaries. It does not assert that the listed packages, contracts, adapters, tests, or runtime capabilities exist. Final ownership must be reconciled with source audit evidence, requirements, and approved acceptance criteria before implementation or code transfer.
+> This matrix establishes proposed single ownership and dependency boundaries. It does not assert that the listed packages, contracts, adapters, tests, or runtime capabilities exist. Final ownership must be reconciled with approved product requirements, actual platform constraints, and acceptance criteria before implementation.
 
 ## 1. Decision rules
 
@@ -171,7 +171,7 @@ A proposed capability cannot move to implementation until all applicable items a
 - [ ] Contract, negative, architecture and integration tests are designed.
 - [ ] Traceability to the Engineering Constitution is checked.
 - [ ] Options and trade-offs are documented for any new abstraction or boundary.
-- [ ] Required approval for code transfer or implementation is obtained.
+- [ ] Required approval for implementation is obtained.
 
 A checked list is evidence of process only when supported by reviewable artifacts and test results. It is not proof by itself.
 
@@ -179,7 +179,7 @@ A checked list is evidence of process only when supported by reviewable artifact
 
 The following require PH-00/PH-01 evidence:
 
-1. Exact source modules and files to map to each capability.
+1. Exact target modules and files to own each approved capability.
 2. Whether the proposed ownership rows should be split or combined based on actual cohesion and change patterns.
 3. Exact package names and import roots.
 4. Exact contract identifiers, Python types, serialization formats and versioning policy.
@@ -194,6 +194,6 @@ Do not turn these unknowns into assumptions. Record evidence, alternatives, trad
 
 ## 11. Next required artifact
 
-After the source audit and requirements traceability, create a machine-readable dependency policy (for example, an import-boundary configuration) and architecture tests that enforce the approved graph. The configuration must be derived from the final package tree; do not invent package paths before the audit.
+After requirements traceability and architecture review, create a machine-readable dependency policy (for example, an import-boundary configuration) and architecture tests that enforce the approved graph. The configuration must be derived from the approved target package tree; do not invent package paths before ownership and contracts are settled.
 
-The next design review must validate every proposed row and edge against the source repository and the 40-section Engineering Constitution. No code transfer, implementation, merge, or branch-protection mutation is authorized by this matrix.
+The next design review must validate every proposed row and edge against the approved product requirements and the 40-section Engineering Constitution. No implementation, merge, or branch-protection mutation is authorized by this matrix.
