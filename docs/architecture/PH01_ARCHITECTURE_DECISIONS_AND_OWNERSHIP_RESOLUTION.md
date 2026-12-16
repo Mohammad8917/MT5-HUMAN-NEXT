@@ -3,7 +3,7 @@
 **Status:** Reviewed design decisions for responsibility ownership; implementation mapping remains gated.  
 **Phase:** PH-01 — architecture and ownership resolution  
 **Date:** 2026-12-16  
-**Working branch:** `docs/engineering-constitution-2026`  
+**Working branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Decision basis:** PH-00 capability register, PH-01 acceptance matrix, Architecture Decision 001, System Architecture Map, Domain Ownership and Dependency Matrix, Cross-Workstream Contracts.
 
 > This record resolves only decisions supported by the approved product scope and existing contract design. It does not invent target-specific facts, package paths, API schemas, performance limits, or runtime compatibility. A decision in this document is a design constraint, not evidence of implementation.
@@ -144,15 +144,27 @@ The decisions above require the following dependency direction:
 
 Every concrete dependency edge still requires a named CAP/use case and architecture test. This list is not permission to create all possible imports.
 
-## 10. Required updates to governing design records
+## 10. Governing-record consistency and remaining validation
 
-Before PH-01 can be declared complete:
-1. Update the Cross-Workstream Contract document's CT-DATA-001 ownership language to reflect ADR-PH01-001.
-2. Update the System Architecture Map's open-decision section to reflect ADR-PH01-002 and ADR-PH01-003.
-3. Update the Domain Ownership Matrix's repository-port, time ownership and application orchestration rows to reflect these decisions.
-4. Link this decision record from PH-00 and the PH-01 Acceptance Matrix.
-5. Review the dependency graph against these decisions; do not generate import rules until the package tree is approved.
-6. Have Validation independently review traceability and decision consistency.
+### 10.1 Completed document-level consistency checks
+
+The following updates are present in the current documentation snapshot and were re-read against this decision record:
+
+1. **CT-DATA-001 ownership:** the Cross-Workstream Contract assigns repository-port semantics to each domain owner and concrete persistence adapters to Data Storage (ADR-PH01-001).
+2. **System Architecture Map:** it records MT5 Interaction as owner of sensitive UI workflow orchestration and Engineering as owner of composition-root mechanisms; it also records consumer-owned clock ports and producer-owned timestamp meaning (ADR-PH01-002/003).
+3. **Domain Ownership Matrix:** its repository-port, application-facing role, orchestration, and clock rows reflect ADR-PH01-001 through ADR-PH01-003.
+4. **Traceability links:** PH-00 lists this decision record as a governing document, and the PH-01 Acceptance Matrix explicitly points to it.
+5. **Dependency design consistency:** the Dependency Edge Authorization Matrix reflects the ownership and direction constraints. The traceability audit records a document-level owner check for DEP-001 through DEP-011, and the cycle audit records an acyclic design-level candidate graph.
+
+These are document-consistency results only. They do not prove semantic completeness of all contracts, an executable import graph, or runtime conformance.
+
+### 10.2 Remaining work before PH-01 completion
+
+1. **Independent Validation review remains OPEN.** The current traceability document review is not evidence that the separate Validation workstream independently reviewed and accepted the decisions. Require a review record tied to exact document SHAs, reviewer identity, findings, and disposition.
+2. **Executable dependency enforcement remains BLOCKED.** Package roots and exact contract schemas remain open under ADR-PH01-008/009. Do not create import rules or claim architecture-test PASS until the package mapping is approved and executable tests run against the actual source tree.
+3. **Contract semantic completeness remains NOT PROVEN.** Each of the 16 CT entries must independently complete the boundary-specific acceptance gate, including typed input/output schemas, error taxonomy, timeout/cancellation/retry applicability, lifecycle/concurrency, compatibility/versioning, and positive/negative/adapter tests. Mark a dimension not applicable only with a contract-specific rationale and owner approval.
+
+This record does not close any target-dependent open decision in sections 1 or 8.
 
 ## 11. Decision status and implementation gate
 
