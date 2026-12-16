@@ -1,7 +1,7 @@
 # MT5-HUMAN-NEXT — Engineering Constitution 2026
 
-**وضعیت:** پیش‌نویس کنترل‌شده و به‌روز‌شده بر پایه شواهد قابل‌دسترسی؛ ممیزی عمیق کد و قابلیت‌ها هنوز انجام نشده  
-**نسخه سند:** 0.3.0  
+**وضعیت:** نسخه 0.4.0؛ قانون اساسی مهندسی و نقشه معماری/انتقال جامع بر مبنای snapshot مبدأ؛ ممیزی رفتاری خط‌به‌خط و پذیرش پیاده‌سازی همچنان جداگانه الزامی است  
+**نسخه سند:** 0.4.0  
 **تاریخ:** 2026-12-16  
 **مخزن:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **شاخه:** `docs/engineering-constitution-2026`  
@@ -41,7 +41,7 @@
 
 ## 3. ساختار درختی اولیه (پیشنهاد 0.1.0؛ دیگر مبنای انتقال نیست)
 
-**این درخت منسوخ‌شده و صرفاً سابقه پیشنهاد اولیه است.** بخش 16 سند، معماری انتقال‌پذیر و نگاشت‌شده به ساختار واقعی مبدأ را جایگزین می‌کند. تا تکمیل inventory و import graph، ساخت packageهای جدید بر اساس این درخت ممنوع است.
+**این درخت منسوخ‌شده و صرفاً سابقه پیشنهاد اولیه است.** بخش‌های 16 و 22 تا 30 سند، معماری انتقال‌پذیر، درخت هدف، نگاشت فایل‌به‌فایل و قواعد اجرایی را تعریف می‌کنند؛ بخش 22 مرجع نهایی درخت هدف است. تا تکمیل inventory و import graph، ساخت packageهای جدید بر اساس این درخت ممنوع است.
 
 ### پیشنهاد اولیه (برای سابقه)
 
@@ -463,7 +463,8 @@ Allowlist باید دقیق و محدود باشد؛ نمونه‌های مجا�
 
 - 0.1.0 — پیش‌نویس اولیه؛ درخت معماری آن صرفاً فرضیه بود.
 - 0.2.0 — تعریف مأموریت محصول دقیق‌تر شد؛ درخت حدسی به‌عنوان مبنای انتقال کنار گذاشته شد؛ packageهای واقعی مبدأ نگاشت شدند؛ چرخه مشاهده تا تعامل، CAPها، ممنوعیت‌های ایمنی، وضعیت شواهد و خط سازگاری Python 3.11–3.14.5 صریح شدند.
-- 0.3.0 — وضعیت نسخه‌های پایدار Python تا 2026-12-16، شمارش فایل‌های محصول/تست و خروجی واقعی CI روی commit ممیزی‌شده ثبت شد؛ موارد SKIP و محدودیت‌های محیطی صریح شدند؛ ناسازگاری شمارش 43/42 فایل اصلاح شد. ممیزی عمیق عمداً به مرحله بعد موکول است.
+- 0.3.0 — وضعیت نسخه‌های پایدار Python، شمارش فایل‌ها و خروجی CI ثبت شد؛ محدودیت‌های SKIP صریح شدند.
+- 0.4.0 — درخت هدف جامع، نگاشت تمام فایل‌های Python مبدأ در snapshot مشخص، نگاشت تمام فایل‌های تست، ساختار CI/مستندات/امنیت/عملیات، مرزهای وابستگی، مدل داده و شواهد، چرخه عمر و معیارهای پذیرش اضافه شد. این نسخه نقشه معماری و انتقال را کامل‌تر می‌کند، اما جایگزین ممیزی رفتاری کد یا اثبات قابلیت‌ها نیست.
 
 ---
 
@@ -559,3 +560,616 @@ https://github.com/Mohammad8917/mt5-human/actions/runs/49657937600
 | بازبینی مستقل و تصویب نهایی سند | انجام نشده |
 
 **قاعده انتشار:** نسخه 0.3.0 یک baseline مستند و کنترل‌شده است؛ نه تأیید نهایی معماری، نه تضمین کیفیت 100 درصد و نه مجوز انتقال کد. ممیزی عمیق باید در بازنگری بعدی، با snapshot تازه مخزن، import graph، همه تست‌ها و شواهد قابل تکرار انجام شود.
+
+---
+
+## 22. درخت معماری هدف جامع MT5-HUMAN-NEXT
+
+این بخش مرجع نهایی درخت مقصد است. معماری پایه یک Modular Monolith است: یک برنامه و چرخه انتشار واحد با مرزهای ماژولی روشن، قراردادهای تایپ‌شده و جهت وابستگی enforce‌شده. Microservices و توزیع فرایندها بدون نیاز اثبات‌شده وارد طرح پایه نمی‌شوند.
+
+### 22.1 درخت مخزن مقصد
+
+علامت BASE یعنی پایه مخزن؛ CORE یعنی مرز اصلی محصول؛ GROWTH یعنی محل توسعه مشروط؛ GATE یعنی کنترل کیفیت. وجود مسیر در طرح، مجوز ساخت فایل خالی یا placeholder نیست.
+
+~~~text
+MT5-HUMAN-NEXT/
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml
+│   │   ├── compatibility.yml
+│   │   ├── quality.yml
+│   │   ├── security.yml
+│   │   └── release.yml
+│   ├── dependabot.yml
+│   └── CODEOWNERS
+├── docs/
+│   ├── ENGINEERING_CONSTITUTION_2026.md
+│   ├── architecture/
+│   │   ├── system-context.md
+│   │   ├── runtime-sequence.md
+│   │   ├── package-map.md
+│   │   ├── dependency-rules.md
+│   │   ├── data-flow-and-evidence.md
+│   │   └── decision-records/
+│   ├── product/
+│   │   ├── scope-and-non-goals.md
+│   │   ├── capability-catalog.md
+│   │   └── interaction-catalog.md
+│   ├── safety/
+│   │   ├── safety-case.md
+│   │   ├── prohibited-actions.md
+│   │   └── human-authorization.md
+│   ├── security/
+│   │   ├── threat-model.md
+│   │   ├── data-classification.md
+│   │   └── vulnerability-response.md
+│   ├── quality/
+│   │   ├── test-strategy.md
+│   │   ├── compatibility-matrix.md
+│   │   └── coverage-and-mutation.md
+│   ├── operations/
+│   │   ├── installation.md
+│   │   ├── configuration.md
+│   │   ├── troubleshooting.md
+│   │   ├── backup-and-recovery.md
+│   │   └── release-and-rollback.md
+│   ├── audits/
+│   │   ├── source-inventory/
+│   │   ├── architecture/
+│   │   ├── security/
+│   │   └── releases/
+│   └── decisions/
+│       └── ADR-NNNN-short-title.md
+├── src/
+│   └── mt5_human/
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── application/
+│       │   ├── __init__.py
+│       │   ├── bootstrap.py
+│       │   ├── lifecycle.py
+│       │   ├── orchestration.py
+│       │   ├── state/
+│       │   └── events/
+│       ├── contracts/
+│       │   ├── __init__.py
+│       │   ├── models/
+│       │   ├── protocols/
+│       │   ├── events/
+│       │   └── errors/
+│       ├── desktop/
+│       │   ├── __init__.py
+│       │   ├── runtime/
+│       │   ├── windows/
+│       │   ├── focus/
+│       │   ├── capture/
+│       │   └── input/
+│       ├── vision/
+│       │   ├── __init__.py
+│       │   ├── preprocessing/
+│       │   ├── ocr/
+│       │   ├── recognition/
+│       │   ├── quality/
+│       │   └── evidence/
+│       ├── charts/
+│       │   ├── __init__.py
+│       │   ├── recognition/
+│       │   ├── coordinates/
+│       │   ├── viewport/
+│       │   ├── objects/
+│       │   └── drawing/
+│       ├── intelligence/
+│       │   ├── __init__.py
+│       │   ├── perception/
+│       │   ├── reasoning/
+│       │   ├── planning/
+│       │   ├── confidence/
+│       │   └── verification/
+│       ├── interaction/
+│       │   ├── __init__.py
+│       │   ├── authorization/
+│       │   ├── policies/
+│       │   ├── actions/
+│       │   └── safety/
+│       ├── storage/
+│       │   ├── __init__.py
+│       │   ├── database/
+│       │   ├── repositories/
+│       │   ├── migrations/
+│       │   └── retention/
+│       ├── interface/
+│       │   ├── __init__.py
+│       │   ├── dashboard/
+│       │   ├── panels/
+│       │   └── presentation/
+│       ├── configuration/
+│       │   ├── __init__.py
+│       │   ├── settings.py
+│       │   └── validation.py
+│       ├── safety/
+│       │   ├── __init__.py
+│       │   ├── policy.py
+│       │   ├── prohibited_actions.py
+│       │   └── authorization_rules.py
+│       └── observability/
+│           ├── __init__.py
+│           ├── logging/
+│           ├── metrics/
+│           ├── tracing/
+│           └── diagnostics/
+├── tests/
+│   ├── conftest.py
+│   ├── unit/
+│   ├── property/
+│   ├── contract/
+│   ├── integration/
+│   ├── end_to_end/
+│   ├── architecture/
+│   ├── safety/
+│   ├── security/
+│   ├── regression/
+│   ├── platform/
+│   ├── performance/
+│   └── fixtures/
+│       ├── images/
+│       ├── ocr/
+│       ├── windows/
+│       └── datasets/
+├── config/
+│   ├── application.example.yaml
+│   └── logging.example.yaml
+├── data/
+│   ├── .gitkeep
+│   ├── screenshots/
+│   ├── database/
+│   ├── exports/
+│   └── temporary/
+├── tools/
+│   ├── development/
+│   ├── validation/
+│   ├── audit/
+│   └── release/
+├── pyproject.toml
+├── uv.lock
+├── README.md
+├── LICENSE
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── CHANGELOG.md
+├── .gitignore
+├── .gitattributes
+├── .python-version
+├── .pre-commit-config.yaml
+└── .secrets.baseline (فقط در صورت فعال بودن ابزار متناظر)
+~~~
+
+پوشه‌های GROWTH و زیرپوشه‌های آینده فقط هنگام وجود نیاز واقعی ایجاد می‌شوند. هر فایل باید مسئولیت یکتا، مصرف‌کننده واقعی و تست داشته باشد. هیچ package توخالی، abstraction تزئینی یا فایل placeholder پذیرفته نیست.
+
+### 22.2 مسئولیت انحصاری هر package
+
+| Package | مالکیت | خارج از مسئولیت |
+|---|---|---|
+| application | bootstrap، lifecycle، orchestration، state و هماهنگی use case | جزئیات OCR، SQL و Win32 |
+| contracts | مدل‌های typed، Protocol، event و error مشترک | I/O و orchestration |
+| desktop | process/window identity، focus، capture و ورودی UI | تفسیر نمودار و تصمیم معاملاتی |
+| vision | preprocessing، OCR، quality، visual recognition و evidence | کنترل ماوس و persistence |
+| charts | chart area، viewport، coordinates و drawing objects | سفارش و تصمیم سرمایه‌گذاری |
+| intelligence | perception، reasoning توصیفی، planning و confidence | صدور مجوز یا اجرای مستقیم |
+| interaction | authorization، allowlist، bounded UI actions و guard | معامله و دسترسی مستقیم به DB |
+| storage | schema، migration، transaction، repository و retention | تصمیم‌گیری و نمایش |
+| interface | dashboard، panels و presentation | bypass کردن policy یا دسترسی مستقیم به adapter |
+| configuration | parse، validate و ارائه تنظیمات معتبر | global mutable configuration |
+| safety | deny-first policy و ممنوعیت‌های قطعی | اعتماد به OCR به‌عنوان مجوز |
+| observability | logs، metrics، traces و diagnostics | منطق دامنه |
+
+### 22.3 قواعد dependency direction
+
+1. contracts به هیچ package اجرایی وابسته نمی‌شود.
+2. application فقط به contracts و port/protocolها وابسته می‌شود، نه concrete adapterها.
+3. desktop، vision و storage قراردادها را پیاده می‌کنند؛ adapterها یکدیگر را دور نمی‌زنند.
+4. charts می‌تواند مدل‌های contracts و خروجی vision را مصرف کند؛ به interface یا storage وابسته نمی‌شود.
+5. intelligence فقط داده typed و evidence-bearing دریافت می‌کند؛ مجوز و اجرای action در اختیارش نیست.
+6. interaction قبل از هر input action، safety و authorization را enforce می‌کند.
+7. interface فقط application API را فراخوانی می‌کند.
+8. composition root تنها محل ساخت و اتصال concrete implementationها است.
+9. cycle در import graph یا runtime graph ممنوع است.
+10. تست معماری این قواعد را در CI enforce می‌کند؛ مستندات به‌تنهایی کافی نیستند.
+
+---
+
+## 23. نگاشت کامل snapshot مبدأ به مقصد
+
+مبنای این نگاشت درخت کامل مخزن Mohammad8917/mt5-human در commit زیر است:
+907ca71f9e5cb9f0e6e0c404340952b17351e2b5
+درخت API دارای truncated=false بود. نگاشت مسیر، inventory را اثبات می‌کند؛ نه مسئولیت واقعی کد یا صحت رفتار را. پیش از انتقال، محتوا و importها باید بررسی شوند.
+
+### 23.1 تمام فایل‌های Python محصول
+
+| مسیر مبدأ | مقصد پیشنهادی در NEXT |
+|---|---|
+| src/mt5_human/__init__.py | src/mt5_human/__init__.py |
+| src/mt5_human/main.py | src/mt5_human/__main__.py و application/bootstrap.py؛ پس از تفکیک entry point |
+| charts/__init__.py | charts/__init__.py |
+| charts/chart_reader.py | charts/recognition/chart_reader.py |
+| contracts/__init__.py | contracts/__init__.py |
+| contracts/evidence.py | contracts/models/evidence.py |
+| contracts/observations.py | contracts/models/observations.py |
+| core/__init__.py | application/__init__.py |
+| core/application.py | application/bootstrap.py |
+| core/configuration.py | configuration/settings.py و configuration/validation.py |
+| core/event_bus.py | application/events/event_bus.py |
+| core/lifecycle.py | application/lifecycle.py |
+| core/observation_pipeline.py | application/orchestration.py |
+| core/state_manager.py | application/state/state_manager.py |
+| desktop/__init__.py | desktop/__init__.py |
+| desktop/desktop_state.py | desktop/runtime/desktop_state.py |
+| desktop/screen_capture.py | desktop/capture/screen_capture.py |
+| desktop/terminal_launcher.py | desktop/runtime/terminal_launcher.py |
+| desktop/window_focus.py | desktop/focus/window_focus.py |
+| desktop/window_manager.py | desktop/windows/window_manager.py |
+| intelligence/__init__.py | intelligence/__init__.py |
+| intelligence/reasoning/__init__.py | intelligence/reasoning/__init__.py |
+| intelligence/reasoning/analysis_report.py | intelligence/reasoning/analysis_report.py |
+| interaction/__init__.py | interaction/__init__.py |
+| interaction/permissions/__init__.py | interaction/authorization/__init__.py |
+| interaction/permissions/allowed_actions.py | interaction/policies/allowed_actions.py و safety/prohibited_actions.py؛ با تفکیک allow/deny |
+| interaction/permissions/interaction_guard.py | interaction/authorization/interaction_guard.py |
+| interface/__init__.py | interface/__init__.py |
+| interface/analysis_panel.py | interface/panels/analysis_panel.py |
+| interface/dashboard.py | interface/dashboard/dashboard.py |
+| interface/terminal_panel.py | interface/panels/terminal_panel.py |
+| manual_trading/__init__.py | safety/__init__.py؛ پس از انتقال کامل و بررسی imports |
+| manual_trading/trading_policy.py | safety/policy.py؛ فقط سیاست محدودکننده، نه معامله |
+| storage/__init__.py | storage/__init__.py |
+| storage/analysis_repository.py | storage/repositories/analysis_repository.py |
+| storage/database.py | storage/database/connection.py |
+| storage/observation_repository.py | storage/repositories/observation_repository.py |
+| storage/screenshot_repository.py | storage/repositories/screenshot_repository.py |
+| vision/__init__.py | vision/__init__.py |
+| vision/coordinate_mapper.py | charts/coordinates/coordinate_mapper.py؛ با تأیید مالکیت واقعی |
+| vision/image_preprocessor.py | vision/preprocessing/image_preprocessor.py |
+| vision/text_recognition.py | vision/ocr/text_recognition.py |
+
+هر فایل باید disposition نهایی COPY، ADAPT، SPLIT، REWRITE یا REJECT داشته باشد. اگر یک فایل چند مسئولیت دارد، انتقال یک‌به‌یک ممنوع است؛ ابتدا مسئولیت‌ها و تست‌های characterization تفکیک می‌شوند. هیچ مسیر مبدأ بدون تصمیم و دلیل ثبت‌شده رها نمی‌شود.
+
+### 23.2 تمام فایل‌های تست مبدأ
+
+| فایل مبدأ | دسته/مقصد اصلی پیشنهادی |
+|---|---|
+| tests/__init__.py | حفظ؛ حذف فقط با اثبات بی‌اثر بودن package semantics |
+| tests/test_application.py | integration/application و unit/bootstrap |
+| tests/test_charts.py | unit/charts و contract/charts |
+| tests/test_configuration.py | unit/configuration |
+| tests/test_contracts.py | contract/models |
+| tests/test_desktop.py | unit/desktop و platform/windows |
+| tests/test_event_bus.py | unit/application/events |
+| tests/test_intelligence.py | unit/intelligence |
+| tests/test_interface.py | integration/interface |
+| tests/test_lifecycle.py | unit/application/lifecycle و integration shutdown |
+| tests/test_main.py | integration/entrypoint |
+| tests/test_observation_pipeline.py | integration/pipeline و regression |
+| tests/test_safety.py | safety و security |
+| tests/test_state_manager.py | unit/application/state |
+| tests/test_storage.py | unit/storage و integration/storage |
+| tests/test_terminal_launcher.py | platform/desktop و contract |
+| tests/test_vision.py | unit/vision و contract/ocr |
+
+تعداد snapshot: 17 فایل Python در tests شامل tests/__init__.py و 16 ماژول test_*. هیچ تستی با انتقال پوشه نباید از collection خارج شود. node IDها و تعداد parameterها قبل/بعد مقایسه می‌شوند. حذف assertion، افزایش tolerance، mock-only کردن تست واقعی یا تغییر معنا برای سبزشدن ممنوع است.
+
+### 23.3 تمام فایل‌های غیر Python snapshot
+
+| مسیر مبدأ | سیاست مقصد |
+|---|---|
+| .github/workflows/ci.yml | حفظ gateها و بازطراحی کنترل‌شده CI |
+| .gitignore | بازبینی؛ runtime data و secrets از Git خارج بمانند |
+| README.md | مستندات کاربری و محدوده بدون ادعای اثبات‌نشده |
+| config/application.yaml | تبدیل به config/application.example.yaml؛ حذف هر secret یا مسیر شخصی |
+| data/screenshots/.gitkeep | فقط نگهداری پوشه خالی؛ تصویر واقعی با سیاست داده |
+| docs/ROADMAP.md | ادغام با roadmap جدید با حفظ تاریخچه تصمیم‌ها |
+| pyproject.toml | بازطراحی packaging/tool configuration با ماتریس اثبات‌شده |
+| uv.lock | بازتولید با نسخه uv قفل‌شده؛ ویرایش دستی ممنوع |
+
+در snapshot، 42 فایل Python محصول، 17 فایل Python تست و 8 blob غیر Python ثبت شده است؛ مجموع 67 blob. شمارش فایل، معادل تعداد test case نیست.
+
+---
+
+## 24. چرخه اجرایی و کاتالوگ قابلیت‌ها
+
+### 24.1 زنجیره end-to-end اجباری
+
+~~~text
+Start
+ -> Validate configuration and dependencies
+ -> Locate MT5 process and target window
+ -> Verify executable, PID/HWND, title and state
+ -> Acquire focus under policy
+ -> Capture screenshot and metadata
+ -> Validate integrity, freshness and quality
+ -> Deduplicate frames under bounded buffer policy
+ -> OCR and visual perception
+ -> Resolve symbol, timeframe, chart region and viewport
+ -> Attach confidence, provenance and immutable evidence
+ -> Build descriptive state and bounded UI-only plan
+ -> Enforce allowlist + deny policy + authorization
+ -> Obtain explicit human approval when required
+ -> Execute exactly one bounded UI action
+ -> Capture a fresh frame
+ -> Verify expected postcondition
+ -> Persist evidence, decision and outcome
+ -> Continue monitoring or stop safely
+~~~
+
+شکست هر مرحله باید به توقف امن منجر شود. داده stale، مختصات قدیمی، approval منقضی یا هویت پنجره نامعلوم قابل استفاده مجدد نیست. تغییر symbol، timeframe، zoom، scroll، focus، window size یا DPI باید داده وابسته را invalidate کند.
+
+### 24.2 فهرست CAPهای الزامی
+
+| شناسه | قابلیت | معیار اثبات |
+|---|---|---|
+| CAP-01 | شناسایی ترمینال | تطبیق process، executable، PID/HWND و title؛ رد پنجره مشابه |
+| CAP-02 | وضعیت پنجره | visible/minimized/foreground/focus معتبر |
+| CAP-03 | بازیابی پنجره | restore/focus و تأیید state جدید |
+| CAP-04 | capture | ابعاد، pixel format، timestamp، source identity و خطای صریح |
+| CAP-05 | پایش پیوسته | نرخ کنترل‌شده، cancellation، backpressure و shutdown |
+| CAP-06 | تشخیص فریم تکراری | hash/معیار مستند؛ عدم حذف تغییر واقعی |
+| CAP-07 | پاک‌سازی بافر | سقف حافظه، retention و جلوگیری از leak |
+| CAP-08 | کیفیت تصویر | blur، occlusion، crop، DPI، contrast و freshness |
+| CAP-09 | OCR | text، bounding box، engine/version، language و confidence |
+| CAP-10 | هویت نمودار | symbol/timeframe با شواهد سازگار؛ ابهام => توقف |
+| CAP-11 | ناحیه نمودار | chart area، panels، scale و viewport |
+| CAP-12 | مختصات | DPI، scaling، zoom، scroll، origin و bounds |
+| CAP-13 | تغییر symbol | UI-only و verify پس از تغییر |
+| CAP-14 | تغییر timeframe | UI-only، تشخیص مجدد و invalidate مختصات |
+| CAP-15 | zoom | zoom محدود و تأیید viewport جدید |
+| CAP-16 | scroll/pan | پیمایش کنترل‌شده و تشخیص مجدد viewport |
+| CAP-17 | ابزارهای رسم | catalog مصوب، انتخاب/ایجاد و verify |
+| CAP-18 | اصلاح رسم | مالکیت، اعتبارسنجی، حذف/بازرسم کنترل‌شده |
+| CAP-19 | رنگ/سبک timeframe | policy صریح و قابل ممیزی |
+| CAP-20 | تحلیل توصیفی | گزارش مبتنی بر شواهد، بدون توصیه |
+| CAP-21 | confidence | confidence هر جزء و threshold مختص action |
+| CAP-22 | authorization | approval محدود به action/target/state/time |
+| CAP-23 | safety | عدم امکان سفارش از تمام مسیرهای محصول |
+| CAP-24 | persistence | ارتباط observation/report/screenshot/action و hash |
+| CAP-25 | retrieval | get_by_id، query، ordering، pagination و validation |
+| CAP-26 | lifecycle | start/stop/cancel/unsubscribe و cleanup |
+| CAP-27 | recovery | focus loss، crash، timeout، disconnect و DB failure |
+| CAP-28 | interface | نمایش وضعیت/شواهد و approval بدون bypass |
+| CAP-29 | observability | correlation ID، structured logs و diagnostics امن |
+| CAP-30 | portability | نصب و تست در OSهای اعلام‌شده |
+| CAP-31 | performance | latency، throughput، memory و CPU benchmark |
+| CAP-32 | backup/restore | integrity، schema version و recovery test |
+
+این CAPها الزامات هستند، نه ادعای پیاده‌سازی. هر CAP باید به فایل، test ID، commit و evidence متصل شود.
+
+### 24.3 سیاست عملیات بصری
+
+- عملیات پایه مجاز، مشروط به allowlist و verification: focus_window، switch_symbol، switch_timeframe، zoom_in، zoom_out و scroll.
+- ابزارهای ترسیمی تنها پس از ثبت catalog، پارامترها، اثر مورد انتظار، محدوده مختصات و تست واقعی MT5 مجاز می‌شوند.
+- کلیک، drag، hotkey و context menu باید به intent تایپ‌شده و bounded action تبدیل شوند؛ macro آزاد مجاز نیست.
+- پس از هر action، screenshot تازه و بررسی postcondition الزامی است.
+- هر تغییر محیطی، approval قبلی را باطل می‌کند.
+- approval به یک action و target و state fingerprint و زمان اعتبار محدود است.
+- توقف اضطراری باید actionهای در صف را لغو کند.
+
+### 24.4 ممنوعیت مطلق و enforcement
+
+MT5 Python API، MQL5 bridge، ارسال سفارش، مدیریت سفارش، buy، sell، close، modify، new order، one-click و هر مسیر معادل ممنوع است. کنترل چندلایه لازم است:
+1. dependency/import inventory بدون API/bridge ممنوع.
+2. command model فقط UI actionهای allowlisted.
+3. deny-by-default policy مستقل.
+4. interaction guard پیش از adapter.
+5. adapter ورودی فاقد متد سفارش یا command آزاد.
+6. interface بدون مسیر bypass.
+7. تست منفی برای alias، hotkey، مسیر غیرمستقیم و UI control.
+8. architecture test و static scan در CI.
+9. تست runtime روی build و MT5 کنترل‌شده.
+10. هر فرمان ناشناخته ممنوع.
+
+ثابت‌های اجباری automated_order_execution=false و human_confirmation_required=true هستند؛ وجود config به‌تنهایی enforcement نیست.
+
+---
+
+## 25. داده، شواهد، storage و زمان
+
+### 25.1 provenance شواهد
+
+زنجیره ردیابی باید به شکل زیر قابل بازسازی باشد:
+
+~~~text
+capture_id
+ -> frame hash
+ -> observation_id
+ -> perception result
+ -> analysis/report_id
+ -> proposed action
+ -> authorization_id
+ -> action result
+ -> verification capture_id
+~~~
+
+هر capture شامل hash، timestamp، dimensions، pixel format، source/window identity و نسخه pipeline است. OCR شامل متن، bounding box، زبان، engine/version و confidence است. شواهد پس از ثبت نباید بی‌صدا تغییر کنند؛ redaction یا اصلاح باید نسخه و دلیل داشته باشد. screenshot حاوی داده شخصی فقط با سیاست retention و مجوز روشن ذخیره می‌شود.
+
+### 25.2 storage و integrity
+
+- SQLite با query پارامتری، foreign key enforcement، transaction صریح، timeout و lifecycle مدیریت‌شده.
+- migration نسخه‌دار و قابل‌آزمون؛ recovery plan برای migration برگشت‌ناپذیر.
+- repository دارای interface typed و خطاهای طبقه‌بندی‌شده.
+- consistency فایل تصویر و DB؛ orphan file و dangling reference قابل کشف باشند.
+- backup/restore با integrity check و تست واقعی بازیابی.
+- runtime database، screenshots و exports در Git track نمی‌شوند؛ فقط fixture مصنوعی/مجوزدار قابل نگهداری است.
+
+### 25.3 زمان
+
+- ذخیره UTC با datetime timezone-aware.
+- timezone نمایش explicit و قابل تنظیم؛ تبدیل فقط در presentation.
+- DST، ambiguous/nonexistent local time و clock skew تست شوند.
+- monotonic clock برای duration/timeout در صورت نیاز.
+- timestamp naive بدون policy روشن وارد storage یا authorization expiry نمی‌شود.
+
+---
+
+## 26. کیفیت، تست، امنیت و زنجیره تأمین
+
+### 26.1 استاندارد کد
+
+- Python مشترک با حداقل نسخه اعلام‌شده سازگار؛ هدف ارزیابی کاربر 3.11 تا 3.14.5 و 3.15 در مسیر جداگانه.
+- Ruff lint و format با نسخه قفل‌شده و ruleهای مستند.
+- type checker اصلی در strict mode برای کل کد محصول؛ suppression محدود، توجیه‌شده و قابل بازبینی.
+- Protocol و typed boundary برای dependency injection و adapterها.
+- Any، cast و type: ignore بدون دلیل و scope محدود پذیرفته نیست.
+- pytest و Hypothesis برای property/invariantهای مناسب.
+- coverage.py با line و branch reporting؛ coverage عددی جایگزین کیفیت assertion نیست.
+- mutation testing برای safety، authorization، validation، coordinates و integrity.
+- pre-commit برای lint، format، typing subset و secret hygiene؛ CI مرجع نهایی.
+- uv lock و build قابل‌بازتولید؛ build wheel/sdist و نصب در محیط پاک.
+
+### 26.2 تست‌های الزامی
+
+| دسته | دامنه |
+|---|---|
+| unit | validation، state transition، mapping، policy و errors |
+| property | bounds مختصات، immutability، زمان، deduplication و invariants |
+| contract | Protocol، adapter، fake، repository و event schema |
+| integration | SQLite، capture pipeline، OCR، window manager و lifecycle |
+| end-to-end | مشاهده تا report و verified UI action؛ بدون معامله |
+| architecture | import direction، cycle، adapter bypass و prohibited dependencies |
+| safety | command ممنوع، unknown action، expired approval و stale state |
+| security | path traversal، process injection، secret leakage و malformed input |
+| regression | هر باگ تاریخی با تست بازتولیدکننده |
+| platform | Windows API، DPI، focus و scaling |
+| performance | capture throughput، latency، memory ceiling و backpressure |
+| recovery | crash، timeout، disconnect، DB failure و graceful shutdown |
+
+### 26.3 سیاست تست
+
+- حذف، خاموش‌کردن، skip/xfail کردن، کم‌کردن parameter/assertion، افزایش tolerance یا mock-only کردن تست برای سبزشدن ممنوع.
+- skip محیطی PASS نیست؛ علت و محیط باید ثبت شود.
+- تست OCR نیازمند engine واقعی و fixture معتبر است؛ Win32 فقط روی Windows مناسب.
+- نبود MT5 واقعی به معنی PASS تست end-to-end نیست.
+- node IDهای قبل/بعد refactor مقایسه و اختلاف‌ها توضیح داده شوند.
+- flaky test با رفع علت اصلاح شود؛ retry پنهان، sleep بی‌دلیل و timeout بی‌دلیل ممنوع.
+
+### 26.4 امنیت و حریم خصوصی
+
+- Threat model شامل assets، trust boundaries، misuse cases، attacker capabilities، mitigation و residual risk.
+- OCR، screenshot، config و ورودی خارجی untrusted هستند.
+- process invocation بدون shell و با argument array؛ executable path و identity اعتبارسنجی شوند.
+- path canonicalization، containment، symlink و race آزموده شوند.
+- secret/dependency scanning در CI؛ findingها triage شوند نه suppress خاموش.
+- log ساختاریافته، redacted و فاقد credential/account identifiers.
+- artifactهای CI فاقد screenshot شخصی و secrets.
+- GitHub Actions با حداقل permission و actionهای pin‌شده به full commit SHA.
+- dependency update با بررسی license، provenance، maintainer، changelog و compatibility.
+
+### 26.5 concurrency و free-threading
+
+- shared mutable state دارای owner و synchronization روشن.
+- thread safety کتابخانه‌های native/OCR جداگانه اثبات شود.
+- free-threaded Python مسیر آزمایشی مستقل است؛ فعال‌سازی بدون تست تمام dependencyها ممنوع.
+- queue/buffer دارای سقف، backpressure، cancellation و shutdown.
+- subscription/event listener باید unsubscribe قطعی داشته باشد و leak test شود.
+- هر resource دارای acquisition/release path و owner مشخص است.
+
+---
+
+## 27. عملیات و پشتیبانی
+
+- configuration از schema واحد، typed و validated؛ precedence منابع deterministic و مستند.
+- secrets در config نمونه قرار نمی‌گیرند.
+- config runtime immutable؛ reload فقط با طراحی و lifecycle مشخص.
+- state lifecycle شامل start، ready، running، stopping، stopped و failed.
+- shutdown تمام capture loop، event subscription، worker، connection و temporary file را آزاد می‌کند.
+- پس از crash/timeout، برنامه با approval یا مختصات قدیمی ادامه نمی‌دهد.
+- Windows محیط اصلی MT5 UI است؛ تست native در runner واقعی Windows.
+- Linux/macOS فقط برای capabilityهایی اعلام می‌شوند که adapter و matrix پشتیبانی را اثبات کند.
+- Tesseract و native dependencyها نسخه، مسیر، زبان و health check دارند.
+- backup دارای schema version و integrity metadata؛ restore در محیط پاک آزمایش شود.
+- retention و حذف داده قابل پیکربندی و ممیزی باشد.
+- release rollback باید با schema و migration policy سازگار باشد.
+
+---
+
+## 28. حاکمیت معماری، انتقال و کنترل تغییر
+
+### 28.1 مراحل انتقال
+
+1. تثبیت commit و tree SHA مبدأ.
+2. inventory کامل فایل‌ها، config، dependency، تست و workflow.
+3. بررسی محتوای فایل‌ها و استخراج import graph.
+4. تعیین مسئولیت و coupling واقعی.
+5. disposition هر فایل: COPY، ADAPT، SPLIT، REWRITE یا REJECT با دلیل.
+6. characterization tests برای رفتار موجود.
+7. انتقال یک زنجیره قابلیت کامل در هر تغییر محدود.
+8. اجرای تست قبل/بعد و مقایسه node ID و رفتار.
+9. اجرای architecture، security، safety و compatibility gates.
+10. بازبینی مستقل و ثبت evidence.
+11. فقط پس از PASS، انتقال بعدی.
+
+### 28.2 ممنوعیت‌های تغییر
+
+- تغییر main، merge، حذف branch یا فایل بدون اجازه صریح کاربر ممنوع.
+- انتقال کورکورانه بر اساس نام فایل ممنوع.
+- کپی از پروژه ثالث بدون بررسی license، provenance، امنیت و تناسب معماری ممنوع.
+- placeholder/stub/pass/TODO به جای قابلیت لازم ممنوع، مگر وضعیت و دلیل مصوب.
+- تغییر تست برای پنهان‌کردن regression ممنوع.
+- تغییر scope PR بدون مجوز ممنوع.
+- درصد پیشرفت بدون معیار قابل محاسبه و evidence ممنوع.
+- ادعای 100 درصد، امنیت کامل، سازگاری یا سطح جهانی بدون معیار و نتیجه آزمون ممنوع.
+
+### 28.3 Definition of Done
+
+یک تغییر فقط وقتی Done است که نیاز و acceptance criteria مشخص، scope مجاز، قراردادها و dependency direction سالم، تست‌های مرتبط PASS، هیچ تستی تضعیف نشده، Ruff/type/build موفق، security و architecture gate سبز، docs/config/migration همگام، evidence CI و SHA ثبت، محدودیت‌ها صریح و review مستقل انجام شده باشد. تغییر safety-critical نیازمند بازبینی مستقل جدی است.
+
+### 28.4 manifest انتقال
+
+هر بسته انتقال باید transfer_id، source_repository، source_commit، source_tree_sha، source_paths، destination_paths، disposition، responsibility، import dependencies، contracts، tests_before، tests_after، evidence، safety_review و unresolved items را ثبت کند. موارد NOT PROVEN نباید پنهان شوند.
+
+---
+
+## 29. ماتریس پذیرش کلان
+
+| حوزه | الزام | وضعیت در نسخه 0.4.0 |
+|---|---|---|
+| مأموریت GUI-only | تعریف‌شده | پیاده‌سازی NOT PROVEN |
+| منع API/bridge/order | enforcement چندلایه | اجرا NOT PROVEN |
+| درخت هدف | Modular Monolith | تعریف‌شده |
+| فایل‌های محصول مبدأ | 42 فایل Python | همه مسیرها نگاشت شده؛ محتوا NOT PROVEN |
+| فایل‌های تست مبدأ | 17 فایل Python | همه مسیرها نگاشت شده؛ assertion quality NOT PROVEN |
+| سایر فایل‌های snapshot | 8 blob | سیاست مقصد تعیین شده |
+| import graph | جهت وابستگی و منع cycle | قاعده تعریف؛ graph واقعی NOT PROVEN |
+| CAPها | CAP-01 تا CAP-32 | معیارها تعریف؛ اجرا NOT PROVEN |
+| Python | ارزیابی 3.11 تا 3.14.5؛ 3.15 جدا | سیاست تعریف؛ matrix NOT PROVEN |
+| code quality | Ruff، strict typing، format و packaging | الزام تعریف؛ کد کامل NOT PROVEN |
+| testing | تمام دسته‌های بخش 26 | استراتژی تعریف؛ پوشش واقعی NOT PROVEN |
+| security | threat model و supply chain | الزام تعریف؛ audit NOT PROVEN |
+| concurrency | ownership، locks، backpressure | الزام تعریف؛ رفتار runtime NOT PROVEN |
+| storage | transaction، migration، integrity، recovery | الزام تعریف؛ اثبات NOT PROVEN |
+| observability | logs، metrics، tracing | ساختار تعریف؛ implementation NOT PROVEN |
+| operations | config، install، lifecycle، backup، rollback | الزام تعریف؛ اجرای واقعی NOT PROVEN |
+| transfer governance | manifest و evidence gate | فرایند تعریف؛ انتقال کد انجام نشده |
+| change governance | عدم تغییر main/merge بدون approval | الزام ثبت‌شده |
+| independent review | معماری و safety | انجام نشده |
+
+### معیار تأیید نهایی معماری
+
+تأیید نهایی فقط با PASS همه موارد زیر ممکن است:
+1. disposition تمام فایل‌های مبدأ.
+2. import graph واقعی مطابق قواعد معماری.
+3. نبود cycle و safety bypass.
+4. مسئولیت روشن و تست مستقل هر package.
+5. تعیین تکلیف همه قابلیت‌های مبدأ بدون حذف یا تضعیف.
+6. امکان افزودن adapter بدون تغییر بی‌دلیل هسته.
+7. architecture و safety tests enforce‌شده در CI.
+8. build/install/test موفق در ماتریس اعلام‌شده.
+9. lifecycle، recovery و resource cleanup آزموده‌شده.
+10. بازبینی مستقل معماری و threat model.
+
+---
+
+## 30. حدود قطعیت نسخه 0.4.0
+
+این نسخه درخت هدف، مسئولیت packageها، جهت وابستگی، نگاشت تمام فایل‌های Python محصول و تست snapshot، سیاست فایل‌های غیر Python، چرخه اجرایی، CAPها، ممنوعیت‌ها، قرارداد داده و evidence، storage، time، quality، testing، security، concurrency، operations، recovery و transfer governance را در یک سند واحد گردآوری می‌کند.
+
+این نسخه بر commit ثبت‌شده مبدأ استوار است. اگر HEAD مبدأ تغییر کرده باشد، پیش از انتقال باید tree تازه گرفته و inventory اختلاف داده شود. نگاشت مسیرها هنوز جایگزین مطالعه محتوای همه فایل‌ها و import graph واقعی نیست. ممیزی رفتاری خط‌به‌خط، کیفیت assertionها، بررسی dependency و تست رفتار MT5 باید جداگانه تکمیل شوند.
+
+**وضعیت درست:** نسخه 0.4.0 نقشه معماری و انتقال جامع برای هدایت کار است؛ نه ادعای انطباق کامل کد، نه PASS قابلیت‌ها و نه تضمین 100 درصد کیفیت اجرا.
