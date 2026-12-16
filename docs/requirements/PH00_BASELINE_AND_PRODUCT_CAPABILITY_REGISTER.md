@@ -4,7 +4,7 @@
 **Phase:** PH-00 — independent project baseline  
 **Date:** 2026-12-16  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
-**Working branch:** `docs/engineering-constitution-2026`  
+**Working branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Governing documents:**
 - `docs/ENGINEERING_CONSTITUTION_2026.md`
 - `docs/architecture/ARCHITECTURE_DECISION_001_RESPONSIBILITY_DEPENDENCIES_CONTRACTS.md`
@@ -152,15 +152,17 @@ A capability is `PASS` only when its acceptance criteria are demonstrated by rep
 
 ## 1.1 Current repository inventory refresh — 2026-12-16
 
-This section is the current live-ref inventory revalidated against GitHub immediately before this amendment. The earlier baseline snapshot above remains historical and is not rewritten. All SHA and ahead/behind values below are tied to the exact refs shown.
+This is a point-in-time GitHub snapshot captured immediately before the first amendment commit on `docs/live-baseline-and-python-policy-20261216`. The branch named as the amendment branch was created from the documentation branch at the same pre-amendment commit. Values below are not claims about the post-amendment HEAD; they preserve the exact state used to begin this correction. Earlier PH-00 baseline facts in sections 1 and 1.1 remain historical snapshots and must not be silently rewritten.
 
-| Ref | Commit | Recursive tree entries | Files | Directories | Truncated |
-|---|---|---:|---:|---:|---|
-| `docs/engineering-constitution-2026` | `884e691d197426f7496b8d3cf2b22756055469d0` | 26 | 19 | 7 | false |
-| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 9 | 5 | 4 | false |
-| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | 1 | 1 | 0 | false |
+| Ref | Commit | Tree SHA | Recursive tree entries | Files | Directories | Truncated |
+|---|---|---|---:|---:|---:|---|
+| `docs/engineering-constitution-2026` | `777822044a1f38bba9f37b462ec83456eb33f48e` | `aa0920872effeead6a4b7d47921e1ab65e73c7b5` | 26 | 19 | 7 | false |
+| `docs/live-baseline-and-python-policy-20261216` (pre-amendment base) | `777822044a1f38bba9f37b462ec83456eb33f48e` | `aa0920872effeead6a4b7d47921e1ab65e73c7b5` | 26 | 19 | 7 | false |
+| `docs/python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | `c2f2010388732bbdc247220559a2578eb089ab30` | 9 | 5 | 4 | false |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | `77e844ad51b674ecc4bdf9b3ec1f2803f8b790e1` | 9 | 5 | 4 | false |
+| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | `b4eebdc69864345c71589b73cd2984b58ffe1ffe` | 1 | 1 | 0 | false |
 
-The recursive-tree counts include both blobs and directory entries. The documentation branch has 19 files and 7 directories; the 26 total entries must not be reported as 26 files.
+The recursive-tree counts include both blobs and directory entries. The documentation branch has 19 files and 7 directories; the 26 total entries must not be reported as 26 files. The Python reconciliation branch is based directly on `development`; it contains 5 files and 4 directories, not the full documentation tree. The new amendment branch was created from the documentation branch at the exact same pre-amendment SHA shown above.
 
 ### Current documentation-branch file inventory
 
@@ -186,35 +188,37 @@ docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md
 docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md
 ```
 
-This list includes the two engineering documents omitted from the earlier inventory: `DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` and `PH01_TRACEABILITY_AND_ARCHITECTURE_CONSISTENCY_AUDIT.md`.
+This list includes all 19 files in the documentation tree. No omitted-file inference is made from the file count.
 
 ### Implementation and quality-tooling findings
 
-The complete recursive trees for the documentation branch, development, and main were returned with `truncated=false`. They show:
+The complete recursive trees for the documentation branch, amendment-branch base, Python reconciliation branch, development, and main were returned with `truncated=false`. They show:
 
-- Documentation branch: no `src/` production source tree, `tests/` test suite, `pyproject.toml`, `uv.lock`, or executable application entry point.
-- `development`: README, constitution, project illustration, PR template, and constitution workflow only; no production source or test suite.
+- Documentation branch and amendment-branch base: no `src/` production source tree, `tests/` test suite, `pyproject.toml`, `uv.lock`, or executable application entry point.
+- Python reconciliation branch and `development`: README, constitution, project illustration, PR template, and constitution workflow only; no production source or test suite.
 - `main`: only `README.md`.
 
 Therefore, implementation-level code quality, test quality, package build, runtime behavior, and executable architecture conformance cannot be assessed from these refs. Those areas remain BLOCKED or NOT PROVEN; this is not a PASS for product implementation.
 
 ### Current GitHub execution and governance observations
 
-- Branch count: 13, including `main`, `development`, the documentation branch, and ten `feature/*` refs.
-- All ten feature refs point to `b540987df9456c90ce67d9980f252d338f0a8126`, exactly the current `development` HEAD. No independent feature-branch commit history is demonstrated.
-- Documentation branch comparison: 75 commits ahead of `development`, 0 behind; 93 commits ahead of `main`, 0 behind. These are history comparisons, not approval to merge or change the integration base.
+- Branch count at this snapshot: 15. This includes `main`, `development`, the documentation branch, the Python reconciliation branch, the amendment branch, and ten `feature/*` refs.
+- All ten `feature/*` refs point to `b540987df9456c90ce67d9980f252d338f0a8126`, exactly the current `development` HEAD. No independent feature-branch commit history is demonstrated.
+- Documentation branch comparison: 78 commits ahead of `development`, 0 behind; 96 commits ahead of `main`, 0 behind.
+- Python reconciliation branch comparison: 4 commits ahead of `development`, 0 behind; 22 commits ahead of `main`, 0 behind. This branch is a separate documentation-only line based on `development`; it is not integrated into the documentation branch.
+- The amendment branch was created from the documentation branch at the same SHA as its base and had no additional commit at the snapshot point.
 - Pull requests returned by the repository's `state=all` collection: 0.
 - GitHub Actions workflow runs returned by the runs endpoint: `total_count=0`.
 - Rulesets endpoint returned an empty list.
-- Branch listing reported `protected=false` for all listed refs. A direct read of `main` branch protection returned HTTP 403 (integration permission denied); full administrative protection state is therefore BLOCKED, not conclusively absent.
+- Branch listing reported `protected=false` for all 15 listed refs. A direct read of `main` branch protection returned HTTP 403 (integration permission denied); full administrative protection state is therefore BLOCKED, not conclusively absent.
 - No `CODEOWNERS` file appears anywhere in the complete documentation-branch recursive tree.
-- The constitution workflow blob is identical on `development` and the documentation branch; it is absent from the observed `main` tree. It checks the 40-section document structure and exact PR acknowledgement only; it is not Engineering CI or Validation CI.
+- The constitution workflow blob is identical on `development` and the documentation branch. It checks the 40-section document structure and exact PR acknowledgement only; it is not Engineering CI or Validation CI. The workflow has no observed execution run in this repository snapshot.
 
 ### PH-00 inventory status
 
 | Requirement | Result | Status |
 |---|---|---|
-| Recursive trees for all three refs | Complete; all `truncated=false` | PASS |
+| Recursive trees for inspected refs | Complete; all `truncated=false` | PASS |
 | Current documentation file inventory | 19 files and 7 directories recorded above | PASS |
 | Source/test/build/dependency inventory | No implementation or project metadata found in inspected trees | PASS — absence recorded |
 | Independent feature-branch histories | All ten feature refs share the development HEAD | NOT PROVEN |
