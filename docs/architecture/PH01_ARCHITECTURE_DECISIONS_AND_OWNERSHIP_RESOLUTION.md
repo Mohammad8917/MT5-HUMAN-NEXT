@@ -14,7 +14,7 @@
 |---|---|---|---|
 | ADR-PH01-001 | Repository-port semantic ownership | DECIDED | Each domain semantic owner; Data Storage owns adapter implementation |
 | ADR-PH01-002 | Application orchestration boundary | DECIDED | MT5 Interaction owns sensitive UI use-case workflow; Engineering owns composition mechanism |
-| ADR-PH01-003 | Time and clock responsibility split | DECIDED | Engineering owns clock mechanism/port; event-producing domain owns timestamp meaning |
+| ADR-PH01-003 | Time and clock responsibility split | DECIDED | Consumer owns any required clock port; Engineering supplies the composed clock adapter; event producer owns timestamp meaning |
 | ADR-PH01-004 | Workstream versus package boundary | DECIDED | Architecture governance; each CAP owner remains accountable |
 | ADR-PH01-005 | Validation independence | CONFIRMED | feature/validation |
 | ADR-PH01-006 | Current-phase safety policy ownership | CONFIRMED | feature/mt5-interaction for interaction authorization; system invariants governed centrally |
