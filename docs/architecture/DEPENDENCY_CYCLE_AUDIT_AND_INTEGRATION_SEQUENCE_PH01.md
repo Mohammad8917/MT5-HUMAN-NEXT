@@ -2,7 +2,7 @@
 
 **Status:** PH-01 architecture review — conditional design; no merge or implementation authorization  
 **Date:** 2026-12-16  
-**Working branch:** `docs/engineering-constitution-2026`  
+**Working branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **Baseline reviewed:** dependency edge matrix commit `539d01713badf4d84e89a9ab362c86ce0361ae7f`  
 **Governing decisions:** ADR-PH01-001 through ADR-PH01-006 and the PH-01 Dependency Edge Authorization Matrix.
@@ -53,9 +53,23 @@ GitHub comparison evidence:
 - `docs/engineering-constitution-2026` versus `main`: 48 commits ahead, 0 behind. This is a documentation workstream, not a feature implementation branch.
 - Pull request listing returned no PRs in the repository at the time of this check.
 
-**Snapshot validity:** The commit and ahead/behind values in this section are historical values from the original review. The current live-ref revalidation is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1, against documentation-branch HEAD `884e691d197426f7496b8d3cf2b22756055469d0` immediately before the inventory amendment commit. Use that record for current branch comparisons; this design audit does not authorize changing the integration base or merging any branch.
+**Snapshot validity:** The commit and ahead/behind values in the table above are historical values from the original review. PH-00 section 1.1 preserves the pre-amendment tree snapshot at documentation-branch HEAD `777822044a1f38bba9f37b462ec83456eb33f48e`. The current post-amendment live-ref revalidation is recorded below. This design audit does not authorize changing the integration base or merging any branch.
 
-**Interpretation:** the ten feature branches exist as refs, but they do not yet have distinct branch histories or demonstrated feature work. Do not call them independently developed, integrated, tested, or merge-ready. Do not merge the shared initial commit ten times. The divergence between `development`, the docs branch and `main` must be handled through a separately approved integration/PR plan; it is not solved by merging feature refs.
+### 2.1 Current live-ref revalidation — 2026-12-16
+
+The following refs and comparisons were re-read from GitHub after the documentation corrections on the current working branch:
+
+| Ref | Current HEAD | Comparison evidence |
+|---|---|---|
+| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | Baseline; unchanged |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 18 commits ahead of main; 0 behind |
+| `docs/engineering-constitution-2026` | `777822044a1f38bba9f37b462ec83456eb33f48e` | 78 commits ahead of development; 96 ahead of main; 0 behind both |
+| `docs/live-baseline-and-python-policy-20261216` | `97b2187dedfcdaa49102cf66b494a93ae3046280` | 6 commits ahead of documentation branch; 84 ahead of development; 102 ahead of main; 0 behind each |
+| `docs/python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | 4 commits ahead of development; 22 ahead of main; 0 behind both |
+
+The repository currently lists 15 branches. All ten `feature/*` refs still point to the exact `development` HEAD; no independent feature commits are present. The pull-request collection returned 0, Actions runs returned `total_count=0`, and rulesets returned an empty list. Branch listing reports `protected=false` for all 15 refs; the active integration cannot read full `main` branch-protection settings (HTTP 403), so administrative protection remains BLOCKED for verification.
+
+**Interpretation:** the ten feature branches exist as refs, but they do not yet have distinct branch histories or demonstrated feature work. They are reserved at a common starting point; this is not itself a defect before work is authorized. Do not call them independently developed, integrated, tested, or merge-ready. Do not merge the shared initial commit ten times. The documentation branch is a direct descendant of `development` (78 ahead, 0 behind), not a diverged history; its integration still requires an explicit approved PR/review plan. The current amendment branch is six commits ahead of that documentation branch and has not been merged.
 
 ## 3. Declared dependency graph — topological review
 
@@ -197,7 +211,7 @@ The observed branch state requires a controlled branch-governance step before fe
 - Do not assume the ten feature branches are independent merely because they have different names.
 - Do not merge the same initial commit repeatedly.
 - Do not force-update or rebase shared branches without an explicit branch plan and review of current refs.
-- Decide whether feature work should be based on the approved integration branch or on a separately governed development branch. This is an open repository-governance decision, not a package-architecture decision.
+- The separate Branch Governance record recommends `development` as the sole integration base for current-release feature work, but owner approval remains pending. Until approval, do not create or move feature refs on the assumption that this proposal is enforced.
 - For every workstream, establish a distinct, reviewable commit history only when its scope, owner, base ref and acceptance contract are approved.
 - Keep Android future-only.
 - Keep `main` unchanged until the user explicitly authorizes a reviewed PR merge.
@@ -209,7 +223,7 @@ The observed branch state requires a controlled branch-governance step before fe
 | Declared edge graph | PASS — design-level only | The registered candidate edges admit an acyclic topological layering. |
 | Indirect/hidden cycles | BLOCKED — source evidence absent | Threats and prohibitions are enumerated; no executable import/runtime graph exists to prove their absence. |
 | Package/import enforcement | BLOCKED | Package roots and exact contract schemas remain OPEN. |
-| Ten feature branch independence | FAIL — observed Git refs | All ten feature branches point to the same initial commit; no distinct feature history is demonstrated. |
+| Ten feature branch independence | NOT PROVEN — observed Git refs | All ten feature refs remain at the common development base; they are reserved refs, not evidence of independent feature implementation. This is not a defect before scoped work is authorized. |
 | Feature implementation readiness | BLOCKED | No feature source tree or accepted runtime evidence is present in the inspected workstream tree. |
 | Integration readiness | BLOCKED | No PRs were present; branch base and governance strategy require explicit approval. |
 | Main branch integrity | PASS — observed snapshot | `main` remained at the reviewed SHA during this audit. |
