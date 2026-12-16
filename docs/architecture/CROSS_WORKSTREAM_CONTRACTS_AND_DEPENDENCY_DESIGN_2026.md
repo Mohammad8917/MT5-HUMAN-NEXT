@@ -139,7 +139,7 @@ Where a repository port's exact owner is not yet established, this document mark
 
 - **Semantic owner:** `feature/mt5-tools`.
 - **Implementation collaboration:** Windows Platform may provide generic UI observation primitives; MT5 Tools owns MT5-specific meaning, catalog records, and provenance.
-- **Consumers:** `feature/mt5-tools` selection logic, `feature/intelligence` only if a capability summary is required, `feature/validation`.
+- **Consumers:** `feature/mt5-tools` selection logic, `feature/mt5-interaction`, and `feature/validation`. Intelligence supplies descriptive analysis to MT5 Tools through CT-INTEL-001; it does not consume the MT5-specific catalog. Any future catalog-summary consumer requires a concrete CAP/use case and a separately authorized dependency edge.
 - **Minimum information:** exact native tool/indicator identity as observed on the supported MT5 build, category, parameters/constraints where verified, supported operations, limitations, build provenance, and verification status.
 - **Invariants:** no catalog item is declared available without evidence from the target build; unknown parameters/operations remain unknown; generic desktop primitives do not imply MT5 capability; catalog version/build compatibility is explicit.
 - **Failure outcomes:** incomplete inventory, ambiguous item identity, unsupported build, inaccessible menu/dialog, or undocumented parameter.
