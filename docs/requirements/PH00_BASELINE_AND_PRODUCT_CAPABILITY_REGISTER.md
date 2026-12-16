@@ -10,6 +10,7 @@
 - `docs/architecture/ARCHITECTURE_DECISION_001_RESPONSIBILITY_DEPENDENCIES_CONTRACTS.md`
 - `docs/architecture/SYSTEM_ARCHITECTURE_MAP_2026.md`
 - `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md`
+- `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md`
 
 > This register records the product boundary and gives each confirmed capability a stable identifier. It is not evidence of implementation. No package, source file, API signature, or runtime behavior is implied by a capability row. Exact acceptance thresholds and environment-specific evidence must be completed in PH-01 before implementation.
 
@@ -117,7 +118,7 @@ The following details are not sufficiently established by the current baseline a
 7. Runtime scheduling and isolation model for capture, OCR, and UI interaction; concurrency limits and cancellation semantics.
 8. Supported Python versions, OS CI matrix, dependency set, and packaging constraints after clean-environment compatibility evidence.
 9. Exact public contract identifiers, Python types, serialization formats, compatibility/versioning policy, and error taxonomy.
-10. Final module/package tree and mapping of branch workstreams to package ownership.
+10. Final module/package tree and mapping of branch workstreams to package ownership. Responsibility-level decisions for repository ports, orchestration, clock mechanism, workstream/package distinction, validation and safety ownership are recorded in `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md`; exact package mapping remains open.
 11. Operational performance targets: capture cadence, latency budgets, memory ceilings, and recovery objectives.
 12. Localization requirements and supported OCR languages for the product UI and evidence.
 
