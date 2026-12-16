@@ -7,7 +7,7 @@
 **Governing decision:** `docs/architecture/ARCHITECTURE_DECISION_001_RESPONSIBILITY_DEPENDENCIES_CONTRACTS.md`  
 **Governing constitution:** `docs/ENGINEERING_CONSTITUTION_2026.md`
 
-> This is a target architecture map, not evidence that these components, packages, interfaces, or capabilities already exist. The mapping is a design baseline. Each boundary must be validated against source evidence, requirements, and acceptance tests before implementation or code transfer.
+> This is an independent target architecture map, not evidence that these components, packages, interfaces, or capabilities already exist. Each boundary must be validated against approved product requirements, explicit contracts, and acceptance tests before implementation.
 
 ## 1. Architectural objectives
 
@@ -70,7 +70,7 @@ A Git branch is a workstream, not automatically a bounded context, package, serv
 | `feature/engineering` | Engineering infrastructure and composition | Build, packaging, dependency management, CI, developer tooling, composition-root wiring and architecture enforcement | Product-domain behavior or sole ownership of cross-cutting runtime safety |
 | `feature/validation` | Cross-cutting verification | Contract, architecture, integration, system, release and independent evaluation tests | Production implementation ownership |
 
-This classification is preliminary. It must be refined against the actual source tree, requirements, and runtime evidence during PH-00/PH-01. A branch may contain multiple packages only where each package has a cohesive responsibility and explicit owner.
+This classification is preliminary. It must be refined against approved requirements, actual MT5/Windows runtime constraints, and architecture evidence during PH-00/PH-01. A branch may contain multiple packages only where each package has a cohesive responsibility and explicit owner.
 
 ## 5. Capability flow — conceptual
 
@@ -214,6 +214,6 @@ Each open decision requires requirements, evidence, options, trade-offs, accepta
 
 ## 13. Required next step
 
-Conduct a source-and-requirements-backed responsibility matrix for the ten workstreams. For every proposed capability, identify one owner, consumers, public contract, allowed imports, forbidden imports, failure behavior, and tests. Then produce the dependency graph and branch integration sequence.
+Conduct a requirements-backed responsibility matrix for the ten workstreams. For every proposed capability, identify one owner, consumers, public contract, allowed imports, forbidden imports, failure behavior, and tests. Then produce the dependency graph and branch integration sequence.
 
-No code transfer, package creation, branch protection change, PR merge, or implementation is authorized by this architecture map. Those actions require their own explicit approval and the governing repository workflow.
+No package creation, branch protection change, PR merge, or implementation is authorized by this architecture map. Those actions require their own explicit approval and the governing repository workflow.
