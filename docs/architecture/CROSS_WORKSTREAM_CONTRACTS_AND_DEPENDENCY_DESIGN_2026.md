@@ -194,10 +194,10 @@ Where a repository port's exact owner is not yet established, this document mark
 - **Semantic owner:** each domain remains owner of its record meaning and invariants.
 - **Infrastructure implementation owner:** `feature/data-storage`.
 - **Consumers:** approved application/workflow owners through explicit repository ports; no domain module imports database implementation.
-- **Minimum information:** typed domain records, stable identity, provenance, schema/version metadata, transaction scope, and explicit retention classification. Exact repositories and port owners remain PH-01 decisions.
+- **Minimum information:** typed domain records, stable identity, provenance, schema/version metadata, transaction scope, and explicit retention classification. Each semantic domain owner defines and owns its repository port; Data Storage owns only the concrete persistence adapter and infrastructure implementation.
 - **Invariants:** storage does not redefine domain validity; transaction boundaries are explicit; partial failure is visible; integrity/provenance is verifiable; sensitive evidence follows approved access and retention rules.
 - **Failure outcomes:** constraint violation, migration mismatch, transaction failure, corruption, unavailable storage, integrity mismatch, or recovery failure.
-- **State/lifecycle:** Data Storage owns database schema, migrations, transactions, backup/restore and retention mechanisms; semantic record owners own meaning. The exact repository-port ownership is an open decision.
+- **State/lifecycle:** Data Storage owns database schema, migrations, transactions, backup/restore and retention mechanisms; semantic record owners own meaning. Repository-port semantic ownership is resolved by ADR-PH01-001: the domain semantic owner owns the port; Data Storage owns the adapter.
 - **Required tests:** migration, rollback, concurrent writes, partial failure, integrity, corruption, backup/restore, retention, and schema compatibility.
 
 ### CT-ENG-001 — Composition and lifecycle boundary
@@ -334,12 +334,12 @@ A contract is not approved for implementation until its design record contains:
 The following must be resolved during PH-01:
 
 1. Exact contract schema and Python types, including immutable representation and serialization.
-2. Authoritative clock/time contract, timestamp precision, monotonic-vs-wall-clock use, and clock-skew policy.
+2. Exact clock contract types, timestamp precision/serialization, monotonic implementation, and cross-process clock-skew policy remain open; responsibility ownership is resolved by ADR-PH01-003.
 3. Exact coordinate units, origins, rounding rules, transform error bounds, and supported DPI/display configurations.
 4. Supported Windows/MT5 build matrix and the real native tool/indicator catalog.
 5. Exact UI action allowlist and which actions are considered sensitive for human approval.
-6. Whether a distinct generic Application orchestration package is justified beyond the use-case orchestration owned by MT5 Interaction; no extra branch/package is assumed.
-7. Exact persistence repository-port ownership, transaction boundaries, evidence byte storage, encryption, retention, backup, and recovery policy.
+6. A distinct generic Application orchestration package is not approved. MT5 Interaction owns sensitive UI use-case workflows; Engineering owns composition-root mechanisms (ADR-PH01-002). Reconsider only with a concrete new CAP/use case.
+7. Repository-port semantic ownership is resolved by ADR-PH01-001. Transaction boundaries, evidence byte storage, encryption, retention, backup, and recovery policy remain open and require data-governance/workload evidence.
 8. Capture/OCR scheduling, concurrency model, queue limits, deadlines, cancellation, and shutdown order.
 9. Contract compatibility policy and whether any external client contract is needed for the current PC release.
 10. Exact public package tree and branch-to-package mapping.
