@@ -153,6 +153,21 @@ These are design blockers, not permission to choose convenient defaults. They re
 
 **Governing records:** DEP-008, DEP-010, DEP-011, CT-INT-003, CT-TOOLS-002.
 
+### 3.9 Authorization policy versus Windows primitive contract
+
+**Finding:** CT-INT-001 named the Windows capability adapter as a consumer of the Interaction-owned approval/policy contract, and DEP-011 listed CT-INT-001/002 as provider contracts on the MT5 Interaction → Windows Platform edge. Those entries conflicted with the invariant that Windows receives only a narrow authorized primitive and never receives policy authority. CT-WIN-003 already defines the Windows-owned narrow desktop capability boundary.
+
+**Risk:** Passing Interaction policy types or approval state into the platform adapter would blur the security boundary and couple Windows implementation to domain policy.
+
+**Correction recorded:**
+- CT-INT-001 is consumed only inside the MT5 Interaction workflow. The Windows adapter does not consume approval/policy state.
+- CT-INT-002 describes Interaction's bounded action-execution workflow semantics; the Windows adapter implements only the narrow primitives exposed by CT-WIN-003 and does not import CT-INT-002.
+- CT-WIN-003 now explicitly excludes approval state and Interaction policy authority.
+- DEP-011 now references only Windows-owned CT-WIN-001, CT-WIN-002 and CT-WIN-003 contracts.
+- The ownership matrix explicitly prohibits giving the Windows adapter policy authority.
+
+**Governing records:** CT-INT-001, CT-INT-002, CT-WIN-003, DEP-011, SAFE-001..007.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
