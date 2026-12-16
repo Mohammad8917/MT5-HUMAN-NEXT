@@ -96,7 +96,7 @@ This repository is currently at the **documentation and planning stage**.
 
 The first execution phase is PH-00: establish this repository's own immutable baseline, finalize product requirements and capability IDs, inventory its own dependencies and workflows, define the target-environment evidence plan, and record all unknowns before implementation.
 
-MT5-HUMAN-NEXT is a greenfield product. No legacy codebase, historical test result, inherited architecture, or documentation-only check is accepted as evidence that this repository implements a capability.
+MT5-HUMAN-NEXT is a greenfield product. Only implementation, active tests, and reproducible evidence produced within this repository and its supported target environments can establish a capability.
 
 ## Roadmap
 
