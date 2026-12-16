@@ -55,9 +55,9 @@ GitHub comparison evidence:
 
 **Snapshot validity:** The commit and ahead/behind values in the table above are historical values from the original review. PH-00 section 1.1 preserves the pre-amendment tree snapshot at documentation-branch HEAD `777822044a1f38bba9f37b462ec83456eb33f48e`. The current post-amendment live-ref revalidation is recorded below. This design audit does not authorize changing the integration base or merging any branch.
 
-### 2.1 Current live-ref revalidation — 2026-12-16
+### 2.1 Live-ref revalidation before this audit-file amendment — 2026-12-16
 
-The following refs and comparisons were re-read from GitHub after the documentation corrections on the current working branch:
+The following refs and comparisons were re-read from GitHub at working-branch HEAD `97b2187dedfcdaa49102cf66b494a93ae3046280`, immediately before this audit-file update. This is a point-in-time snapshot; this commit itself advances the working branch and does not change the observed `main`, `development`, documentation or feature refs:
 
 | Ref | Current HEAD | Comparison evidence |
 |---|---|---|
