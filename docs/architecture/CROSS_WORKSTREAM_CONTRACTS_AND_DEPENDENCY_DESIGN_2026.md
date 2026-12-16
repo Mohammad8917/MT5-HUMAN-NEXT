@@ -160,7 +160,7 @@ Where a repository port's exact owner is not yet established, this document mark
 ### CT-INT-001 — Authorized interaction request and approval decision
 
 - **Policy/semantic owner:** `feature/mt5-interaction`.
-- **Consumers:** Interaction workflow and narrow Windows Platform capability adapter.
+- **Consumers:** MT5 Interaction workflow only. Windows Platform receives only the bounded primitive request exposed by its own CT-WIN-003 capability boundary; it does not consume this approval/policy contract.
 - **Inputs:** an approved action intent/specification from MT5 Tools or a permitted navigation workflow, current CT-WIN-001 identity, fresh chart/visual context, and explicit human approval where required.
 - **Minimum information:** action category, target identity, exact intended scope, preconditions, approval identity/state, approval time/expiry, evidence/context generation, and policy decision.
 - **Invariants:** deny by default; approval is bound to the exact action, target, and relevant state; expired or mismatched approval is invalid; prohibited order/account-changing actions are unrepresentable or denied at every boundary; no implicit approval or fallback exists.
