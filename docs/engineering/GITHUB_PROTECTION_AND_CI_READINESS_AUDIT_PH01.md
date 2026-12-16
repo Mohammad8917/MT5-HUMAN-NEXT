@@ -64,7 +64,7 @@ It must not be treated as the project's complete CI pipeline.
 
 ### 3.2 Activation gap
 
-The workflow was read from `docs/engineering-constitution-2026`. The current `development` and `main` refs do not contain this workflow in their observed trees. GitHub's `pull_request` workflow discovery uses the workflow available from the PR base branch. Therefore, a PR targeting `development` cannot be assumed to run this workflow until the workflow has first been introduced to the base branch through an approved integration.
+The workflow was verified in both `docs/engineering-constitution-2026` and `development` at the current audit snapshot (workflow blob SHA: `d5b2263aa3819f7093c8924c214e7a211bb4a447`). It is absent from the observed `main` tree. GitHub's `pull_request` workflow discovery uses the workflow available from the PR base branch. A PR targeting `development` is therefore eligible to run this workflow; a PR targeting `main` cannot be assumed to run it until an approved integration introduces it there. No execution has yet been observed, so presence must not be confused with a successful run.
 
 No PR or merge is created by this audit. The workflow's presence on the documentation branch is not enough to make it an enforced gate for feature PRs.
 
@@ -136,7 +136,7 @@ Do not apply these rules to all feature branches indiscriminately before branch 
 1. Obtain explicit owner approval of the proposed `development` integration-base policy.
 2. Confirm independent reviewer availability and actual ownership identities.
 3. Establish the Engineering and Validation CI design with real jobs and meaningful failing behavior.
-4. Introduce the constitution workflow and initial quality workflows to `development` through an approved PR; do not copy by direct push.
+4. Verify the existing constitution workflow on `development` with a controlled PR; introduce additional quality workflows to `development` only through approved PRs, never by direct push.
 5. Execute controlled test PRs and capture exact check contexts from their actual head SHAs.
 6. Verify positive and negative check behavior, including that failures block merging.
 7. Add CODEOWNERS only after ownership is confirmed and path matching is tested.
@@ -154,7 +154,7 @@ If any step is unavailable or inconclusive, status remains BLOCKED / NOT ENFORCE
 | Integration-base proposal | PROPOSED | Explicit owner approval |
 | Rulesets | NOT CONFIGURED in returned inventory | Ruleset creation and authorized readback |
 | Branch protection | NOT VERIFIED / listed refs unprotected | Authorized full protection readback |
-| Constitution workflow | FILE PRESENT ON DOCS BRANCH ONLY | Approved integration to development and successful test PR |
+| Constitution workflow | PRESENT ON DOCS BRANCH AND DEVELOPMENT; ABSENT ON MAIN | Successful controlled PR run on development; approved integration to main only if main-targeted PRs require the gate |
 | Workflow execution | NO RUNS OBSERVED | Successful run on exact test PR head |
 | Required check names | UNKNOWN | Exact check-run/status context from GitHub |
 | Engineering CI | NOT ESTABLISHED | Real quality jobs with positive/negative evidence |
