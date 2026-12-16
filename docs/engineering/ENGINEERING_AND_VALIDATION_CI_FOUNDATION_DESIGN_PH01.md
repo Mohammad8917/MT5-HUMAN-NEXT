@@ -245,7 +245,7 @@ The file-path ownership map must be reviewed against the approved workstream/sem
 At the time of this design review:
 - The constitution workflow exists on the documentation branch and checks the exact PR revision for sequential sections 1–40 plus the required acknowledgement.
 - That workflow proves document structure and presence of an attestation only; it does not prove that a person read the document or that code quality/safety gates pass.
-- The workflow is not yet present on the observed `main` or `development` refs; a PR targeting those refs cannot be assumed to run it until it is integrated into the base through an approved process.
+- The workflow is present on the observed `development` ref and documentation branch, but absent from `main`. A PR targeting `development` is eligible to run it; a PR targeting `main` cannot be assumed to run it until approved integration. No run has yet been observed.
 - No GitHub Actions workflow runs were returned by the repository query.
 - No pull requests were returned.
 - The observed branch listing reported `protected: false` for `main`, `development`, and the listed feature branches.
@@ -258,7 +258,7 @@ These are repository observations, not assumptions about inaccessible settings. 
 
 | Area | Status | Closure evidence |
 |---|---|---|
-| Constitution preflight definition | PRESENT ON DOCS BRANCH | Controlled PR run on intended base |
+| Constitution preflight definition | PRESENT ON DOCS BRANCH AND DEVELOPMENT; ABSENT ON MAIN | Controlled PR run on development; approved integration if main-targeted PRs require it |
 | Engineering CI implementation | NOT STARTED | Executable jobs and positive/negative evidence |
 | Validation CI implementation | NOT STARTED | Independent suites, owners, and acceptance evidence |
 | Windows/MT5 qualification | BLOCKED — target environment not baselined | Approved target matrix and controlled runner |
