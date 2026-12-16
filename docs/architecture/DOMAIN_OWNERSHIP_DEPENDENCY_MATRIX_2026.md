@@ -179,12 +179,12 @@ A checked list is evidence of process only when supported by reviewable artifact
 
 The following require PH-00/PH-01 evidence:
 
-1. Exact target modules and files to own each approved capability.
-2. Whether the proposed ownership rows should be split or combined based on actual cohesion and change patterns.
+1. Exact target modules and files to own each approved capability; responsibility-level ownership decisions are recorded in PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md.
+2. Whether proposed ownership rows should be split or combined based on actual cohesion and change patterns; MT5 Interaction owns sensitive UI use-case orchestration, Engineering owns composition-root mechanisms (ADR-PH01-002).
 3. Exact package names and import roots.
 4. Exact contract identifiers, Python types, serialization formats and versioning policy.
 5. Runtime scheduling, threads/processes, and cancellation model for capture/OCR/UI.
-6. Time/clock semantics and authoritative clock contract owner.
+6. Clock mechanism ownership is resolved by ADR-PH01-003: Engineering owns the injected clock mechanism/port; event producers own timestamp semantics. Exact type/precision/skew policy remains open.
 7. Exact MT5 build and discovered native tool/indicator inventory.
 8. Storage transaction boundaries, evidence byte format, retention and recovery targets.
 9. Android client transport, identity, authorization, synchronization and offline behavior for its future phase.
