@@ -6,6 +6,12 @@
 >
 > This repository currently contains the approved engineering constitution and implementation roadmap. A documented capability is not evidence that it has been implemented, tested, or released.
 
+## Project overview illustration
+
+![MT5-HUMAN-NEXT project overview](docs/assets/project-overview.svg)
+
+*Concept illustration only; it does not represent a running application or implemented capabilities.*
+
 ## Overview
 
 MT5-HUMAN-NEXT is being designed to inspect and understand a MetaTrader 5 chart through the visible desktop interface available to a human operator. Its intended workflow combines desktop/window identity checks, continuous visual capture, image processing, OCR and computer vision, chart-state interpretation, and carefully authorized interaction with MT5's own chart tools.
