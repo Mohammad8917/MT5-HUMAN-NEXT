@@ -60,16 +60,17 @@
 ## 4. ADR-PH01-003 — Time and clock responsibility split
 
 **Decision:**
-- `feature/engineering` owns the narrow clock mechanism/port used for obtaining time and elapsed-time measurements, and supplies it through explicit dependency injection.
-- The domain/adapter that produces an event owns the semantic meaning of its timestamp and must identify which event it describes (capture, observation, decision, approval, action, verification or persistence).
-- Elapsed-time deadlines, timeout measurement and expiry comparisons use a monotonic time source.
-- Cross-process/event provenance timestamps use an explicitly defined UTC wall-clock representation; wall-clock values must not be used alone to measure elapsed duration.
-- Clock source, timezone display, precision, serialization and skew policy must be explicit. A wall-clock jump must not extend or shorten a monotonic timeout.
+- There is **no shared clock contract or global clock service** approved at this stage. Do not create a shared-kernel abstraction merely to centralize time.
+- The component that owns an event owns the semantic meaning and capture point of its timestamp (capture, observation, decision, approval, action, verification or persistence).
+- A component that needs controllable time defines the narrowest clock port at its own boundary, or receives an explicit timestamp/deadline from its owning use-case orchestrator. Domain code must not import Engineering to obtain time.
+- `feature/engineering` owns the composition/infrastructure mechanism for supplying deterministic clock adapters and test clocks; it implements consumer-owned ports where required but does not own those ports' semantics.
+- Elapsed-time deadlines, timeout measurement and expiry comparisons use a monotonic time source. Cross-process/event provenance uses an explicitly defined UTC wall-clock representation. Wall-clock values must not be used alone to measure elapsed duration.
+- A wall-clock jump must not extend or shorten a monotonic timeout. Timezone is a presentation concern; persisted event instants must not depend on the viewer's local timezone.
 - No domain component may silently call a global/system clock when deterministic time injection is required by its contract.
 
-**Rationale:** A single clock mechanism avoids inconsistent time acquisition and makes tests deterministic; event producers still know what their timestamps mean. This does not grant Engineering ownership of domain event semantics.
+**Rationale:** The port belongs to the consumer that needs the capability, preserving dependency direction. Engineering composes and supplies the mechanism without becoming a domain dependency or creating an unnecessary shared kernel.
 
-**Still open:** Exact public type, UTC serialization format, precision, monotonic implementation, cross-process clock-skew policy and platform behavior. These must be specified in the contract registry before implementation.
+**Still open:** Exact consumer ports, UTC serialization format, precision, monotonic implementation, cross-process clock-skew policy and platform behavior. These must be specified in the contract registry before implementation.
 
 ## 5. ADR-PH01-004 — Workstreams are not packages
 
