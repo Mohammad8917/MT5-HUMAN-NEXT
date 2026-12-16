@@ -156,7 +156,7 @@ This is a fresh read-only inventory of the current refs after the baseline snaps
 
 | Ref | Commit | Recursive tree entries | Files | Directories | Truncated |
 |---|---|---:|---:|---:|---|
-| `docs/engineering-constitution-2026` | `17e08d887894b4b896b416e5d99a7b78e7666890` | 24 | 17 | 7 | false |
+| `docs/engineering-constitution-2026` | `7c0d7d20a6dce131c3df8c5af6f2a480713c648d` | 24 | 17 | 7 | false |
 | `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 9 | 5 | 4 | false |
 | `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | 1 | 1 | 0 | false |
 
@@ -202,7 +202,7 @@ The constitution workflow blob is identical on the documentation branch and `dev
 - GitHub Actions workflow runs returned: 0.
 - The observed branch listing reports `protected: false` for `main`, `development`, and the listed feature refs.
 - Full administrative branch-protection details remain unavailable through the current connection; `protected: false` in the branch listing is not a substitute for an authorized full settings audit.
-- The documentation branch is 53 commits ahead and 0 behind `main`; it is 35 commits ahead and 0 behind `development` at this snapshot. These are history comparisons, not approval to merge or change the base.
+- The documentation branch is 56 commits ahead and 0 behind `main`; it is 38 commits ahead and 0 behind `development` at this snapshot. These are history comparisons, not approval to merge or change the base.
 
 ### PH-00 inventory status
 
