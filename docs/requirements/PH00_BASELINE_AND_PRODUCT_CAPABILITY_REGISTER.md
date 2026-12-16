@@ -165,7 +165,7 @@ Individual acceptance rows use the more specific vocabulary defined in `docs/req
 
 - `OPEN` means the acceptance definition or required evidence criteria are incomplete.
 - `NOT APPLICABLE` requires a written scope rationale and approval; it must never hide a failed or inconvenient test.
-- `NOT STARTED` and `IN PROGRESS` describe work lifecycle, not the result of an acceptance test.
+- `NOT STARTED` and `IN PROGRESS` describe work lifecycle, not the result of an acceptance test. Other labels used in decision/governance records (for example `PROPOSED`, `UNVERIFIED`, or `PARTIAL`) are local document states, not capability acceptance verdicts; interpret them only under their governing register.
 
 A capability is `PASS` only when its acceptance criteria are demonstrated by reproducible tests and the required target-environment evidence. Documentation, branch existence, file existence, mocked tests alone, or a green unrelated CI run are not proof of runtime capability.
 
