@@ -821,7 +821,7 @@ capture_id
 
 ## 29. ماتریس پذیرش کلان
 
-| حوزه | الزام | وضعیت در نسخه 0.4.0 |
+| حوزه | الزام | وضعیت طراحی/اثبات در این نسخه |
 |---|---|---|
 | مأموریت GUI-only | تعریف‌شده | پیاده‌سازی NOT PROVEN |
 | منع API/bridge/order | enforcement چندلایه | اجرا NOT PROVEN |
@@ -843,14 +843,14 @@ capture_id
 ### معیار تأیید نهایی معماری
 
 تأیید نهایی فقط با PASS همه موارد زیر ممکن است:
-1. import graph واقعی مطابق قواعد معماری.
-3. نبود cycle و safety bypass.
-4. مسئولیت روشن و تست مستقل هر package.
-6. امکان افزودن adapter بدون تغییر بی‌دلیل هسته.
-7. architecture و safety tests enforce‌شده در CI.
-8. build/install/test موفق در ماتریس اعلام‌شده.
-9. lifecycle، recovery و resource cleanup آزموده‌شده.
-10. بازبینی مستقل معماری و threat model.
+1. import graph واقعی مطابق قواعد معماری و بدون cycle.
+2. نبود safety bypass و اثبات deny-first بودن policy.
+3. مسئولیت روشن، قرارداد صریح و تست مستقل هر package.
+4. امکان افزودن adapter بدون تغییر بی‌دلیل هسته.
+5. architecture و safety tests enforce‌شده در CI.
+6. build/install/test موفق در ماتریس اعلام‌شده.
+7. lifecycle، recovery و resource cleanup آزموده‌شده.
+8. بازبینی مستقل معماری و threat model.
 
 ---
 
