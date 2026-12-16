@@ -200,8 +200,8 @@ A green unit-test suite alone does not establish architectural conformance.
 The following are intentionally not guessed:
 
 - Exact package/module tree and import roots.
-- Application use-case ownership and final composition-root location.
-- Authoritative shared time/clock contract ownership.
+- Exact composition-root location and package mapping remain open. Responsibility split is resolved by ADR-PH01-002: MT5 Interaction owns sensitive UI use-case orchestration; Engineering owns composition-root mechanisms.
+- Exact clock contract type, precision, serialization and skew policy remain open. Responsibility split is resolved by ADR-PH01-003: Engineering owns the clock mechanism/port; event producers own timestamp semantics.
 - Exact public contract types and versioning strategy.
 - Runtime threading/process model for capture, OCR, and UI interaction.
 - Actual installed MT5 build's native tool/indicator inventory.
