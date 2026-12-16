@@ -126,9 +126,9 @@ These are design blockers, not permission to choose convenient defaults. They re
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
-- Tree/commit snapshot: `7c0d7d20a6dce131c3df8c5af6f2a480713c648d`.
+- Tree/commit snapshot: `6b7fc4761be4fbebc80392466136e94933e5d708`.
 - Recursive tree result: 24 entries, 17 files, 7 directories, `truncated=false`.
-- At that comparison snapshot, the documentation branch was 56 commits ahead / 0 behind `main`, and 38 ahead / 0 behind `development`.
+- At that comparison snapshot, the documentation branch was 68 commits ahead / 0 behind `main`, and 50 ahead / 0 behind `development`.
 
 These values are a historical snapshot attached to that exact commit, not a claim that the branch has not advanced since. Branch heads and comparison counts must be refreshed before any integration decision.
 
