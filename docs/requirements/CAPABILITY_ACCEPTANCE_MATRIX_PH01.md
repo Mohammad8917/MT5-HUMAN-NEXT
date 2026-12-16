@@ -632,6 +632,8 @@ PH-01 is complete only when:
 - independent validation reviews completeness and unresolved risks;
 - all open decisions are recorded with owner, required evidence and decision deadline/phase.
 
+Architecture ownership decisions and their remaining open items are governed by `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md`.
+
 PH-01 completion does not authorize implementation automatically. Package mapping, unresolved architecture decisions, environment declaration, and explicit phase authorization remain separate gates.
 
 ## 9. Open decisions and evidence dependencies
