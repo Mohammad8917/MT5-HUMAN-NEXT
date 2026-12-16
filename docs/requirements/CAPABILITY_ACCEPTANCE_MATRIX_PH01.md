@@ -410,7 +410,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-INT-002 — Post-action visual verification
 
 **Owner:** `feature/mt5-interaction`  
-**Consumers:** Windows Platform, Vision, MT5 Tools  
+**Consumers:** Windows Platform, Vision, Validation  
 **Criticality:** P0.
 
 **Acceptance assertions**
