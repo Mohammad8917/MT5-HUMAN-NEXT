@@ -24,6 +24,8 @@ The following facts were read from GitHub during this audit on 2026-12-16:
 | `docs/engineering-constitution-2026` | `7f29fb336a461392d49bfa67ba8ff4499f54ab09` | 49 commits ahead of main; 31 ahead of development, 0 behind |
 | All ten `feature/*` refs | `b540987df9456c90ce67d9980f252d338f0a8126` | Same starting commit as development |
 
+**Snapshot validity:** The SHA and ahead/behind values in the table above are the original audit snapshot, not live branch tips. The current live-ref revalidation is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1. That inventory records the documentation-branch HEAD `884e691d197426f7496b8d3cf2b22756055469d0` immediately before the inventory amendment commit; use it for the current comparison counts and tree inventory. The integration-base recommendation below remains PROPOSED and is not approved by this snapshot update.
+
 The ten feature refs are:
 - `feature/engineering`
 - `feature/validation`
