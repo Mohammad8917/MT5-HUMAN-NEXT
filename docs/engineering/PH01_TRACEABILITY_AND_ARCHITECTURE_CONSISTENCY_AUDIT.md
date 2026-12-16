@@ -2,7 +2,7 @@
 
 **Status:** DOCUMENT REVIEW — PARTIAL PASS / IMPLEMENTATION NOT PROVEN  
 **Date:** 2026-12-16  
-**Branch:** `docs/engineering-constitution-2026`  
+**Branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Scope:** Cross-document identity/traceability checks and reconciliation of known architecture ownership decisions.  
 **Not in scope:** Runtime import graph, executable contracts, source-code architecture, CI execution, target Windows/MT5 behavior, performance or security certification.
 
@@ -109,6 +109,25 @@ This is an identifier-level coverage result, not a semantic sufficiency verdict.
 - Target-specific coordinate, OCR, identity, latency, reliability and resource thresholds supported by measured evidence.
 
 These are design blockers, not permission to choose convenient defaults. They remain OPEN until evidence and explicit decisions close them.
+
+### 3.5.1 Contract field-presence audit — 2026-12-16
+
+A second pass inspected the 16 individual CT blocks in the current contract catalogue. The counts below are literal presence checks against the authored contract entries, not a quality score and not proof that a mentioned concept is fully specified.
+
+| Dimension | Explicit evidence in the individual CT entries | Result and interpretation |
+|---|---|---|
+| Contract entries with a separately labeled `Inputs` field | CT-CHART-001, CT-INTEL-001, CT-TOOLS-002, CT-INT-001, CT-INT-003 | 5/16. Other entries have purpose/minimum-information descriptions, but do not separately define input semantics. |
+| Typed output schema | None | 0/16. `Minimum information` is not a typed output schema. |
+| Typed error taxonomy / stable error codes | None | 0/16. All 16 list prose failure outcomes, but none defines a typed taxonomy, retryability class or stable error code set. |
+| Explicit timeout mention | CT-WIN-002, CT-VIS-001, CT-INT-002, CT-INT-003, CT-ENG-001 | 5/16 mention timeout in outcomes or tests; no per-operation deadline budget, clock semantics or timeout-result contract is specified. |
+| Explicit cancellation mention | CT-WIN-002, CT-INT-002, CT-ENG-001 | 3/16 mention cancellation; cancellation propagation, token ownership and race semantics remain undefined. |
+| Operation-specific retry/idempotency semantics | None | 0/16. The cross-contract prohibition on silent recovery is not a substitute for per-operation retryability, idempotency and unknown-commit semantics. |
+| API contract version/compatibility policy | None | 0/16. CT-VIS-001 mentions model/engine provenance, CT-TOOLS-001 catalog/build compatibility, and CT-DATA-001 schema/version metadata; none defines public API compatibility rules. |
+| Serialization format/schema | None | 0/16. CT-VIS-002 names a serialization round-trip test theme, but no wire/storage representation or canonical schema is selected. |
+| Concurrency/isolation semantics | None | 0/16. CT-DATA-001 mentions concurrent-write testing, but does not choose isolation, ordering, locking or conflict semantics. |
+| Minimum information, invariants, failure outcomes and required test themes | All 16 entries | 16/16 at design-outline level only; this does not establish implementation readiness or executed tests. |
+
+**Interpretation:** The catalogue is internally useful as a responsibility and risk-outline register, but it is not an executable contract specification. A missing field must not be silently treated as not applicable. For each CT, the semantic owner must either define the requirement or record a reasoned, approved `NOT APPLICABLE` decision with the affected use case and safety rationale. No implementation may begin from these presence counts.
 
 ### 3.6 Capture contract semantic ownership versus consumer requirements
 
