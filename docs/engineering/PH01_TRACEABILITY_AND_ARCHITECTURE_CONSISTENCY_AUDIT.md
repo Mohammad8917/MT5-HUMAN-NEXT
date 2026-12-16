@@ -93,6 +93,23 @@ This is an identifier-level coverage result, not a semantic sufficiency verdict.
 
 **Governing decisions:** ADR-PH01-001 and ADR-PH01-002.
 
+### 3.5 Contract maturity and implementation-readiness boundary
+
+**Finding:** The 16 contract catalogue entries consistently identify an owner, consumers, minimum semantic information, invariants, failure outcomes, and required test themes. However, the entries do not yet define complete versioned public schemas or implementation-level compatibility contracts. The registry itself already lists the detailed requirements that must exist before a contract is approved.
+
+**Correction recorded:** The contract registry now states explicitly that all 16 entries are candidate design contracts only. Presence in the catalogue is not implementation approval. Each contract must independently complete the boundary-specific acceptance gate and receive semantic-owner and Validation review.
+
+**Outstanding contract-definition gaps:**
+- Exact typed inputs/outputs, immutable representation, serialization and schema/version compatibility.
+- Complete typed error taxonomy, retryability, timeout, cancellation and partial/unknown outcome semantics for each boundary.
+- Per-contract concurrency, resource ownership, lifecycle and shutdown guarantees.
+- Security, privacy, authorization and audit requirements at the exact boundary.
+- The exact current-release UI action allowlist and primitive mapping; no prohibited order/account-changing operation may be introduced.
+- The actual supported MT5 build's verified native drawing/indicator catalogue and its provenance.
+- Target-specific coordinate, OCR, identity, latency, reliability and resource thresholds supported by measured evidence.
+
+These are design blockers, not permission to choose convenient defaults. They remain OPEN until evidence and explicit decisions close them.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
