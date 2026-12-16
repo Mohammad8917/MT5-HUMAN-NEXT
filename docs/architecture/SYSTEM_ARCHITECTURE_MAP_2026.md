@@ -158,7 +158,7 @@ Cross-cutting concerns require one policy owner and explicit enforcement points,
 |---|---|---|
 | Product safety invariants | Engineering Constitution / approved architecture governance | Application interaction boundary, platform adapter, domain validation, tests |
 | Authorization and human confirmation | MT5 Interaction | Application workflow and Windows adapter capability boundary |
-| Time and clock semantics | Explicit shared time contract owner to be assigned in PH-01 | Capture, observation, persistence, diagnostics |
+| Time and clock semantics | Event producer owns timestamp meaning; each consumer owns any required narrow clock port; Engineering supplies adapters through composition | Capture, observation, persistence, diagnostics |
 | Logging and correlation | Engineering standards; per-domain event ownership | Application, adapters, storage |
 | Configuration validation | Engineering owns configuration mechanism; domain owners own their settings semantics | Composition root and owning module |
 | Resource lifecycle and cancellation | Component owner for each resource; application owns orchestration | Capture, OCR, database, interaction workflows |
@@ -201,7 +201,7 @@ The following are intentionally not guessed:
 
 - Exact package/module tree and import roots.
 - Exact composition-root location and package mapping remain open. Responsibility split is resolved by ADR-PH01-002: MT5 Interaction owns sensitive UI use-case orchestration; Engineering owns composition-root mechanisms.
-- Exact clock contract type, precision, serialization and skew policy remain open. Responsibility split is resolved by ADR-PH01-003: Engineering owns the clock mechanism/port; event producers own timestamp semantics.
+- Exact clock contract type, precision, serialization and skew policy remain open. Responsibility split is resolved by ADR-PH01-003: Each consumer owns any required narrow clock port or receives explicit time input; Engineering supplies adapters through composition; event producers own timestamp semantics.
 - Exact public contract types and versioning strategy.
 - Runtime threading/process model for capture, OCR, and UI interaction.
 - Actual installed MT5 build's native tool/indicator inventory.
