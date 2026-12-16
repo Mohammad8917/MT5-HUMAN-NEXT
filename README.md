@@ -8,6 +8,9 @@
 >
 > **If the constitution has not been fully checked, work must not start or proceed.** If a proposed change conflicts with it, stop and resolve the conflict through an explicitly approved constitution update. A passing CI run or README review does not replace this mandatory check.
 
+>
+> **Automated pull-request gate:** `.github/workflows/constitution-gate.yml` verifies that the exact PR revision contains all 40 sequential constitution sections and that the PR description includes the required checked acknowledgement. The PR template supplies the acknowledgement checkbox. This is a mandatory attestation gate, not proof that a human truly read the document. Repository branch rules must mark **Constitution preflight (40 sections)** as a required status check to prevent merging around a failed or missing check.
+
 
 **A safety-first, visual-only intelligence system for MetaTrader 5.**
 
