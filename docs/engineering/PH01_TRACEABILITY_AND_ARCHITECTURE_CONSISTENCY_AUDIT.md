@@ -137,6 +137,22 @@ These are design blockers, not permission to choose convenient defaults. They re
 
 **Governing records:** DEP-006, DEP-008, CT-INTEL-001, CT-TOOLS-001.
 
+### 3.8 Post-action verification dependency direction
+
+**Finding:** MT5 Tools was listed as a direct consumer of the Interaction-owned CT-INT-003 verification contract, but no MT5 Tools → MT5 Interaction edge is authorized. The edge register also listed CT-INT-003 on the Interaction → Vision and Interaction → Windows Platform edges, even though CT-INT-003 is produced/owned by Interaction; the Windows edge omitted CT-WIN-002, which supplies the fresh capture frame.
+
+**Risk:** A direct MT5 Tools dependency on CT-INT-003 could create a reverse edge and a cycle against the existing MT5 Interaction → MT5 Tools dependency. Incorrect contract IDs on provider edges could also obscure which provider actually supplies capture and verification capabilities.
+
+**Correction recorded:**
+- CT-INT-003 consumers are Interaction workflow and Validation. MT5 Tools does not import or depend on the Interaction-owned verification contract.
+- MT5 Interaction reports managed-object reconciliation information through the MT5 Tools-owned CT-TOOLS-002 boundary, preserving the existing one-way dependency direction.
+- CAP-INT-002 and the PH-00 consumer list no longer name MT5 Tools as a direct consumer of the verification contract.
+- DEP-010 now references CT-VIS-002 only.
+- DEP-011 now references CT-WIN-001, CT-WIN-002 and CT-WIN-003 for Windows identity, fresh capture and display/capability boundaries, plus the narrow CT-INT-001/002 execution request contracts.
+- The Domain Ownership Matrix now distinguishes direct verification consumers from the tool-owned reconciliation information.
+
+**Governing records:** DEP-008, DEP-010, DEP-011, CT-INT-003, CT-TOOLS-002.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
