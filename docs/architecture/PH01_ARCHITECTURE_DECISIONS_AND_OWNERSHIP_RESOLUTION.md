@@ -124,6 +124,21 @@ These items cannot be responsibly finalized from documentation alone:
 | OPEN-PH01-11 | Performance, reliability and resource budgets | Declared target hardware, workload profile and measured baseline | Engineering |
 | OPEN-PH01-12 | Repository protections, CODEOWNERS and required CI enforcement | Actual GitHub ruleset/branch settings and governance approval | Engineering / repository governance |
 
+### 8.1 Crosswalk between decision IDs and evidence/open-item IDs
+
+The `ADR-PH01-007` through `ADR-PH01-012` identifiers and `OPEN-PH01-01` through `OPEN-PH01-12` identifiers are separate registers; their numbers are not interchangeable. The following crosswalk records the intended relationship without closing either record:
+
+| ADR decision | Related open item(s) | Relationship |
+|---|---|---|
+| ADR-PH01-007 — Runtime concurrency/scheduling | OPEN-PH01-05 | Runtime scheduling, queues, deadlines and cancellation evidence |
+| ADR-PH01-008 — Package tree/import roots | OPEN-PH01-09 | Package/import mapping and integration topology |
+| ADR-PH01-009 — Contract schemas/compatibility | OPEN-PH01-08 | Exact public types, serialization and compatibility/versioning |
+| ADR-PH01-010 — Windows/MT5 support and native catalog | OPEN-PH01-01, OPEN-PH01-02 | Target matrix and real native-tool inventory |
+| ADR-PH01-011 — Coordinate system/tolerances | OPEN-PH01-03 | Coordinate spaces, units, rounding and measured tolerances |
+| ADR-PH01-012 — Data governance/recovery | OPEN-PH01-07 | Evidence privacy, encryption, retention, backup and recovery |
+
+The remaining open items OPEN-PH01-04, OPEN-PH01-06, OPEN-PH01-10, OPEN-PH01-11 and OPEN-PH01-12 remain independently tracked in the product/acceptance and repository-governance registers; they are not silently absorbed into ADR-PH01-007 through ADR-PH01-012.
+
 An OPEN item is not a defect if it is explicitly blocked on evidence. It becomes a defect if implementation silently assumes an answer or bypasses the decision gate.
 
 ## 9. Dependency consequences
