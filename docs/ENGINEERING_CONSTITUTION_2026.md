@@ -658,11 +658,16 @@ MT5-HUMAN-NEXT/
 │       │   ├── coordinates/
 │       │   ├── viewport/
 │       │   ├── objects/
-│       │   └── drawing/
+│       │   ├── drawing/
+│       │   ├── tool_catalog/
+│       │   ├── object_lifecycle/
+│       │   └── verification/
 │       ├── intelligence/
 │       │   ├── __init__.py
 │       │   ├── perception/
+│       │   ├── market_state/
 │       │   ├── reasoning/
+│       │   ├── tool_selection/
 │       │   ├── planning/
 │       │   ├── confidence/
 │       │   └── verification/
