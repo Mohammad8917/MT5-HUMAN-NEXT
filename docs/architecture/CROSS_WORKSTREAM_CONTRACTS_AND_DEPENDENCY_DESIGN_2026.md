@@ -154,7 +154,7 @@ Where a repository port's exact owner is not yet established, this document mark
 - **Minimum information:** proposed native tool/indicator identity, purpose, parameters, chart-context reference, geometry/anchor specification, rationale, confidence, object ownership marker/identity strategy, and required postconditions.
 - **Invariants:** a proposal is not an executable authorization; unsupported tools or invalid geometry are rejected; only system-owned objects with verified identity may be edited or removed; user-created objects are protected; minimum-sufficient tool selection is preferred to chart clutter.
 - **Failure outcomes:** unsupported tool, insufficient evidence, invalid anchors, stale geometry, ambiguous existing object, parameter mismatch, or ownership uncertainty.
-- **State/lifecycle:** MT5 Tools owns tool specification and managed-object semantics; Interaction owns execution and authorization.
+- **State/lifecycle:** MT5 Tools owns tool specification and managed-object lifecycle semantics; Interaction owns execution, authorization and verification. Interaction reports the relevant observed outcome through the MT5 Tools-owned CT-TOOLS-002 reconciliation boundary; MT5 Tools does not import or depend on CT-INT-003.
 - **Required tests:** unsupported proposal, parameter boundaries, duplicate detection, object identity loss, user-object protection, stale anchors, and lifecycle reconciliation.
 
 ### CT-INT-001 — Authorized interaction request and approval decision
