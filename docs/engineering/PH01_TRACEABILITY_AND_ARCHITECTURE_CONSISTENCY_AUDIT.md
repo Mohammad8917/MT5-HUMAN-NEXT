@@ -168,6 +168,10 @@ These are design blockers, not permission to choose convenient defaults. They re
 
 **Governing records:** CT-INT-001, CT-INT-002, CT-WIN-003, DEP-011, SAFE-001..007.
 
+### 3.10 Product/platform edge provider-contract ownership check
+
+After the ownership corrections above, the provider contract IDs on DEP-001 through DEP-011 were checked against the semantic owner named in each CT entry. The provider owner matches the contract owner for every contract on these eleven product/platform edges. This is a static document-level consistency check only; it does not prove that the future Python import graph or runtime adapter behavior conforms.
+
 ## 4. Baseline inventory snapshot correction
 
 The PH-00 inventory record was refreshed to reference the inspected documentation-branch tree snapshot:
