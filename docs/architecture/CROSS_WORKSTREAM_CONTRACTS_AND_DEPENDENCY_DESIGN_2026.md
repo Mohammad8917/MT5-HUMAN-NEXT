@@ -182,7 +182,7 @@ Where a repository port's exact owner is not yet established, this document mark
 ### CT-INT-003 — Post-action visual verification
 
 - **Semantic owner:** `feature/mt5-interaction`.
-- **Consumers:** Interaction workflow, MT5 Tools lifecycle, Validation.
+- **Consumers:** Interaction workflow and Validation. MT5 Tools receives only the managed-object reconciliation information it needs through its own CT-TOOLS-002 contract; it does not depend on this Interaction-owned verification contract.
 - **Inputs:** action request/result, fresh CT-WIN-002 frame and CT-VIS-002 observation, expected postconditions.
 - **Minimum information:** action identity, pre-action evidence reference, post-action evidence reference, observed postcondition, verification confidence, and terminal outcome (verified, failed, or unknown).
 - **Invariants:** no success is reported without a valid postcondition; no stale frame can verify an action; unknown outcome stops dependent actions; failure/unknown evidence is retained according to the approved privacy/retention policy.
