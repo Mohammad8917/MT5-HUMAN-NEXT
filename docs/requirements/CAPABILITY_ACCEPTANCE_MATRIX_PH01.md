@@ -106,7 +106,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-OBS-001 — MT5 process and window identity
 
 **Owner:** `feature/windows-platform`  
-**Consumers:** Interaction, Vision, Application  
+**Consumers:** MT5 Interaction, Vision; Engineering composition root only for explicit wiring  
 **Criticality:** P0; safety prerequisite.
 
 **Acceptance assertions**
@@ -243,7 +243,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-INTEL-001 — Descriptive chart-state interpretation
 
 **Owner:** `feature/intelligence`  
-**Consumers:** MT5 Tools, Application  
+**Consumers:** MT5 Tools, MT5 Interaction  
 **Criticality:** P1.
 
 **Acceptance assertions**
@@ -271,7 +271,7 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-TOOLS-001 — Installed-build native tool catalog
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** Intelligence, Application, Validation  
+**Consumers:** Intelligence, MT5 Interaction, Validation  
 **Criticality:** P1.
 
 **Acceptance assertions**
@@ -646,8 +646,8 @@ PH-01 completion does not authorize implementation automatically. Package mappin
 | Human approval lifecycle | Determines authorization correctness | UX/security threat model and explicit owner decision | OPEN |
 | System-object identity/recovery | Prevents user-object damage | Real MT5 object behavior and restart experiments | OPEN |
 | Data governance | Controls sensitive capture and evidence lifecycle | Privacy, retention, access, backup and deletion policy | OPEN |
-| Application orchestration ownership | Prevents ambiguous cross-workstream responsibility | Review of CT-ENG-001 and use-case boundaries | OPEN |
-| Time/clock semantics | Required for freshness, expiry and provenance | Explicit shared time contract decision | OPEN |
+| Future non-interaction use-case ownership | Prevents an unowned generic application layer; current sensitive UI orchestration is resolved by ADR-PH01-002 | A concrete new CAP/use case and ownership review before any new package is proposed | OPEN — conditional future decision |
+| Time/clock type details | Required for freshness, expiry and provenance | Per-consumer timestamp/deadline representation, precision, serialization and skew policy under ADR-PH01-003 | OPEN — types/policy only; shared clock service not approved |
 | Performance/reliability budgets | Prevents arbitrary thresholds | Declared hardware/workload and measured baseline | OPEN |
 | CI enforcement policy | Distinguishes written rules from enforced gates | Repository ruleset/branch protection and workflow evidence | OPEN |
 
