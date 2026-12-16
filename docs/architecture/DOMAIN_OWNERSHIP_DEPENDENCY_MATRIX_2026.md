@@ -50,7 +50,8 @@ This is a capability ownership matrix, not a staffing assignment. One owner is a
 | Interaction use-case orchestration | MT5 Interaction | Authorized interaction request/result contract | Application composition, MT5 Tools | Windows API implementation, chart classification |
 | Authorization, allowlist and human-confirmation policy | MT5 Interaction | Policy decision and approval-state contract | Application, Windows capability adapter, Validation | Domain analysis, unrestricted input |
 | Post-action visual verification workflow | MT5 Interaction | Verification result and failure contract | Application, MT5 Tools, Validation | Screenshot capture mechanics |
-| Database schema, migrations and transactions | Data Storage | Repository and unit-of-work ports; migration/transaction guarantees | Application, domain adapters | Domain truth and domain decision policy |
+| Database schema, migrations and transactions | Data Storage | Concrete persistence adapter contracts and migration/transaction guarantees | Composition root; semantic repository-port adapters | Domain truth, domain repository-port semantics and domain decision policy |
+| Domain repository ports | Each domain semantic owner (e.g. Vision, Chart Engine, Intelligence, MT5 Tools, MT5 Interaction) | Domain-specific repository port for its own records, only where persistence is required | Application/use-case composition; Data Storage adapter implements the port | Database libraries, schema/migration mechanics and other domains' private records |
 | Evidence byte storage, integrity, backup and retention mechanisms | Data Storage | Evidence persistence and recovery contract | Vision, Application, Validation | Evidence semantic interpretation |
 | Android client presentation and local lifecycle (future) | Android Platform | Future client-facing application contract | Future application-facing gateway | Windows MT5 process control, current core policy |
 | Build, dependency lock, packaging and CI mechanics | Engineering | Reproducible build and quality pipeline | All workstreams | Feature/domain business behavior |
@@ -79,8 +80,9 @@ The following edges are candidate dependencies, not blanket permission to create
 | MT5 Interaction | MT5 Tools | Execute an approved tool specification through a controlled workflow | Tool proposal/lifecycle contract |
 | MT5 Interaction | Chart Engine | Validate coordinate transform freshness and chart context | Geometry/viewport contract |
 | MT5 Interaction | Windows Platform | Perform narrow, authorized desktop primitives and observe target identity | Capability ports only |
-| Application orchestration | Vision, Chart Engine, Intelligence, MT5 Tools, MT5 Interaction | Coordinate a use case | Public application/domain contracts only |
-| Application orchestration | Data Storage | Persist/retrieve through repositories | Repository ports; no DB library import |
+| Sensitive visual UI use-case orchestration | MT5 Interaction | Authorized workflow, approval, execution coordination and post-action verification contracts | Composition root, MT5 Tools, Windows Platform adapters | Domain analysis, OS implementation details, database internals |
+| Composition root and runtime wiring | Engineering | Explicit dependency construction, configuration validation and lifecycle bootstrap | Runtime application | Domain policy and feature use-case decisions |
+| Persistence adapter integration | Data Storage | Concrete implementations of domain-owned repository ports | Composition root and owning domain ports | Ownership of domain repository semantics; direct control of use-case workflow |
 | Composition root | All selected adapters and application services | Construct and wire runtime graph | Explicit constructor injection |
 | Validation | Public contracts of all workstreams | Verify behavior and compatibility | Public test seams; no production dependency on tests |
 | Android Platform (future) | Approved application-facing gateway | Future remote/client use cases | Authenticated, versioned client API; no desktop internals |
