@@ -62,6 +62,8 @@ This is a capability ownership matrix, not a staffing assignment. One owner is a
 
 ### Ownership caveat
 
+The term **Application** in a consumer column denotes an application-facing workflow/composition role only; it does not name an approved workstream, branch, package, or independent owner. Under ADR-PH01-002, MT5 Interaction owns sensitive UI use-case orchestration and Engineering owns composition-root mechanisms. Do not create a generic Application package to satisfy these references.
+
 The table deliberately separates semantic ownership from implementation ownership. For example, Vision owns the meaning and provenance of a visual observation; Data Storage owns how that observation is transactionally persisted. Neither may redefine the other's responsibility.
 
 ## 4. Preliminary dependency allowlist
