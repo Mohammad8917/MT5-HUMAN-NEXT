@@ -126,6 +126,21 @@ These items cannot be responsibly finalized from documentation alone:
 
 An OPEN item is not a defect if it is explicitly blocked on evidence. It becomes a defect if implementation silently assumes an answer or bypasses the decision gate.
 
+### 8.1 Crosswalk between ADR decision IDs and evidence/open-item IDs
+
+The ADR-PH01-007 through ADR-PH01-012 identifiers and OPEN-PH01-01 through OPEN-PH01-12 identifiers are separate registers; their numbers are not interchangeable. This crosswalk records relationships without closing either record.
+
+| ADR decision | Related open item(s) | Relationship |
+|---|---|---|
+| ADR-PH01-007 — Runtime concurrency/scheduling | OPEN-PH01-05 | Runtime scheduling, queues, deadlines and cancellation evidence |
+| ADR-PH01-008 — Package tree/import roots | OPEN-PH01-09 | Package/import mapping and integration topology |
+| ADR-PH01-009 — Contract schemas/compatibility | OPEN-PH01-08 | Exact public types, serialization and compatibility/versioning |
+| ADR-PH01-010 — Windows/MT5 support and native catalog | OPEN-PH01-01, OPEN-PH01-02 | Target matrix and real native-tool inventory |
+| ADR-PH01-011 — Coordinate system/tolerances | OPEN-PH01-03 | Coordinate spaces, units, rounding and measured tolerances |
+| ADR-PH01-012 — Data governance/recovery | OPEN-PH01-07 | Evidence privacy, encryption, retention, backup and recovery |
+
+OPEN-PH01-04, OPEN-PH01-06, OPEN-PH01-10, OPEN-PH01-11 and OPEN-PH01-12 remain independently tracked; they are not silently absorbed into ADR-PH01-007 through ADR-PH01-012.
+
 ## 9. Dependency consequences
 
 The decisions above require the following dependency direction:
@@ -144,15 +159,39 @@ The decisions above require the following dependency direction:
 
 Every concrete dependency edge still requires a named CAP/use case and architecture test. This list is not permission to create all possible imports.
 
-## 10. Required updates to governing design records
+## 10. Governing-record consistency and remaining validation
 
-Before PH-01 can be declared complete:
-1. Update the Cross-Workstream Contract document's CT-DATA-001 ownership language to reflect ADR-PH01-001.
-2. Update the System Architecture Map's open-decision section to reflect ADR-PH01-002 and ADR-PH01-003.
-3. Update the Domain Ownership Matrix's repository-port, time ownership and application orchestration rows to reflect these decisions.
-4. Link this decision record from PH-00 and the PH-01 Acceptance Matrix.
-5. Review the dependency graph against these decisions; do not generate import rules until the package tree is approved.
-6. Have Validation independently review traceability and decision consistency.
+### 10.1 Current document-level consistency checks — 2026-12-17
+
+The following checks were performed against the exact documentation-branch snapshot immediately before this reconciliation commit. Blob identities are recorded to make the review reproducible:
+
+- Cross-workstream contracts: `836cbfccda2bde5350043c0ff22bb46803bfec54`.
+- Domain ownership matrix: `8b1ff960ed62c01ea3f6f2f64e322581651ec29e`.
+- Dependency-edge authorization matrix: `f2abbd6131baa36b15d1f1ab644f10a15b392d2b`.
+- PH-00 capability register: `a31bf10eba98ec60fe43d13087c70f65bcb178fe`.
+- PH-01 acceptance matrix: `935e11c62edb355be36a188f065c94535b480cf5`.
+- PH-01 traceability audit: `ab2f8899bc479daa174002d3189843d42c982157`.
+
+The document-level review establishes:
+
+1. ADR-PH01-001 keeps domain semantic repository-port ownership separate from Data Storage adapter implementation.
+2. ADR-PH01-002/003 preserve the distinction between Interaction-owned sensitive workflow orchestration, Engineering-owned composition, consumer-owned clock ports and producer-owned timestamp meaning.
+3. PH-00 and the PH-01 Acceptance Matrix contain 21 CAP identifiers; the supplemental traceability audit records an exact 21-CAP match, 21 CT identifiers and 16 dependency authorization records.
+4. Level 4 CAPs and contracts are represented in the current capability, acceptance, contract and dependency records. The supplemental audit records the corrected dependency direction and explicitly retains unresolved contract semantics.
+5. The storage and evidence lifecycle audit retains DS-01 through DS-10 as open design/evidence obligations; no database, blob store, retention period, encryption/key-management scheme or recovery target is selected here.
+
+These are static document-consistency findings only. They do not prove executable dependency conformance, runtime behavior, target MT5 compatibility or independent Validation acceptance.
+
+### 10.2 Remaining work before PH-01 completion
+
+1. **Independent Validation review remains OPEN.** Require a separate review tied to exact source SHAs, reviewer identity, findings and disposition. The authoring audit is not independent acceptance.
+2. **Executable dependency enforcement remains BLOCKED.** The current repository snapshot has no production source tree, package roots or executable import graph. Do not claim architecture-test PASS until the approved package mapping and real source tree exist.
+3. **Contract semantic completeness remains NOT PROVEN.** All 21 CT entries require boundary-specific review of typed input/output schemas, error taxonomy, timeout/cancellation/retry applicability, lifecycle/concurrency, compatibility/versioning and positive/negative/adapter tests. A missing dimension may be marked NOT APPLICABLE only with a contract-specific rationale and owner approval.
+4. **Storage governance remains OPEN/BLOCKED.** DS-01 through DS-10 remain unresolved; privacy/access/deletion and backup/recovery require approved policy and workload evidence.
+5. **Target qualification remains BLOCKED.** Supported Windows/MT5 builds, native drawing/indicator availability, coordinate tolerances and real UI behavior require target-environment evidence.
+6. **Repository enforcement remains NOT PROVEN.** The live snapshot reports no active rulesets, all listed branch refs as unprotected, no observed Actions runs and no CODEOWNERS file; administrative branch-protection detail was not accessible to the audit integration.
+
+This record does not close any target-dependent open decision in sections 1 or 8.
 
 ## 11. Decision status and implementation gate
 

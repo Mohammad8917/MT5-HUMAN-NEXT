@@ -83,7 +83,7 @@ The exact tools and command lines must be selected and pinned during PH-02 from 
 
 The declared support matrix in the Engineering Constitution is the starting requirement:
 - Python 3.12, 3.13, and 3.14 are required CI targets when the project declares them supported.
-- Python 3.15 remains experimental until separately qualified and must not be advertised as supported prematurely.
+- Python 3.15 is a stable language release; product compatibility remains evaluation-only until separately qualified and must not be advertised as supported prematurely.
 - The minimum supported patch and latest stable patch policy must be made explicit for each supported minor line.
 - A dependency that cannot install or operate on a declared supported interpreter blocks that support claim; it must not be hidden by excluding the failing matrix leg.
 - OS matrix expansion depends on the approved Windows/platform support matrix. Do not infer platform support from the runner image name.

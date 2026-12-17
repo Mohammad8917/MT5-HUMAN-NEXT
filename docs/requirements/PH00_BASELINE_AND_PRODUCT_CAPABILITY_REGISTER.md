@@ -152,24 +152,72 @@ PH-01 cannot be marked complete until:
 
 **No implementation package or placeholder file should be created merely to populate a branch.** A source file is created only after its owning capability, consumer, public contract, dependencies, lifecycle, failure behavior, and tests are defined.
 
-## 9. Status vocabulary
+## 9. Status vocabulary and scope
 
-Use only: `NOT STARTED`, `IN PROGRESS`, `PASS`, `FAIL`, `BLOCKED`, or `DEFERRED`.
+Do not mix work-lifecycle status with acceptance-evidence status. They answer different questions and must not be used interchangeably.
 
-A capability is `PASS` only when its acceptance criteria are demonstrated by reproducible tests and the required target-environment evidence. Documentation, branch existence, file existence, mocked tests alone, or a green unrelated CI run are not proof of runtime capability.
+### 9.1 Capability/work-lifecycle status
 
+Use only:
 
-## 1.1 Current repository inventory refresh — 2026-12-16
+- `NOT STARTED` — scoped work or required test execution has not begun.
+- `IN PROGRESS` — work is active; no final acceptance verdict exists.
+- `PASS` — all mandatory acceptance criteria for the stated scope are demonstrated by reproducible evidence.
+- `FAIL` — one or more mandatory acceptance assertions failed.
+- `BLOCKED` — work or execution cannot proceed because a specific prerequisite, target, permission or evidence source is unavailable.
+- `NOT PROVEN` — the claim cannot be established from current evidence, for example because evidence is absent, stale, tied to another SHA/environment, non-reproducible, mock-only or unrelated to the claim. This is not equivalent to `NOT STARTED` or `BLOCKED`.
+- `DEFERRED` — explicitly assigned to a later approved phase; it is not a current-phase PASS.
 
-This section is the current live-ref inventory revalidated against GitHub immediately before this amendment. The earlier baseline snapshot above remains historical and is not rewritten. All SHA and ahead/behind values below are tied to the exact refs shown.
+### 9.2 Acceptance-evidence status
 
-| Ref | Commit | Recursive tree entries | Files | Directories | Truncated |
-|---|---|---:|---:|---:|---|
-| `docs/engineering-constitution-2026` | `884e691d197426f7496b8d3cf2b22756055469d0` | 26 | 19 | 7 | false |
-| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 9 | 5 | 4 | false |
-| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | 1 | 1 | 0 | false |
+Individual acceptance rows use the more specific vocabulary defined in `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md`: `PASS`, `FAIL`, `BLOCKED`, `OPEN`, `NOT APPLICABLE`, `DEFERRED` or `NOT PROVEN`.
 
-The recursive-tree counts include both blobs and directory entries. The documentation branch has 19 files and 7 directories; the 26 total entries must not be reported as 26 files.
+- `OPEN` means the acceptance definition or required evidence criteria are incomplete.
+- `NOT APPLICABLE` requires a written scope rationale and approval; it must never hide a failed or inconvenient test.
+- `NOT STARTED` and `IN PROGRESS` describe work lifecycle, not the result of an acceptance test. Other labels used in decision/governance records (for example `PROPOSED`, `UNVERIFIED` or `PARTIAL`) are local document states, not capability acceptance verdicts; interpret them only under their governing register.
+
+A capability is `PASS` only when its acceptance criteria are demonstrated by reproducible tests and the required target-environment evidence. Documentation, branch existence, file existence, mocked tests alone or a green unrelated CI run are not proof of runtime capability.
+
+## 1.1 Current repository inventory refresh — 2026-12-17 (pre-reconciliation snapshot)
+
+This is a read-only GitHub snapshot captured immediately before the controlled documentation reconciliation commit on `docs/engineering-constitution-2026`. The active branch HEAD at capture was `b6c79149b5f03db9f6c5cec0637f251a24ed4033`. All counts and comparisons below are tied to the exact refs shown; they are not post-commit counts.
+
+### Live branch and tree inventory
+
+| Ref / group | HEAD | Relation to development | Relation to main | Tree entries | Files | Directories |
+|---|---|---|---|---:|---:|---:|
+| `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | Baseline | Baseline | 1 | 1 | 0 |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | Baseline | 18 ahead / 0 behind | 9 | 5 | 4 |
+| `docs/engineering-constitution-2026` | `b6c79149b5f03db9f6c5cec0637f251a24ed4033` | 99 ahead / 0 behind | 117 ahead / 0 behind | 27 | 20 | 7 |
+| `docs/live-baseline-and-python-policy-20261216` | `5c83746fbc5d065b9c6350bfcebfbc72737eb59b` | 93 ahead / 0 behind | 111 ahead / 0 behind | 26 | 19 | 7 |
+| `docs/python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | 4 ahead / 0 behind | 22 ahead / 0 behind | 9 | 5 | 4 |
+| `archive/docs-python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | 4 ahead / 0 behind | 22 ahead / 0 behind | 9 | 5 | 4 |
+| Ten `feature/*` refs | `b540987df9456c90ce67d9980f252d338f0a8126` | 0 ahead / 0 behind | 18 ahead / 0 behind | 9 each | 5 each | 4 each |
+
+All recursive tree responses used for these counts returned `truncated=false`. Tree entries include both blobs and directories; they must not be reported as file counts.
+
+The repository listed **16 branch refs**: `main`, `development`, four documentation/archive refs, and ten `feature/*` refs. The ten feature refs are:
+
+- `feature/android-platform`
+- `feature/chart-engine`
+- `feature/data-storage`
+- `feature/engineering`
+- `feature/intelligence`
+- `feature/mt5-interaction`
+- `feature/mt5-tools`
+- `feature/validation`
+- `feature/vision`
+- `feature/windows-platform`
+
+All ten feature refs point to the exact `development` HEAD; no independent feature commits are demonstrated. This is a statement about current refs, not a decision to delete them.
+
+### Documentation-branch convergence evidence
+
+- The active documentation branch is a direct descendant of `development`: 99 commits ahead and 0 behind at the snapshot SHA.
+- `docs/live-baseline-and-python-policy-20261216` is 15 commits ahead and 21 behind the active documentation branch; its comparison reports changes in 10 shared paths. It contains distinct document revisions and must not be merged wholesale.
+- `docs/python-policy-reconciliation-20261216` and `archive/docs-python-policy-reconciliation-20261216` have the exact same HEAD SHA, `e3515bf86a3bd6bf4c24194bf57033f34e631111`; each is 4 commits ahead and 99 behind the active documentation branch. They are two refs to one history, not two independent content lines.
+- The active branch tree contains 20 files and 7 directories; the live-baseline tree contains 19 files and 7 directories; each Python-policy ref contains 5 files and 4 directories.
+- No branch was deleted, moved, rebased or merged as part of this inventory.
 
 ### Current documentation-branch file inventory
 
@@ -191,47 +239,40 @@ docs/engineering/DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md
 docs/engineering/ENGINEERING_AND_VALIDATION_CI_FOUNDATION_DESIGN_PH01.md
 docs/engineering/GITHUB_PROTECTION_AND_CI_READINESS_AUDIT_PH01.md
 docs/engineering/PH01_TRACEABILITY_AND_ARCHITECTURE_CONSISTENCY_AUDIT.md
+docs/requirements/ADVANCED_MARKET_STRUCTURE_AND_MULTI_TIMEFRAME_ACCEPTANCE_PH01.md
 docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md
 docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md
 ```
 
-This list includes the two engineering documents omitted from the earlier inventory: `DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` and `PH01_TRACEABILITY_AND_ARCHITECTURE_CONSISTENCY_AUDIT.md`.
+This is the complete 20-file inventory from the active branch recursive tree at the captured SHA.
 
 ### Implementation and quality-tooling findings
 
-The complete recursive trees for the documentation branch, development, and main were returned with `truncated=false`. They show:
-
-- Documentation branch: no `src/` production source tree, `tests/` test suite, `pyproject.toml`, `uv.lock`, or executable application entry point.
-- `development`: README, constitution, project illustration, PR template, and constitution workflow only; no production source or test suite.
-- `main`: only `README.md`.
-
-Therefore, implementation-level code quality, test quality, package build, runtime behavior, and executable architecture conformance cannot be assessed from these refs. Those areas remain BLOCKED or NOT PROVEN; this is not a PASS for product implementation.
+The active documentation branch, live-baseline branch, Python-policy refs, `development` and `main` trees were inspected. The inspected refs contain no production `src/` tree, application test suite, `pyproject.toml`, `uv.lock` or executable application entry point. The current repository snapshot therefore does not provide evidence for implementation-level code quality, package build, runtime behavior or executable architecture conformance. Those claims remain BLOCKED or NOT PROVEN; this is not a PASS for product implementation.
 
 ### Current GitHub execution and governance observations
 
-- Branch count: 13, including `main`, `development`, the documentation branch, and ten `feature/*` refs.
-- All ten feature refs point to `b540987df9456c90ce67d9980f252d338f0a8126`, exactly the current `development` HEAD. No independent feature-branch commit history is demonstrated.
-- Documentation branch comparison: 75 commits ahead of `development`, 0 behind; 93 commits ahead of `main`, 0 behind. These are history comparisons, not approval to merge or change the integration base.
-- Pull requests returned by the repository's `state=all` collection: 0.
-- GitHub Actions workflow runs returned by the runs endpoint: `total_count=0`.
+- Open pull requests returned: `0`.
+- Actions workflow runs returned: `total_count=0`.
 - Rulesets endpoint returned an empty list.
-- Branch listing reported `protected=false` for all listed refs. A direct read of `main` branch protection returned HTTP 403 (integration permission denied); full administrative protection state is therefore BLOCKED, not conclusively absent.
-- No `CODEOWNERS` file appears anywhere in the complete documentation-branch recursive tree.
-- At the historical inventory snapshot recorded above, the constitution workflow blob was identical on `development` and the documentation branch and absent from the observed `main` tree. At that snapshot it checked a 40-section document structure and exact PR acknowledgement; this is a historical observation and does not describe the current 41-section gate. The workflow is not Engineering CI or Validation CI.
+- Branch listing reported `protected=false` for all 16 refs. A direct read of `main` branch-protection details returned HTTP 403 to the active integration; full administrative protection configuration therefore remains BLOCKED for direct verification.
+- No `CODEOWNERS` file appears in the complete active-branch tree.
+- The active branch contains `.github/workflows/constitution-gate.yml`, which checks the exact PR revision for sequential constitution sections 1–41 and the required PR acknowledgement. It is a constitution preflight gate, not Engineering CI or Validation CI. No execution run was observed.
+- No required-check enforcement is proven because branch rules are not available for administrative verification and no workflow run evidence exists.
 
 ### PH-00 inventory status
 
 | Requirement | Result | Status |
 |---|---|---|
-| Recursive trees for all three refs | Complete; all `truncated=false` | PASS |
-| Current documentation file inventory | 19 files and 7 directories recorded above | PASS |
-| Source/test/build/dependency inventory | No implementation or project metadata found in inspected trees | PASS — absence recorded |
+| Recursive trees for inspected refs | Complete; all returned `truncated=false` | PASS |
+| Current active documentation inventory | 20 files and 7 directories recorded above | PASS |
+| Source/test/build/dependency inventory | No production source, application tests, project metadata or lockfile found in inspected refs | PASS — absence recorded |
 | Independent feature-branch histories | All ten feature refs share the development HEAD | NOT PROVEN |
-| Existing workflow inventory | Constitution preflight only; no Engineering/Validation CI | PASS — scope recorded |
-| Pull request and Actions-run evidence | No PRs and no workflow runs returned | NOT PROVEN for enforcement |
-| Full branch-protection configuration | Direct administrative read denied | BLOCKED |
-| Reproducible implementation baseline | No source, tests, project metadata, or lockfile | BLOCKED |
-| Product runtime/MT5 target evidence | Not present in this repository snapshot | BLOCKED |
-| PH-00 completion | Required reproducibility and target-environment evidence unavailable | BLOCKED |
+| Documentation-branch content convergence | Distinct active/live-baseline revisions; Python-policy/archive refs share one HEAD | OPEN — selective reconciliation required |
+| Pull request and Actions-run evidence | 0 open PRs and 0 workflow runs observed | NOT PROVEN for enforcement |
+| Full branch-protection configuration | Branch list reports unprotected; rulesets empty; direct administrative detail denied | BLOCKED for full configuration verification |
+| Reproducible implementation baseline | No source, tests, project metadata or lockfile | BLOCKED |
+| Product runtime/MT5 target evidence | Not present in inspected repository trees | BLOCKED |
+| PH-00 completion | Reproducible implementation and target-environment evidence unavailable | BLOCKED |
 
-**Interpretation:** This inventory is a read-only observation of the exact refs above. It does not authorize merge, branch movement, or a change to the integration base. PH-00 remains BLOCKED until implementation, reproducible build/test evidence, and target-environment qualification exist.
+**Interpretation:** This is a read-only snapshot of the exact refs above. It does not authorize merge, branch movement, deletion or a change to the integration base. PH-00 remains BLOCKED until implementation, reproducible build/test evidence and target-environment qualification exist.

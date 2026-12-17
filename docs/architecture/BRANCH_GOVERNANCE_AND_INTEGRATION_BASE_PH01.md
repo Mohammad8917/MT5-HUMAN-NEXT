@@ -15,18 +15,20 @@ A branch is a collaboration and change-isolation mechanism. It is not automatica
 
 ## 2. Verified repository snapshot
 
-The following facts were read from GitHub during this audit on 2026-12-16:
+The following is the current read-only GitHub snapshot captured on 2026-12-17 immediately before the controlled documentation reconciliation commit. The full tree inventory and evidence status are recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1.
 
-| Ref | Observed HEAD | Relation |
+| Ref / group | Observed HEAD | Relation |
 |---|---|---|
 | `main` | `50dc5c8967558825b053ae87227566aec0aeb16b` | Baseline |
-| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 18 commits ahead of main, 0 behind |
-| `docs/engineering-constitution-2026` | `7f29fb336a461392d49bfa67ba8ff4499f54ab09` | 49 commits ahead of main; 31 ahead of development, 0 behind |
-| All ten `feature/*` refs | `b540987df9456c90ce67d9980f252d338f0a8126` | Same starting commit as development |
+| `development` | `b540987df9456c90ce67d9980f252d338f0a8126` | 18 ahead of main; 0 behind |
+| `docs/engineering-constitution-2026` | `b6c79149b5f03db9f6c5cec0637f251a24ed4033` | 99 ahead of development; 117 ahead of main; 0 behind both |
+| `docs/live-baseline-and-python-policy-20261216` | `5c83746fbc5d065b9c6350bfcebfbc72737eb59b` | 93 ahead of development; 111 ahead of main; 15 ahead / 21 behind active docs branch |
+| `docs/python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | 4 ahead of development; 22 ahead of main; 4 ahead / 99 behind active docs branch |
+| `archive/docs-python-policy-reconciliation-20261216` | `e3515bf86a3bd6bf4c24194bf57033f34e631111` | Same HEAD as Python-policy branch |
+| All ten `feature/*` refs | `b540987df9456c90ce67d9980f252d338f0a8126` | Same HEAD as development; 0 ahead / 0 behind development |
 
-**Snapshot validity:** The SHA and ahead/behind values in the table above are the original audit snapshot, not live branch tips. The current live-ref revalidation is recorded in `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, section 1.1. That inventory records the documentation-branch HEAD `884e691d197426f7496b8d3cf2b22756055469d0` immediately before the inventory amendment commit; use it for the current comparison counts and tree inventory. The integration-base recommendation below remains PROPOSED and is not approved by this snapshot update.
+The repository listed **16 branch refs** at this snapshot: `main`, `development`, four documentation/archive refs and ten `feature/*` refs. All ten feature refs are listed below:
 
-The ten feature refs are:
 - `feature/engineering`
 - `feature/validation`
 - `feature/windows-platform`
@@ -38,9 +40,15 @@ The ten feature refs are:
 - `feature/data-storage`
 - `feature/android-platform`
 
-At the observed shared feature/development commit, the recursive Git tree contained only nine tree entries and no implementation source/package tree. The observed `main` tree contained only `README.md`. These are snapshot facts, not claims about future repository state.
+All ten feature refs point to the exact development HEAD; no independent feature commits are demonstrated. This does not itself authorize deletion.
 
-The repository returned an empty pull-request collection and an empty ruleset collection. The branch listing reported `protected: false` for the listed branches. A direct read of `main` branch protection was denied by the active GitHub integration; therefore no additional claim is made about hidden protection settings beyond the branch-list response. Current enforcement must be rechecked with an authorized repository-administration view before relying on it.
+The active documentation branch is a direct descendant of development, not a diverged history. The live-baseline branch has distinct document revisions and must be reconciled selectively. The Python-policy and archive refs point to one identical commit; they are duplicate refs to one history, not two separate content histories.
+
+At the snapshot, the open-PR collection returned 0, Actions runs returned `total_count=0`, and the rulesets endpoint returned an empty list. Branch listing reported `protected=false` for all 16 refs. Direct branch-protection detail for `main` was denied to the active integration (HTTP 403), so full administrative settings remain BLOCKED for verification. No `CODEOWNERS` file appears in the complete active-branch tree.
+
+The active branch's `.github/workflows/constitution-gate.yml` checks the exact PR revision for sequential sections 1–41 and the required acknowledgement. It is a constitution preflight gate only, not Engineering CI or Validation CI; no workflow run was observed.
+
+These are point-in-time observations, not an approval to move refs, change the integration base, delete branches or merge any work. The integration-base recommendation below remains PROPOSED and requires explicit repository-owner approval.
 
 ## 3. Integration-base decision — recommended, pending approval
 
