@@ -28,7 +28,7 @@
 | Tracked entries in baseline tree | 13 total: 5 directories and 8 files |
 | Recursive tree response | Complete; `truncated=false` |
 | Product implementation in this repository | Not present in the inspected baseline |
-| Constitution | Version 0.6.0; 40 numbered sections |
+| Constitution at captured baseline commit | Version 0.6.0; 40 numbered sections (historical snapshot only; not the current governing revision) |
 | Existing feature workstreams | 10, listed in section 5 |
 | Runtime evidence from an installed MT5 target | Not yet recorded in this repository baseline |
 

@@ -5,6 +5,7 @@
 **Branch:** `docs/engineering-constitution-2026`  
 **Scope:** Cross-document identity/traceability checks and reconciliation of known architecture ownership decisions.  
 **Not in scope:** Runtime import graph, executable contracts, source-code architecture, CI execution, target Windows/MT5 behavior, performance or security certification.
+**Supersession notice (2026-12-17):** This is a historical 16-CAP audit. The current PH-00 register and PH-01 acceptance matrix on this branch each contain 21 CAP IDs, including CAP-INTEL-002, CAP-INTEL-003, CAP-INTEL-004, CAP-TOOLS-003, and CAP-ANALYTICS-001. The 16-CAP identifier-set PASS statements and conclusions below are therefore **not valid evidence for the current 21-CAP baseline**. This notice does not claim that a new 21-CAP audit has been completed; full CAP/CT/DEP traceability must be re-audited against one exact commit before integration or acceptance.  
 
 ## 1. Audit method
 

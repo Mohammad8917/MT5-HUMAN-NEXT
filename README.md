@@ -2,21 +2,21 @@
 
 > **MANDATORY ENGINEERING PRE-FLIGHT — READ BEFORE ANY WORK**
 >
-> The canonical governing document is **[MT5-HUMAN-NEXT — Engineering Constitution 2026 (40 Sections)](docs/ENGINEERING_CONSTITUTION_2026.md)**.
+> The canonical governing document is **[MT5-HUMAN-NEXT — Engineering Constitution 2026 (41 Sections)](docs/ENGINEERING_CONSTITUTION_2026.md)**.
 >
-> Every contributor, reviewer, coding agent, and automation must read and check the complete current 40-section document before planning, copying/transferring code, editing files, running implementation work, or approving a change. Confirm that the document contains sections **1 through 40**, review the requirements relevant to the proposed change, and verify compliance with its safety boundaries, phase order, acceptance gates, and change-control rules.
+> Every contributor, reviewer, coding agent, and automation must read and check the complete current 41-section document before planning, copying/transferring code, editing files, running implementation work, or approving a change. Confirm that the document contains sections **1 through 41**, review the requirements relevant to the proposed change, and verify compliance with its safety boundaries, phase order, acceptance gates, and change-control rules.
 >
 > **If the constitution has not been fully checked, work must not start or proceed.** If a proposed change conflicts with it, stop and resolve the conflict through an explicitly approved constitution update. A passing CI run or README review does not replace this mandatory check.
 
 >
-> **Automated pull-request gate:** `.github/workflows/constitution-gate.yml` verifies that the exact PR revision contains all 40 sequential constitution sections and that the PR description includes the required checked acknowledgement. The PR template supplies the acknowledgement checkbox. This is a mandatory attestation gate, not proof that a human truly read the document. Repository branch rules must mark **Constitution preflight (40 sections)** as a required status check to prevent merging around a failed or missing check.
+> **Automated pull-request gate:** `.github/workflows/constitution-gate.yml` verifies that the exact PR revision contains all 41 sequential constitution sections and that the PR description includes the required checked acknowledgement. The PR template supplies the acknowledgement checkbox. This is a mandatory attestation gate, not proof that a human truly read the document. Repository branch rules must mark **Constitution preflight (41 sections)** as a required status check to prevent merging around a failed or missing check.
 
 
 **A safety-first, visual-only intelligence system for MetaTrader 5.**
 
 > **Project status: Architecture and engineering constitution in progress. Product implementation has not started in this repository.**
 >
-> This repository currently contains the approved engineering constitution and implementation roadmap. A documented capability is not evidence that it has been implemented, tested, or released.
+> This repository currently contains a controlled engineering-constitution candidate and implementation roadmap, pending explicit project-owner approval. A documented capability is not evidence that it has been implemented, tested, or released.
 
 ## Project overview illustration
 

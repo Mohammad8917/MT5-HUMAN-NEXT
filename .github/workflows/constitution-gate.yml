@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   constitution-preflight:
-    name: Constitution preflight (40 sections)
+    name: Constitution preflight (41 sections)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -35,24 +35,33 @@ jobs:
 
           document = Path("docs/ENGINEERING_CONSTITUTION_2026.md")
           if not document.is_file():
-              sys.exit("FAIL: canonical 40-section constitution is missing.")
+              sys.exit("FAIL: canonical 41-section constitution is missing.")
 
           content = document.read_text(encoding="utf-8")
           sections = [
               int(match.group(1))
               for match in re.finditer(r"^##\s+(\d+)\.\s+", content, re.MULTILINE)
           ]
-          expected = list(range(1, 41))
+          expected = list(range(1, 42))
           if sections != expected:
               sys.exit(
                   "FAIL: constitution must contain exactly the sequential "
-                  "numbered sections 1 through 40; found: "
+                  "numbered sections 1 through 41; found: "
                   + repr(sections)
+              )
+
+          required_level4_heading = (
+              "## 41. استاندارد الزام‌آور تحلیل حرفه‌ای سطح چهار"
+          )
+          if required_level4_heading not in content.splitlines():
+              sys.exit(
+                  "FAIL: section 41 must retain the canonical Level 4 "
+                  "professional chart-analysis heading."
               )
 
           body = os.environ.get("PR_BODY") or ""
           required = (
-              "- [x] I have read and checked all 40 sections of "
+              "- [x] I have read and checked all 41 sections of "
               + chr(96) + "docs/ENGINEERING_CONSTITUTION_2026.md" + chr(96)
               + " and verified this change against the applicable requirements."
           )
@@ -63,6 +72,6 @@ jobs:
                   "human attestation; CI cannot prove that a person actually read it."
               )
 
-          print("PASS: canonical constitution contains sections 1–40 in order.")
+          print("PASS: canonical constitution contains sections 1–41 in order.")
           print("PASS: required PR constitution acknowledgement is present.")
           PY
