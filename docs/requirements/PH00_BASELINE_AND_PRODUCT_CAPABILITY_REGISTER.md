@@ -2,11 +2,13 @@
 
 **Status:** Controlled baseline candidate — requirements are transcribed from the current approved project scope; unresolved details remain explicitly open.  
 **Phase:** PH-00 — independent project baseline  
-**Date:** 2026-12-16  
+**Date:** 2026-12-17  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **Working branch:** `docs/engineering-constitution-2026`  
 **Governing documents:**
 - `docs/ENGINEERING_CONSTITUTION_2026.md`
+- `docs/requirements/ADVANCED_MARKET_STRUCTURE_AND_MULTI_TIMEFRAME_ACCEPTANCE_PH01.md`
+- `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md`
 - `docs/architecture/ARCHITECTURE_DECISION_001_RESPONSIBILITY_DEPENDENCIES_CONTRACTS.md`
 - `docs/architecture/SYSTEM_ARCHITECTURE_MAP_2026.md`
 - `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md`
