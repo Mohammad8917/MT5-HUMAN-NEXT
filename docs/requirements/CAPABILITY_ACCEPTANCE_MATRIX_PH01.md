@@ -99,6 +99,12 @@ The following gates apply to every capability where relevant:
 | CAP-QUAL-001 | CT-ENG-001, CT-VAL-001 | Reproducible clean build, CI and supply-chain evidence |
 | CAP-VAL-001 | CT-VAL-001 and all applicable contracts | Independent traceable acceptance report |
 
+| CAP-INTEL-002 | CT-INTEL-002, CT-VIS-002, CT-CHART-001/002 | Rulebook, labeled corpus, structure/zone event evidence and abstention |
+| CAP-INTEL-003 | CT-INTEL-003, CT-CHART-001/002, CT-VIS-002 | Real per-timeframe captures, MTF conflict/freshness and independent evaluation |
+| CAP-INTEL-004 | CT-INTEL-004, CT-INTEL-001/002/003 | Correlation-aware confluence, conflict, alternatives and calibration evidence |
+| CAP-TOOLS-003 | CT-TOOLS-001/002/003, CT-CHART-002, CT-INT-003 | Native-build overlay inventory, ownership, anchors and post-action verification |
+| CAP-ANALYTICS-001 | CT-ANALYTICS-001, CT-TOOLS-001, CT-VIS-002 | Verified Volume/VWAP availability, source semantics and tick/real-volume distinction |
+
 The contract IDs above are the intended traceability links. If a contract does not cover a required semantic, the gap must be resolved by a reviewed contract change before implementation relies on it.
 
 ## 4. Capability acceptance specifications
@@ -557,6 +563,138 @@ The contract IDs above are the intended traceability links. If a contract does n
 **Release blockers**
 - Self-certified critical evidence without independent review; missing requirement coverage; critical FAIL/BLOCKED; ambiguous release scope; unsupported claims of full compatibility.
 
+### CAP-INTEL-002 — Level 4 market structure and rule-based zones
+
+**Owner:** `feature/intelligence`  
+**Consumers:** `feature/mt5-tools`, `feature/validation`  
+**Criticality:** P1; mandatory for final Level 4 acceptance.
+
+**Acceptance assertions**
+- Produce evidence-linked confirmed/provisional swings and explicit structural state.
+- Apply versioned operational definitions for BOS/CHoCH, distinguishing wick-only from close-confirmed breaks.
+- Map only visible candidate liquidity references; never claim access to resting orders or order-book liquidity.
+- Qualify Order Block and FVG candidates only under explicit versioned rules with boundaries, timeframe, freshness/mitigation and invalidation.
+- Derive Premium/Discount only from a named evidence-backed dealing range and midpoint.
+- Preserve rule version, source observations, anchors, uncertainty and invalidation for every event/zone.
+- Abstain when visible price precision, candle sequence, anchors or confirmation evidence are insufficient.
+- No trading recommendation, prediction certainty or institutional-intent claim is emitted.
+
+**Required tests**
+- Positive/negative/edge tests for swing confirmation, BOS/CHoCH, wick/close distinction, liquidity sweep, OB, FVG and dealing-range boundaries.
+- No-look-ahead and future-candle leakage tests.
+- False-break, overlapping-zone, mitigation, invalidation, low-resolution and ambiguous-candle tests.
+- OOD tests across symbols, timeframes, themes, locales and viewport scales.
+- Adversarial tests that request forced labels or unsupported institutional claims.
+
+**Evidence artifacts**
+- Versioned rulebook; annotated chart corpus; independent annotation agreement; per-event precision/recall/confusion analysis; provenance-linked decision traces; abstention/error report.
+
+**Release blockers**
+- Unversioned or ambiguous rule; missing source evidence; look-ahead; unsupported certainty; any forced classification under insufficient evidence.
+
+### CAP-INTEL-003 — Level 4 multi-timeframe analysis and synthesis
+
+**Owner:** `feature/intelligence`  
+**Consumers:** `feature/mt5-tools`, approved presentation/diagnostics, `feature/validation`  
+**Criticality:** P1; mandatory for final Level 4 acceptance.
+
+**Acceptance assertions**
+- Capture each requested/approved timeframe separately through the approved MT5 UI and bind it to chart identity, symbol, timeframe, viewport generation, capture time and evidence ID.
+- Interpret each timeframe independently before synthesis.
+- Record timeframe roles and relationships without hard-coding one universal timeframe combination.
+- Explicitly represent alignment, disagreement, missing timeframe, stale evidence and incomparable observations.
+- Never let lower-timeframe detail silently erase higher-timeframe conflict.
+- Invalidate and refresh affected observations after chart/timeframe/viewport changes.
+- No unseen candles or external market data are inferred.
+
+**Required tests**
+- Aligned, partially aligned, contradictory, missing, stale, delayed, reordered and changed-viewport timeframe cases.
+- Symbol mismatch, chart identity collision, timeframe switch and evidence-expiry cases.
+- Tests proving a missing timeframe causes abstention rather than a fabricated synthesis.
+- Real MT5 target-runtime capture and independent reproducibility.
+
+**Evidence artifacts**
+- Per-timeframe evidence bundle; synthesis trace; conflict/abstention report; target-build screenshots and independent review.
+
+**Release blockers**
+- Synthesis without per-timeframe evidence; stale or mismatched inputs; forced consensus; hard-coded timeframe assumptions unsupported by requirements.
+
+### CAP-INTEL-004 — Evidence confluence, conflict and alternative interpretations
+
+**Owner:** `feature/intelligence`  
+**Consumers:** `feature/mt5-tools`, approved presentation/diagnostics, `feature/validation`  
+**Criticality:** P1; mandatory for final Level 4 acceptance.
+
+**Acceptance assertions**
+- Separate raw observations, derived events, interpretations and tool proposals.
+- Identify correlated evidence so duplicate indicators or repeated measurements are not counted as independent confirmation.
+- Record supporting, opposing and missing evidence per claim.
+- Preserve per-claim uncertainty and alternative interpretations.
+- Abstain where evidence conflicts or is insufficient.
+- Do not emit a numerical confluence/probability score until calibration, corpus, error cost and approval exist.
+
+**Required tests**
+- Correlated-indicator duplication; conflicting timeframes; opposing structure/zone evidence; incomplete evidence; alternative interpretation; no-conclusion cases.
+- Metamorphic tests proving irrelevant visual changes do not arbitrarily change the interpretation.
+- Calibration and independent annotation review before probabilistic wording is allowed.
+
+**Evidence artifacts**
+- Evidence-dependency map; versioned synthesis rule; labeled evaluation corpus; conflict/abstention metrics; independent review.
+
+**Release blockers**
+- Naïve majority vote; arbitrary score; double-counted correlated evidence; hidden conflict; unsupported probability claim.
+
+### CAP-TOOLS-003 — Level 4 advanced native chart overlays
+
+**Owner:** `feature/mt5-tools`  
+**Consumers:** `feature/chart-engine`, `feature/mt5-interaction`, `feature/validation`  
+**Criticality:** P1; mandatory for final Level 4 acceptance.
+
+**Acceptance assertions**
+- Propose overlays for structure levels/events, liquidity references/sweeps, candidate OB/FVG zones and dealing-range/Premium-Discount context only when supported by accepted analysis evidence.
+- Use only verified native tools from the actual installed MT5 build and approved catalog.
+- Bind every anchor to current chart geometry and price/time; invalidate stale pixel mappings.
+- Record purpose, source CAP/evidence, timeframe, style, visibility, ownership identity and postconditions.
+- Keep chart legible using deterministic, versioned timeframe color policy and clutter/duplicate controls.
+- Never mutate or delete user-created or ambiguously owned objects.
+- A proposal is not authorization; state-changing UI operations require the approved human-confirmation path and fresh post-action verification.
+
+**Required tests**
+- Actual-build inventory and tool availability; correct anchors; timeframe visibility; color determinism; duplicate/clutter behavior; object ownership; user-object protection.
+- Zoom/scroll/DPI/resize/timeframe changes and stale-anchor rejection.
+- Failed input, focus loss, delayed redraw and postcondition mismatch; stop without blind retry.
+
+**Evidence artifacts**
+- Build-specific catalog; before/after screenshots; object identity/ownership trace; geometry evidence; independent target-runtime report.
+
+**Release blockers**
+- Guessed or unavailable tool; stale geometry; incorrect anchor; clutter; user-object mutation; no post-action verification.
+
+### CAP-ANALYTICS-001 — Verified volume and auction-context capability disposition
+
+**Owner:** `feature/mt5-tools`  
+**Consumers:** `feature/validation`; resulting visual output is observed only through approved `feature/vision` contracts  
+**Criticality:** P1; mandatory for final Level 4 acceptance.
+
+**Acceptance assertions**
+- Inventory actual target-build availability and semantics for Volume/tick volume, Volume Profile or equivalent native volume-at-price, and VWAP or equivalent native calculation.
+- Distinguish tick volume from real traded volume in all labels and outputs.
+- Record source, formula/definition, parameters, session/anchor, build, locale, availability and verification evidence.
+- Never infer volume-at-price from ordinary OHLC candles or invent unavailable volume.
+- Use only verified native, approved indicators/tools; custom EX5, EAs, scripts, third-party indicators, external feeds and API bridges remain out of scope.
+- If unavailable, record UNSUPPORTED/DEFERRED with evidence and explicit impact; the overall Level 4 gate remains non-PASS while this mandatory capability is unresolved.
+- Any displayed result must be freshly observed through approved visual evidence and must not create an unauthorized dependency from Intelligence to MT5 catalog internals.
+
+**Required tests**
+- Real-build inventory; tick-versus-real-volume labeling; missing/partial volume; unavailable/renamed indicator; unsupported parameters; session/anchor changes; stale indicator output; visual occlusion and post-action verification.
+- Negative tests proving no fallback to invented or external data.
+
+**Evidence artifacts**
+- Actual-build inventory screenshots and metadata; verified calculation/source documentation; visual observation provenance; availability disposition; independent review.
+
+**Release blockers**
+- Assumed native availability; mislabeled tick volume; fabricated volume-at-price; unverified VWAP formula; custom/external source without explicit scope approval; unresolved availability represented as PASS.
+
 ## 5. Cross-cutting adversarial and resilience test catalogue
 
 The following test families MUST be mapped to all relevant capabilities, not left as a single generic security test:
@@ -622,10 +760,11 @@ Every test case must contain at least:
 ## 8. PH-01 exit criteria
 
 PH-01 is complete only when:
-- all 16 CAP IDs have an accountable owner, consumer list and contract trace;
+- all 21 CAP IDs have an accountable owner, consumer list and contract trace;
 - each capability has positive, negative, edge and relevant fault-injection scenarios;
 - safety-critical assertions are explicit and cannot be bypassed by a downstream consumer;
 - target-dependent measurements are listed as OPEN rather than invented;
+- the mandatory Level 4 CAPs (CAP-INTEL-002/003/004, CAP-TOOLS-003 and CAP-ANALYTICS-001) are fully specified and cannot be waived by aggregate scoring;
 - test layers and required real-target evidence are unambiguous;
 - data, privacy, security, lifecycle and recovery concerns are mapped;
 - test case record format and status vocabulary are adopted;
