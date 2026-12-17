@@ -34,7 +34,7 @@ However, the current CT-DATA-001 is still a high-level boundary summary. The exa
 - `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md` — CAP-DATA-001 and CAP-OPS-001.
 - `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` — CAP-DATA-001 acceptance assertions and required evidence.
 
-The reviewed branch head was `3380af5eddcf2de081b0de562ced04a349230e59`. The relevant document blob identities are recorded by Git history; this audit is a new documentation artifact and does not claim runtime verification.
+The original audit pass was performed at branch head `3380af5eddcf2de081b0de562ced04a349230e59`. The additional CAP/CT/ADR crosswalk in Section 5A was revalidated against the exact source blobs listed there at the 2026-12-17 pre-reconciliation snapshot. This audit does not claim runtime verification.
 
 ## 3. Confirmed ownership and dependency rules
 
