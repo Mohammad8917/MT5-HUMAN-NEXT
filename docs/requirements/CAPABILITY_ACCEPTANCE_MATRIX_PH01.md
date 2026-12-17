@@ -28,14 +28,17 @@ A result without enough provenance to reproduce or independently inspect it is *
 
 | Status | Meaning |
 |---|---|
-| PASS | All required assertions for the stated scope passed with inspectable evidence. |
-| FAIL | A required assertion failed. |
-| BLOCKED | The test could not be run because a prerequisite, target, permission, or evidence source is unavailable. |
-| OPEN | Acceptance definition or required evidence is not yet complete. |
-| NOT APPLICABLE | Allowed only with a written scope rationale and approval; never used to hide a failed or inconvenient test. |
+| PASS | All mandatory assertions for the stated scope passed with inspectable, reproducible evidence tied to the exact commit, build and environment. |
+| FAIL | At least one mandatory assertion was executed and failed. |
+| BLOCKED | The test cannot be executed because a specific prerequisite, target, permission or evidence source is unavailable. Record the blocking dependency; do not infer a pass or failure. |
+| OPEN | The acceptance definition, required assertions or evidence criteria are incomplete. |
+| NOT PROVEN | The claim cannot be established from available evidence because evidence is absent, stale, mismatched to the claimed commit/environment, non-reproducible, mock-only for a runtime claim, or does not exercise the claim. This is distinct from BLOCKED and OPEN. |
+| NOT APPLICABLE | Allowed only with a written scope rationale and explicit owner approval; never used to hide a failed or inconvenient test. |
 | DEFERRED | Explicitly assigned to a later approved phase; not counted as current-phase PASS. |
 
-No aggregate percentage may convert FAIL, BLOCKED, OPEN, or DEFERRED into PASS. A capability is accepted only when all mandatory gates for its declared release scope are PASS.
+`NOT STARTED` and `IN PROGRESS` are work-lifecycle states, not acceptance-test verdicts; they belong in the PH-00 capability register. Missing evidence is `NOT PROVEN`; an unavailable prerequisite is `BLOCKED`; an incomplete acceptance definition is `OPEN`.
+
+No aggregate percentage may convert `FAIL`, `BLOCKED`, `OPEN`, `NOT PROVEN` or `DEFERRED` into `PASS`. A capability is accepted only when all mandatory gates for its declared release scope are `PASS`.
 
 ### 1.3 Test layers — no substitution
 
