@@ -275,7 +275,7 @@ No source code, tests, CI jobs, branch protection, branches, PRs, or merge state
 ## 8. Supplemental contract-by-contract semantic completeness and live governance re-audit — 2026-12-17
 
 **Audit status:** READ-ONLY semantic review recorded; contract approval remains OPEN; implementation authorization remains NOT GRANTED.  
-**Exact reviewed branch HEAD before this audit-record update:** `89aeabdbae20a50f1b310589e911dc075f5a73d5`.
+**Exact reviewed branch HEAD before the prior audit-record update:** `89aeabdbae20a50f1b310589e911dc075f5a73d5`. **Current correction baseline:** `ff2e0a29ce949f357dd090b3ebb5c001e1c12ac8`.
 
 ### 8.1 Evidence and scope
 
@@ -338,9 +338,9 @@ The table below identifies the next decision/evidence required. It does not pres
 
 ### 8.4 Cross-document dependency-direction discrepancies requiring correction
 
-**CD-01 — CT-WIN-002 consumer omission.** CT-INT-003 explicitly requires a fresh CT-WIN-002 frame for post-action verification, and DEP-011 includes CT-WIN-002 on the MT5 Interaction → Windows Platform edge. However, the CT-WIN-002 consumer list names Vision and approved diagnostics/evidence persistence, but omits MT5 Interaction. Resolve the published consumer list and edge together; do not silently infer a consumer.
+**CD-01 — RESOLVED IN DESIGN DOCUMENTS.** CT-INT-003 explicitly requires a fresh CT-WIN-002 frame for post-action verification, and DEP-011 already authorizes CT-WIN-002 on the MT5 Interaction → Windows Platform edge. The CT-WIN-002 consumer list now explicitly names MT5 Interaction for fresh pre/post-action capture. No execution or approval authority moved to Windows Platform.
 
-**CD-02 — CT-WIN-001 on DEP-001.** DEP-001 lists CT-WIN-001 and CT-WIN-002 on the Vision → Windows Platform dependency. CT-WIN-001's consumer list does not name Vision, while CT-WIN-002 carries a source-window identity reference and requires CT-WIN-001 validity as a precondition. Decide whether Vision directly consumes CT-WIN-001 or whether it receives identity only as part of CT-WIN-002. The dependency register must represent the actual public dependency, not merely a transitive precondition.
+**CD-02 — RESOLVED IN DESIGN DOCUMENTS.** Vision directly consumes CT-WIN-002 only. CT-WIN-002 carries the source-window identity reference and requires CT-WIN-001 validity as a provider-side precondition. DEP-001 therefore now lists CT-WIN-002 only; CT-WIN-001 is not a direct Vision dependency. This removes an unnecessary dependency edge without weakening the capture identity precondition.
 
 **CD-03 — CT-TOOLS-002 request/reconciliation semantics.** The contract correctly keeps Interaction as execution/authorization owner and MT5 Tools as managed-object semantic owner. However, CT-TOOLS-002 describes both proposal consumption and return of observed reconciliation outcomes. Before implementation, define the direction of each operation, which side owns each payload, and how unknown outcomes are reconciled without a callback, reverse import or direct dependency on CT-INT-003.
 
@@ -368,22 +368,21 @@ The current-phase prohibition remains absolute: no order placement, modification
 
 Immediately before this audit-record update, GitHub returned:
 
-- Documentation branch HEAD: `89aeabdbae20a50f1b310589e911dc075f5a73d5`.
-- Comparison with `development`: 95 ahead, 0 behind; development SHA `b540987df9456c90ce67d9980f252d338f0a8126`.
-- Comparison with `main`: 113 ahead, 0 behind; main SHA `50dc5c8967558825b053ae87227566aec0aeb16b`.
-- Open PRs: 0.
-- Repository branch listing: 15 refs; all listed refs returned `protected=false`.
+- Documentation branch HEAD at the prior audit snapshot: `ff2e0a29ce949f357dd090b3ebb5c001e1c12ac8`.
+- Current live branch inventory before this correction: 16 refs; 10 feature refs point exactly to development; 3 docs refs and 1 archive ref remain separate.
+- Current live comparison before this correction: 96 ahead / 0 behind development; 114 ahead / 0 behind main.
+- Open PRs: 0. All 16 listed refs returned `protected=false`.
 - Ten `feature/*` refs all point to the development HEAD; no independent feature-branch commit history is demonstrated.
 - Actions workflow runs: `total_count=0`.
-- The recursive tree for the exact documentation HEAD was complete (`truncated=false)): 26 tree entries, 19 files and 7 directories. It contains one workflow, `.github/workflows/constitution-gate.yml`, and no `src/`, `tests/`, `pyproject.toml`, `uv.lock` or executable application entry point.
+- The recursive tree for the earlier exact documentation HEAD was complete (`truncated=false`): 26 tree entries, 19 files and 7 directories. It contains one workflow, `.github/workflows/constitution-gate.yml`, and no `src/`, `tests/`, `pyproject.toml`, `uv.lock` or executable application entry point.
 
-The previously recorded inventory snapshots in PH-00/branch-governance/cross-workstream documents refer to earlier SHAs and earlier ahead/behind/branch counts (including the 884e691 snapshot and 75/93 comparison). They are historical snapshots, not current live values. Do not reuse those values as the present branch state. The live count is 15 branches, not the earlier 13-branch inventory.
+The previously recorded inventory snapshots in PH-00/branch-governance/cross-workstream documents refer to earlier SHAs and earlier ahead/behind/branch counts (including the 884e691 snapshot and 75/93 comparison). They are historical snapshots, not current live values. Do not reuse those values as the present branch state. The live count at this refresh is 16 branches; the earlier 13- and 15-branch inventories are historical snapshots.
 
 The constitution workflow is a document preflight only; it is not Engineering CI or independent Validation CI. Zero workflow runs means there is no execution evidence. Branch-list `protected=false` is a material governance warning; full administrative protection configuration remains subject to authorized readback.
 
 ### 8.7 Required closure sequence — no speculative schema choices
 
-1. Resolve CD-01 and CD-02 jointly in the contract catalogue and DEP matrix.
+1. Revalidate the corrected CD-01/CD-02 consumer and dependency rows against all 21 CTs, 16 DEPs and ownership matrix.
 2. Specify CT-TOOLS-002 request/reconciliation operation direction without transferring execution authority from Interaction.
 3. Complete per-contract schema, version, error, deadline/cancellation, concurrency, retry/idempotency and security decisions only where applicable; record justified exclusions.
 4. Complete the domain repository-port inventory and storage transaction/concurrency/privacy/recovery decisions.
@@ -395,7 +394,7 @@ The constitution workflow is a document preflight only; it is not Engineering CI
 **Supplemental verdict:**
 - Identifier/structural coverage: PASS only for the recorded counts and exact reviewed refs.
 - Semantic completeness of 21 contracts: OPEN / NOT APPROVED.
-- CD-01 through CD-04: OPEN; dependency authorization must not be interpreted as implementation approval.
+- CD-01 and CD-02: RESOLVED at documentation/edge-model level in this commit; require crosswalk revalidation. CD-03 and CD-04 remain OPEN.
 - Design-level cycle review: documented acyclic intent; runtime/import acyclicity NOT PROVEN.
 - Executable architecture conformance: NOT PROVEN.
 - Target MT5 build and UI behavior: NOT PROVEN.
