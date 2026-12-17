@@ -324,7 +324,7 @@ The table below identifies the next decision/evidence required. It does not pres
 | CT-INTEL-003 | Define allowed timeframe-role configuration, per-timeframe capture identity, maximum evidence skew, symbol/layout comparability, ordering and behavior when a timeframe changes during synthesis. |
 | CT-INTEL-004 | Define correlation-group identity and evidence deduplication semantics, approved calibration method, alternative-claim representation and abstention behavior when dependence is unknown. |
 | CT-TOOLS-001 | Define catalog record identity, target terminal/build/locale compatibility, verification expiry and invalidation after terminal update; distinguish observed availability from verified parameter/operation support. |
-| CT-TOOLS-002 | Define stable managed-object identity and proof of system ownership, proposal/result operation boundaries, reconciliation after unknown UI outcomes, and protection against duplicate or destructive retry. |
+| CT-TOOLS-002 | Operation direction is now clarified as proposal consumption plus Interaction-initiated reconciliation request/response over DEP-008, with no callback or reverse dependency. Exact typed payloads, object/operation identity, ordering, idempotency/replay, unknown-result taxonomy and persistence remain OPEN. |
 | CT-TOOLS-003 | Define the exact overlay proposal/lifecycle schema, timeframe-specific style/visibility rules, anchor freshness, invalidation/expiry, object reconciliation and postcondition linkage. No visual style or tool availability may be assumed without target-build evidence. |
 | CT-ANALYTICS-001 | Define evidence schema for native/custom status, volume-source type, formula/parameter provenance, session semantics, build/locale validity and freshness; require negative tests against fabricated volume-at-price or tick/real-volume conflation. |
 | CT-INT-001 | Define approval principal/assurance, exact action-target-state binding, one-time consumption, nonce/replay protection, expiry, revocation and atomic approval-to-execution handoff. Revocation and race semantics remain a security blocker. |
@@ -342,7 +342,7 @@ The table below identifies the next decision/evidence required. It does not pres
 
 **CD-02 — RESOLVED IN DESIGN DOCUMENTS.** Vision directly consumes CT-WIN-002 only. CT-WIN-002 carries the source-window identity reference and requires CT-WIN-001 validity as a provider-side precondition. DEP-001 therefore now lists CT-WIN-002 only; CT-WIN-001 is not a direct Vision dependency. This removes an unnecessary dependency edge without weakening the capture identity precondition.
 
-**CD-03 — CT-TOOLS-002 request/reconciliation semantics.** The contract correctly keeps Interaction as execution/authorization owner and MT5 Tools as managed-object semantic owner. However, CT-TOOLS-002 describes both proposal consumption and return of observed reconciliation outcomes. Before implementation, define the direction of each operation, which side owns each payload, and how unknown outcomes are reconciled without a callback, reverse import or direct dependency on CT-INT-003.
+**CD-03 — RESOLVED AT OPERATION-DIRECTION LEVEL; SCHEMA OPEN.** CT-TOOLS-002 and DEP-008 now state the same one-way dependency and operation flow: MT5 Tools publishes proposals; Interaction consumes them; after an authorized UI action Interaction submits observed managed-object facts to the Tools-owned reconciliation operation; Tools returns a managed-object reconciliation result to that requesting workflow. No callback, reverse import or reverse dependency is allowed. Critically, a reconciliation result cannot prove action success or replace Interaction-owned CT-INT-003 verification. Exact schemas, idempotency, ordering and unknown-outcome behavior remain OPEN.
 
 **CD-04 — CT-DATA-001 repository-port inventory.** DEP-013 authorizes the Storage adapter to implement domain-owned repository ports, but no complete record-family-to-port inventory, operation set or per-port conformance contract is yet approved. The generic CT-DATA-001 entry is not sufficient to authorize arbitrary CRUD access or cross-domain transactions.
 
@@ -383,7 +383,7 @@ The constitution workflow is a document preflight only; it is not Engineering CI
 ### 8.7 Required closure sequence — no speculative schema choices
 
 1. Revalidate the corrected CD-01/CD-02 consumer and dependency rows against all 21 CTs, 16 DEPs and ownership matrix.
-2. Specify CT-TOOLS-002 request/reconciliation operation direction without transferring execution authority from Interaction.
+2. Complete CT-TOOLS-002 typed payloads, identity, ordering, idempotency/replay, error and persistence decisions; retain the resolved one-way operation direction and Interaction-owned CT-INT-003 verification.
 3. Complete per-contract schema, version, error, deadline/cancellation, concurrency, retry/idempotency and security decisions only where applicable; record justified exclusions.
 4. Complete the domain repository-port inventory and storage transaction/concurrency/privacy/recovery decisions.
 5. Re-run the 21-CAP ↔ 21-CT ↔ 16-DEP ↔ ownership crosswalk from one exact commit and report both positive and negative edge checks.
