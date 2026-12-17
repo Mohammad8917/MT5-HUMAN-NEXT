@@ -208,7 +208,7 @@ An unapproved threshold is OPEN. Any mandatory metric left OPEN prevents the aff
 | CAP-TOOLS-003 | Verified native chart overlays for advanced structure and zones | `feature/mt5-tools` | Actual-build catalog, correct anchors/style/visibility, ownership protection, before/after screenshots and postconditions |
 | CAP-ANALYTICS-001 | Volume/auction-context availability and safe use, including Volume Profile/VWAP disposition | `feature/mt5-tools` | Actual-build inventory, exact source/calculation semantics, tick-vs-real-volume distinction, target evidence and approved disposition |
 
-These five CAPs are mandatory for the Level 4 profile. If any is OPEN, FAIL, BLOCKED or DEFERRED, overall Level 4 acceptance is not PASS. A formally approved product-scope change may revise this rule only through the controlled change process; it cannot be changed by implementation convenience.
+These five CAPs are mandatory for the Level 4 profile. Their supporting links to the constitution's core CAP-01..CAP-32 register are defined in Section 3.1 of `CAPABILITY_ACCEPTANCE_MATRIX_PH01.md`; those links provide traceability and do not replace or reduce any specialized Level 4 assertion. If any mandatory CAP has an Acceptance Verdict other than PASS — including OPEN, NOT PROVEN, FAIL, BLOCKED, NOT APPLICABLE or DEFERRED — overall Level 4 acceptance is not PASS. NOT STARTED and IN PROGRESS are work-progress states, not acceptance verdicts. A formally approved product-scope change may revise this rule only through the controlled change process; it cannot be changed by implementation convenience.
 
 ## 11. Ownership and dependency boundaries
 
