@@ -4,7 +4,7 @@
 **Decision date:** 2026-12-16  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **Decision branch:** `docs/engineering-constitution-2026`  
-**Related governing document:** `docs/ENGINEERING_CONSTITUTION_2026.md` (version 0.6.2; 41 sections; controlled baseline candidate pending explicit project-owner approval)
+**Related governing document:** `docs/ENGINEERING_CONSTITUTION_2026.md` (version 0.6.4; 41 sections; approved by the repository owner on 2026-12-17; approved baseline content SHA: `55005b5c393190ab280eaee6669ca4a565fba0e1`). This approval establishes the governing engineering baseline only; it does not authorize implementation.
 
 ## 1. Decision
 
