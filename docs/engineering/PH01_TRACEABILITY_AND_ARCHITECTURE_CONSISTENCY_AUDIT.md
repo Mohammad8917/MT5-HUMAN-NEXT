@@ -394,7 +394,7 @@ The constitution workflow is a document preflight only; it is not Engineering CI
 **Supplemental verdict:**
 - Identifier/structural coverage: PASS only for the recorded counts and exact reviewed refs.
 - Semantic completeness of 21 contracts: OPEN / NOT APPROVED.
-- CD-01 and CD-02: RESOLVED at documentation/edge-model level in this commit; require crosswalk revalidation. CD-03 and CD-04 remain OPEN.
+- CD-01 and CD-02: RESOLVED at documentation/edge-model level; require crosswalk revalidation. CD-03 operation direction is resolved, while exact schema/idempotency semantics remain OPEN. CD-04 repository-port inventory remains OPEN.
 - Design-level cycle review: documented acyclic intent; runtime/import acyclicity NOT PROVEN.
 - Executable architecture conformance: NOT PROVEN.
 - Target MT5 build and UI behavior: NOT PROVEN.
