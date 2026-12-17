@@ -1354,13 +1354,13 @@ dependency باید در گروه درست قرار گیرد: runtime، optional
 | PH-07 — capture و پایش پیوسته | P0/P1 | capture adapter، screenshot metadata، timestamp، bounded frame buffer، duplicate detection، backpressure، rate control، cancellation و shutdown | فریم تازه و معتبر با هویت منبع ثبت شود؛ تغییر واقعی تصویر حذف نشود؛ عدم رشد نامحدود حافظه و توقف تمیز اثبات شود |
 | PH-08 — پردازش تصویر و OCR قابل اتکا | P1 | preprocessing، OCR adapter، زبان/engine/version، bounding boxes، confidence، chart region و quality assessment؛ مدیریت نبود یا خرابی OCR engine | تست با fixture واقعی و موارد دشوار؛ کیفیت و confidence قابل سنجش؛ OCR نامطمئن مجوز action ایجاد نکند |
 | PH-09 — هویت نمودار، viewport و مختصات | P1 | symbol/timeframe، chart area، axis/scale، viewport، DPI transform، screen-to-chart mapping، invalidation پس از تغییرات و uncertainty model | نگاشت مختصات فقط با anchor و شواهد معتبر؛ تست zoom/scroll/resize/DPI/symbol/timeframe؛ مختصات stale رد شود |
-| PH-10 — ادراک و طبقه‌بندی وضعیت نمودار | P1 | استخراج ساختار قابل مشاهده کندل/سویینگ/محدوده، trend/range/breakout/pullback/compression/volatility/choppy/ambiguous، confidence مجزا و abstention | ارزیابی روی مجموعه شواهد برچسب‌خورده و سناریوهای out-of-distribution؛ false confidence کنترل شود؛ خروجی صرفاً توصیفی باشد |
+| PH-10 — ادراک و تحلیل حرفه‌ای سطح چهار | P1 | ساختار بازار، swingهای تأییدشده/موقت، BOS/CHoCH، liquidity references/sweeps، Order Block/FVG candidates، dealing range، Premium/Discount، تحلیل مستقل هر timeframe، MTF synthesis، confluence/conflict و abstention؛ فقط بر پایه شواهد بصری معتبر | تمام CAP-INTEL-001..004؛ rulebook نسخه‌دار، corpus مستقل و معیارهای تصویب‌شده؛ هیچ look-ahead، داده پنهان، forced classification یا ادعای probabilistic بدون calibration مجاز نیست |
 | PH-11 — catalog و انتخاب ابزار/اندیکاتور | P1 | inventory ابزارهای موجود در build واقعی MT5؛ typed catalog، قابلیت/پارامتر/anchor/visibility/limitations، policy انتخاب کمینه ابزار و انتخاب اندیکاتور مناسب | پوشش catalog با UI واقعی build اثبات شود؛ انتخاب با دلیل و confidence ثبت شود؛ انتخاب ابزار ناموجود یا ناسازگار ممنوع |
 | PH-12 — geometry، drawing و object lifecycle | P1 | ابزارهای پایه خطوط/محدوده و سپس کانال‌ها، Fibonacci و ابزارهای پیشرفته؛ anchor mapping، create/select/edit/delete، object identity/ownership، style و timeframe visibility | ابتدا ابزارهای P0/P1 و سپس P2؛ هر رسم با screenshot قبل/بعد و postcondition بررسی شود؛ حذف فقط برای اشیای متعلق به سیستم و با هویت معتبر |
 | PH-13 — indicator lifecycle | P1 | catalog، انتخاب، افزودن، پارامترگذاری، تشخیص پنجره، تغییر تنظیمات، حذف، visibility و verify اندیکاتورهای بومی MT5 | تست روی build واقعی؛ عدم افزودن خودکار بی‌دلیل؛ تداخل viewport و clutter کنترل شود؛ اندیکاتور نامطمئن انتخاب نشود |
 | PH-14 — planning و اجرای تعامل مجاز | P1 | تبدیل intent تایپ‌شده به action محدود، authorization منقضی‌شونده و مقید به target/state، mouse/keyboard adapter، اجرای تک‌عملی و stop control | safety guard قبل از هر input؛ human approval معتبر؛ هیچ macro آزاد یا مسیر سفارش وجود نداشته باشد؛ هر action با capture تازه verify شود |
 | PH-15 — زنجیره end-to-end و پایش عملیاتی | P1 | اتصال capture تا perception، plan، authorization، action، verification، persistence، monitoring، recovery، UI/panels و diagnostics | سناریوهای واقعی طولانی، crash، timeout، disconnect، focus loss و DB failure؛ evidence قابل بازسازی؛ هیچ success بدون postcondition معتبر |
-| PH-16 — تکمیل پوشش ابزارها و بهبود کیفیت | P2 | توسعه ابزارهای پیشرفته drawing/indicator، پوشش timeframeها و حالت‌های دشوار، کاهش خطا، benchmark و usability بر اساس شواهد | قابلیت پایه پایدار و معیارهای پذیرش P1 سبز؛ اولویت هر ابزار بر اساس نیاز واقعی و catalog build |
+| PH-16 — بهبود پوشش و کیفیت پس از تحقق سطح چهار | P2 | بهبود شرایط دشوار، کاهش خطا، benchmark و usability پس از تحقق کامل تمام دروازه‌های اجباری Level 4؛ PH-16 محل تعویق هیچ CAP اجباری Level 4 برای ادعای پذیرش محصول نیست | همه CAPهای اجباری Level 4 باید پیش از پذیرش نهایی PASS باشند؛ هر توسعه P2 فقط برای پوشش فراتر از حداقل مصوب و با شواهد اولویت‌بندی می‌شود |
 | PH-17 — سخت‌سازی نهایی و انتشار PC | P0 release gate | تست کامل، security review، threat model نهایی، dependency/supply-chain scan، performance/resource tests، installer/package، upgrade/rollback، backup/restore، docs و operational readiness | تمام CAPهای فاز اصلی PASS یا استثنای غیرایمنی با تأیید صریح مالک؛ هیچ مورد safety/security بحرانی باز نماند؛ release evidence کامل |
 | PH-18 — ارزیابی پس از تکمیل | P0 release gate | ارزیابی مستقل عملکرد در MT5 واقعی، محدودیت‌ها، false positives/negatives، پایداری، قابلیت استفاده، امنیت و تصمیم درباره roadmap بعدی | گزارش ارزیابی مبتنی بر داده و تصمیم صریح مالک؛ تنها پس از این مرحله، بررسی جداگانه فازهای FUTURE مجاز است |
 
@@ -1469,3 +1469,38 @@ FUTUREها وارد backlog اجرایی فاز فعلی نمی‌شوند و de
 در ابتدای هر واحد کاری، گزارش باید شامل این پنج مورد باشد: مرحله فعلی، آخرین Checkpoint PASS، کار باز همان مرحله، مانع/ریسک و گام بعدی مجاز. در پایان کار نیز وضعیت CAPها، تست‌ها، dependency delta، commit/PR و شواهد ثبت شود.
 
 تا وقتی baseline همین مخزن، نیازمندی‌ها، CAPها، dependency inventory و محیط‌های هدف تثبیت نشده‌اند، PH-00 باز است. پس از PH-00، ترتیب اجرای مراحل با dependency graph و تصمیم‌های معماری ثبت‌شده همین پروژه تثبیت می‌شود.
+
+
+## 41. استاندارد الزام‌آور تحلیل حرفه‌ای سطح چهار
+
+### 41.1 حداقل سطح پذیرش محصول
+
+سطح چهار، حداقل سطح قابل قبول تحلیل نمودار برای پذیرش نهایی MT5-HUMAN-NEXT است. سطح‌های یک تا سه فقط می‌توانند checkpointهای میانی توسعه باشند و برای پذیرش نهایی **مردود** هستند. تعداد ابزارها، زیبایی چارت، وجود چند اندیکاتور یا موفقیت یک نمایش منفرد جایگزین اثبات کامل سطح چهار نمی‌شود.
+
+سطح چهار به معنی رسم هم‌زمان تمام ابزارها نیست؛ به معنی تحلیل شواهد‌محور ساختار بازار، رویدادها و نواحی، تحلیل واقعی چندتایم‌فریمی، تشخیص تعارض و عدم‌قطعیت، انتخاب حداقل ابزار کافی و راستی‌آزمایی نتیجه روی MT5 واقعی است.
+
+### 41.2 الزام‌های تحلیلی سطح چهار
+
+قابلیت‌های اجباری شامل ساختار بازار و swingهای تأییدشده/موقت؛ تعریف عملیاتی و نسخه‌دار BOS و CHoCH؛ liquidity references و تشخیص محتاطانه sweepهای بصری؛ Order Block و Fair Value Gap صرفاً به‌عنوان candidate zone با قواعد قابل آزمون؛ dealing range و Premium/Discount با anchor و midpoint مستند؛ تحلیل مستقل هر timeframe و ترکیب واقعی چندتایم‌فریمی با ثبت هم‌راستایی، تعارض، شواهد مفقود و freshness؛ confluence آگاه از هم‌بستگی شواهد، بدون رأی‌گیری ساده یا امتیاز ساختگی؛ تعیین تکلیف مبتنی بر شواهد برای Volume Profile، VWAP و تمایز tick volume از real volume؛ و ترسیم و مدیریت کنترل‌شده overlayهای ساختار و نواحی با حفظ مالکیت اشیای کاربر است.
+
+تعریف اجرایی، ورودی/خروجی، provenance، تست‌ها و معیار پذیرش هر مورد در سند `docs/requirements/ADVANCED_MARKET_STRUCTURE_AND_MULTI_TIMEFRAME_ACCEPTANCE_PH01.md` الزام‌آور است.
+
+### 41.3 محدودیت داده و تفسیر
+
+تحلیل فقط از شواهد تازه و قابل مشاهده در رابط MT5 و پردازش بصری مجاز انجام می‌شود. هیچ داده پنهان، کندل خارج از viewport، tick history، depth، order book یا volume-at-price غیرقابل مشاهده نباید ادعا یا جعل شود. Liquidity، Order Block و FVG توصیف‌های rule-based روی نمودار هستند و اثبات سفارش‌های واقعی یا قصد نهادی نیستند.
+
+Volume Profile و VWAP فقط پس از اثبات منبع، معنای محاسبه، پارامترها و دسترس‌پذیری در build واقعی مجازند. ابزار custom/EX5، اسکریپت، EA، منبع خارجی، API یا bridge بدون تغییر scope و تصویب مستقل ممنوع است. اگر قابلیت لازم قابل اثبات نباشد، وضعیت باید OPEN/BLOCKED/DEFERRED/UNSUPPORTED بماند و ادعای Level 4 کامل ممنوع است.
+
+### 41.4 دروازه پذیرش
+
+پنج CAP اجباری `CAP-INTEL-002`، `CAP-INTEL-003`، `CAP-INTEL-004`، `CAP-TOOLS-003` و `CAP-ANALYTICS-001` باید همراه سایر CAPهای مرتبط PASS شوند. هر مورد OPEN، FAIL، BLOCKED یا DEFERRED، پذیرش کلی Level 4 و ادعای تکمیل محصول را متوقف می‌کند. هیچ میانگین یا درصدی مجاز نیست نقص یک قابلیت اجباری را جبران کند.
+
+تمام معیارهای عددی دقت، confidence، latency، false-positive/negative و clutter تا زمان corpus نماینده، روش اندازه‌گیری، توجیه نمونه و تصویب مستقل OPEN می‌مانند؛ عدد حدسی یا ظاهراً حرفه‌ای ممنوع است.
+
+### 41.5 مرز مالکیت
+
+`feature/intelligence` مالک معنا و rulebook تحلیل، MTF، confluence و abstention است؛ `feature/chart-engine` مالک هویت/viewport/geometry است؛ `feature/mt5-tools` مالک کاتالوگ بومی، suitability و overlay/indicator lifecycle است؛ `feature/mt5-interaction` مالک authorization، اجرای UI و post-action verification است؛ `feature/vision` مالک visual observation و provenance است؛ `feature/validation` مالک ارزیابی مستقل است. این الزام هیچ package، branch یا dependency جدیدی را خودکار مجاز نمی‌کند.
+
+### 41.6 اصل نهایی
+
+کمتر از سطح چهار برای پذیرش نهایی مردود است. سطح چهار نیز تا زمان اثبات مستقل همه دروازه‌های اجباری PASS محسوب نمی‌شود. سند، نام قابلیت، وجود کد یا تست mock به‌تنهایی اثبات اجرا نیست.
