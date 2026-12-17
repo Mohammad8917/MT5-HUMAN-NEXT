@@ -271,8 +271,9 @@ The active documentation branch, live-baseline branch, Python-policy refs, `deve
 | Documentation-branch content convergence | Distinct active/live-baseline revisions; Python-policy/archive refs share one HEAD | OPEN — selective reconciliation required |
 | Pull request and Actions-run evidence | 0 open PRs and 0 workflow runs observed | NOT PROVEN for enforcement |
 | Full branch-protection configuration | Branch list reports unprotected; rulesets empty; direct administrative detail denied | BLOCKED for full configuration verification |
-| Reproducible implementation baseline | No source, tests, project metadata or lockfile | BLOCKED |
-| Product runtime/MT5 target evidence | Not present in inspected repository trees | BLOCKED |
-| PH-00 completion | Reproducible implementation and target-environment evidence unavailable | BLOCKED |
+| Repository baseline identity and inventory | Baseline commit/tree and complete recursive inventory are recorded; absence of product source/build artifacts is explicitly classified | PASS for repository-inventory evidence |
+| Implementation build/test evidence | No production source, application tests, project metadata or lockfile exists in the inspected refs | DEFERRED to PH-02; not a PH-00 exit prerequisite |
+| Product runtime/MT5 target evidence | Not present in the inspected repository trees | DEFERRED to PH-06 and the applicable runtime/release gates; not a PH-00 exit prerequisite |
+| PH-00 completion | Repository-baseline evidence is recorded. Overall closure remains OPEN only until the initial threat-model and target-evidence-plan records are explicitly traced to their governing documents and owners | OPEN |
 
-**Interpretation:** This is a read-only snapshot of the exact refs above. It does not authorize merge, branch movement, deletion or a change to the integration base. PH-00 remains BLOCKED until implementation, reproducible build/test evidence and target-environment qualification exist.
+**Interpretation:** This is a read-only snapshot of the exact refs above. It does not authorize merge, branch movement, deletion or a change to the integration base. PH-00 is the independent repository-baseline phase; it must not wait for product implementation, PH-02 build/test execution, or PH-06/PH-18 runtime qualification. Those are later gates. The remaining OPEN item is limited to explicit traceability of the initial threat model and target-environment evidence plan; it is not an implementation blocker.
