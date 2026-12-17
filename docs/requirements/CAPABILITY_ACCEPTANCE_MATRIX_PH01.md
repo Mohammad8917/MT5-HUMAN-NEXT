@@ -647,7 +647,8 @@ The contract IDs above are the intended traceability links. If a contract does n
 ### CAP-TOOLS-003 — Level 4 advanced native chart overlays
 
 **Owner:** `feature/mt5-tools`  
-**Consumers:** `feature/chart-engine`, `feature/mt5-interaction`, `feature/validation`  
+**Consumers:** `feature/mt5-interaction`, `feature/validation`  
+**Required provider:** `feature/chart-engine` through CT-CHART-002.  
 **Criticality:** P1; mandatory for final Level 4 acceptance.
 
 **Acceptance assertions**
