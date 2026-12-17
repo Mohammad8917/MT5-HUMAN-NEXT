@@ -90,8 +90,8 @@ The following gates apply to every capability where relevant:
 | CAP-INTEL-001 | CT-INTEL-001, CT-VIS-002, CT-CHART-001 | Labeled corpus, class-wise metrics, uncertainty and OOD |
 | CAP-TOOLS-001 | CT-TOOLS-001, CT-ENG-001 | Actual installed-build inventory and provenance |
 | CAP-TOOLS-002 | CT-TOOLS-001, CT-TOOLS-002, CT-INTEL-001 | Suitability trace, minimality, constraints and abstention |
-| CAP-DRAW-001 | CT-TOOLS-002, CT-CHART-002, CT-INT-003, CT-DATA-001 | Ownership protection and before/after visual verification |
-| CAP-IND-001 | CT-TOOLS-001, CT-TOOLS-002, CT-INT-003 | Real dialogs/parameters, safe lifecycle and verification |
+| CAP-DRAW-001 | CT-TOOLS-002, CT-CHART-002, CT-DATA-001 | Ownership protection and before/after visual verification; Interaction verifies postconditions and reports tool-owned reconciliation through CT-TOOLS-002 |
+| CAP-IND-001 | CT-TOOLS-001, CT-TOOLS-002 | Real dialogs/parameters, safe lifecycle and verification through the Interaction workflow; no MT5 Tools dependency on CT-INT-003 |
 | CAP-INT-001 | CT-INT-001, CT-INT-002, CT-WIN-001 | Authorization, allowlist and prohibited-action denial |
 | CAP-INT-002 | CT-INT-003, CT-WIN-002, CT-VIS-002 | Fault-injected postcondition verification and stop behavior |
 | CAP-DATA-001 | CT-DATA-001, domain-owned semantic contracts | Persistence conformance, integrity, migration and recovery |
@@ -99,13 +99,15 @@ The following gates apply to every capability where relevant:
 | CAP-QUAL-001 | CT-ENG-001, CT-VAL-001 | Reproducible clean build, CI and supply-chain evidence |
 | CAP-VAL-001 | CT-VAL-001 and all applicable contracts | Independent traceable acceptance report |
 
-| CAP-INTEL-002 | CT-INTEL-002, CT-VIS-002, CT-CHART-001/002 | Rulebook, labeled corpus, structure/zone event evidence and abstention |
-| CAP-INTEL-003 | CT-INTEL-003, CT-CHART-001/002, CT-VIS-002 | Real per-timeframe captures, MTF conflict/freshness and independent evaluation |
-| CAP-INTEL-004 | CT-INTEL-004, CT-INTEL-001/002/003 | Correlation-aware confluence, conflict, alternatives and calibration evidence |
-| CAP-TOOLS-003 | CT-TOOLS-001/002/003, CT-CHART-002, CT-INT-003 | Native-build overlay inventory, ownership, anchors and post-action verification |
+| CAP-INTEL-002 | CT-INTEL-002, CT-VIS-002, CT-CHART-001, CT-CHART-002 | Rulebook, labeled corpus, structure/zone event evidence and abstention |
+| CAP-INTEL-003 | CT-INTEL-003, CT-CHART-001, CT-CHART-002, CT-VIS-002 | Real per-timeframe captures, MTF conflict/freshness and independent evaluation |
+| CAP-INTEL-004 | CT-INTEL-004, CT-INTEL-001, CT-INTEL-002, CT-INTEL-003 | Correlation-aware confluence, conflict, alternatives and calibration evidence |
+| CAP-TOOLS-003 | CT-TOOLS-001, CT-TOOLS-002, CT-TOOLS-003, CT-INTEL-001, CT-INTEL-002, CT-INTEL-003, CT-INTEL-004, CT-CHART-001, CT-CHART-002 | Native-build overlay inventory, accepted analysis inputs, ownership, anchors and post-action verification through Interaction-owned CT-INT-003 and MT5 Tools-owned CT-TOOLS-002 reconciliation; CT-INT-003 is not an MT5 Tools dependency. |
 | CAP-ANALYTICS-001 | CT-ANALYTICS-001, CT-TOOLS-001, CT-VIS-002 | Verified Volume/VWAP availability, source semantics and tick/real-volume distinction |
 
 The contract IDs above are the intended traceability links. If a contract does not cover a required semantic, the gap must be resolved by a reviewed contract change before implementation relies on it.
+**Dependency-direction clarification:** MT5 Tools MUST NOT import or depend on Interaction-owned `CT-INT-003`. For `CAP-DRAW-001`, `CAP-IND-001`, and `CAP-TOOLS-003`, MT5 Interaction owns execution and post-action verification; MT5 Tools receives only its managed-object reconciliation result through MT5 Tools-owned `CT-TOOLS-002`. `CT-INT-003` may appear in end-to-end validation evidence, but not as a compile-time dependency of MT5 Tools.
+
 
 ## 4. Capability acceptance specifications
 

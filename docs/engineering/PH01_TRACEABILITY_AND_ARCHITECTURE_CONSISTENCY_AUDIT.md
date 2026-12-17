@@ -1,6 +1,6 @@
 # MT5-HUMAN-NEXT — PH-01 Traceability and Architecture Consistency Audit
 
-**Status:** DOCUMENT REVIEW — PARTIAL PASS / IMPLEMENTATION NOT PROVEN  
+**Status:** HISTORICAL 16-CAP AUDIT SUPERSEDED — see Section 7 supplemental 21-CAP re-audit / IMPLEMENTATION NOT PROVEN  
 **Date:** 2026-12-16  
 **Branch:** `docs/engineering-constitution-2026`  
 **Scope:** Cross-document identity/traceability checks and reconciliation of known architecture ownership decisions.  
@@ -213,3 +213,60 @@ Each item remains OPEN or BLOCKED under its governing register. This audit does 
 **PH-00/PH-01 completion:** NOT GRANTED by this audit.
 
 No source code, tests, CI jobs, branch protection, branches, PRs, or merge state were changed by this audit. The corrections recorded here are documentation-only and remain subject to normal review and integration governance.
+
+
+## 7. Supplemental 21-CAP traceability and dependency-direction re-audit — 2026-12-17
+
+**Exact reviewed commit:** `b4c9fee0a97a8bd99ca76ad6de8bb098a7bf9af0`  
+**Scope:** PH-00 capability register, PH-01 acceptance matrix, cross-workstream contract catalogue, dependency-edge authorization matrix, domain ownership matrix, and Level 4 acceptance standard.  
+**Evidence boundary:** Static document and identifier analysis only. No source implementation, runtime MT5 behavior, executable import graph, CI execution, or target-build inventory was tested.
+
+### 7.1 Identifier-set results
+
+- PH-00 capability register: **21 unique CAP IDs**.
+- PH-01 acceptance matrix: **21 unique CAP IDs**, with **21 capability traceability rows**.
+- PH-00 and PH-01 CAP identifier sets: **exact match**.
+- Cross-workstream contract catalogue: **21 unique CT IDs**.
+- Before this supplemental correction, the PH-01 traceability table explicitly exposed only 20 CT IDs because `CT-TOOLS-003` was abbreviated inside a slash-separated reference. The row is now expanded to full stable identifiers.
+- Dependency authorization register: **16 DEP records**. The four Level 4 cross-workstream contracts `CT-INTEL-002`, `CT-INTEL-003`, `CT-INTEL-004`, and `CT-TOOLS-003` were not explicitly represented on the applicable provider edges. Existing edges DEP-004 through DEP-008 have been extended; no new workstream or dependency edge was created.
+- `CT-ANALYTICS-001` is an MT5 Tools-owned capability contract, not a new cross-domain import. Its independent review is explicitly included in the Validation-only DEP-015 edge. Displayed output is observed through the existing Vision contracts; this does not authorize Intelligence or Vision to import MT5 catalog internals.
+
+### 7.2 Dependency-direction defects found and corrected
+
+1. **Interaction verification contract leaked into MT5 Tools traceability.** The CAP traceability rows for `CAP-DRAW-001`, `CAP-IND-001`, and `CAP-TOOLS-003` listed Interaction-owned `CT-INT-003` as a primary contract. This contradicted the contract catalogue and prior ownership decision: MT5 Tools must not depend on Interaction verification. Those direct references were removed. Interaction retains execution and post-action verification; MT5 Tools receives only its managed-object reconciliation result through MT5 Tools-owned `CT-TOOLS-002`. `CT-INT-003` may still be exercised by end-to-end Validation, not imported by MT5 Tools.
+2. **MT5 catalog consumer direction was inconsistent.** The PH-00 and Domain Ownership matrices listed Intelligence as a consumer of MT5 Tools catalog/suitability outputs. The corrected direction is Intelligence → MT5 Tools as an analysis-input provider; MT5 Tools owns its catalog and consumes Intelligence's published analysis contracts. MT5 Interaction consumes typed proposals/catalog entries where required.
+3. **Provider/consumer roles were reversed in several PH-00 rows.** Chart Engine was listed as a consumer of Intelligence MTF output and as a consumer of MT5 Tools overlays, despite supplying chart context/geometry. Windows Platform, MT5 Tools and Chart Engine were listed as consumers of Interaction execution/verification capabilities, despite being providers of narrow inputs. The PH-00 key-consumer descriptions are corrected to distinguish actual consumers, input providers, and test-only Validation.
+4. **Contract catalogue maturity count was stale.** Its status line said 16 candidate contracts although the catalogue contains 21. The count is corrected; all remain candidate design contracts, not approved implementation APIs.
+
+### 7.3 Level 4 dependency map
+
+| Capability | Semantic owner | Required provider contracts | Consumer / execution boundary | Validation rule |
+|---|---|---|---|---|
+| `CAP-INTEL-002` | Intelligence | `CT-VIS-002`, `CT-CHART-001`, `CT-CHART-002` | MT5 Tools consumes accepted market-structure results | Rulebook, labeled corpus, no-look-ahead, provenance, abstention |
+| `CAP-INTEL-003` | Intelligence | `CT-VIS-002`, `CT-CHART-001`, `CT-CHART-002` | MT5 Tools / approved presentation consumes MTF synthesis | Independent per-timeframe evidence, conflict, missing/stale handling |
+| `CAP-INTEL-004` | Intelligence | `CT-INTEL-001`, `CT-INTEL-002`, `CT-INTEL-003` | MT5 Tools / approved presentation consumes confluence result | Correlation-aware evidence, alternatives, conflict and abstention |
+| `CAP-TOOLS-003` | MT5 Tools | `CT-INTEL-001/002/003/004`, `CT-CHART-001/002`, `CT-TOOLS-001` | MT5 Interaction executes only approved proposals; reconciliation returns through `CT-TOOLS-002` | Actual-build catalog, anchors, ownership, clutter, freshness and postconditions |
+| `CAP-ANALYTICS-001` | MT5 Tools | `CT-TOOLS-001` plus build-specific source/formula evidence | Validation reviews disposition; visible output is observed through Vision contracts | No assumed native availability, no tick/real conflation, no fabricated volume-at-price |
+
+### 7.4 Remaining blockers — deliberately NOT PASS
+
+- All 21 CT entries remain candidate design contracts. Exact typed schemas, error taxonomies, compatibility, concurrency, timeout/cancellation and lifecycle semantics are not yet fully approved.
+- DEP rows are now aligned at the document level for the five Level 4 capabilities; this does not prove a future import graph conforms.
+- Actual installed MT5 build availability and semantics for Volume Profile/VWAP remain unverified. No native availability claim is made.
+- Level 4 rulebook, independently labeled corpus, annotation agreement, calibrated metrics and target-runtime evidence remain outstanding.
+- The previous 16-CAP audit body is retained only as historical evidence and must not be used to claim current 21-CAP acceptance.
+- No capability is declared implemented or PASS based on this document correction.
+
+### 7.5 Supplemental verdict
+
+**CAP identifier parity:** PASS (21/21).  
+**CAP traceability row count:** PASS (21/21).  
+**CT catalogue count:** PASS (21 candidate contracts).  
+**Explicit Level 4 cross-workstream edge coverage:** corrected in DEP-004..DEP-008.  
+**Interaction/MT5 Tools dependency direction:** corrected at the document level.  
+**Semantic contract approval:** OPEN.  
+**Executable architecture conformance:** NOT PROVEN.  
+**MT5 target-build verification:** NOT PROVEN.  
+**Level 4 product acceptance:** NOT GRANTED.  
+**Implementation authorization:** NOT GRANTED.
+

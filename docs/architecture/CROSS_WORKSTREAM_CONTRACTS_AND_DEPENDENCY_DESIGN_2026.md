@@ -371,7 +371,7 @@ Not every use case traverses every step. Navigation-only workflows, observation-
 
 ## 8. Boundary-specific acceptance gate
 
-**Current maturity status — all 16 entries are candidate design contracts only.** They establish intended ownership, minimum semantic information, invariants, failure themes, and required test areas. They are not yet versioned public APIs or implementation-ready schemas. No entry is approved for implementation solely by appearing in this catalogue. Each must independently satisfy every item below, receive semantic-owner and Validation review, and be linked to approved CAP acceptance evidence.
+**Current maturity status — all 21 entries are candidate design contracts only.** They establish intended ownership, minimum semantic information, invariants, failure themes, and required test areas. They are not yet versioned public APIs or implementation-ready schemas. No entry is approved for implementation solely by appearing in this catalogue. Each must independently satisfy every item below, receive semantic-owner and Validation review, and be linked to approved CAP acceptance evidence.
 
 A contract is not approved for implementation until its design record contains:
 
