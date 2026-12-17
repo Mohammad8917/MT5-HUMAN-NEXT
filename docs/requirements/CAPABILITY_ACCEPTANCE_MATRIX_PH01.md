@@ -2,10 +2,10 @@
 
 **Status:** Acceptance-design baseline; thresholds and target-dependent claims remain open until supported by evidence.  
 **Phase:** PH-01 — requirements-to-verification specification  
-**Date:** 2026-12-16  
+**Date:** 2026-12-17  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **Working branch:** `docs/engineering-constitution-2026`  
-**Inputs:** PH-00 capability register, Engineering Constitution 2026, System Architecture Map 2026, Cross-Workstream Contracts and Dependency Design 2026.
+**Inputs:** PH-00 capability register, Engineering Constitution 2026, Advanced Market Structure and Multi-Timeframe Acceptance Standard, System Architecture Map 2026, Cross-Workstream Contracts and Dependency Design 2026.
 
 > This document defines what must be proven before a capability can be accepted. It does not claim that any capability is implemented, that tests already exist, or that a target environment has passed. A test design, mock, simulation, screenshot, or green CI job proves only the scope it actually exercises.
 
