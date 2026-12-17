@@ -869,7 +869,7 @@ capture_id
 
 ## 30. حدود قطعیت طراحی
 
-این سند الزامات و معماری هدف را تعریف می‌کند. مواردی که هنوز با کد، تست و محیط هدف اثبات نشده‌اند باید NOT STARTED، IN PROGRESS، BLOCKED یا DEFERRED بمانند. هیچ ادعای تکمیل بر اساس تعداد فایل، تعداد تست یا نتیجه CI خارج از همین مخزن مجاز نیست.
+این سند الزامات و معماری هدف را تعریف می‌کند. وضعیت پیشرفت کار با `NOT STARTED` و `IN PROGRESS` ثبت می‌شود؛ این دو مقدار نتیجه پذیرش نیستند. نتیجه پذیرش هر CAP یا الزام فقط با واژگان `PASS`، `FAIL`، `BLOCKED`، `OPEN`، `NOT PROVEN`، `NOT APPLICABLE` یا `DEFERRED` ثبت می‌شود. تعریف ناقص معیار پذیرش `OPEN`، نبود یا ناکافی‌بودن شواهد `NOT PROVEN`، نبود پیش‌نیاز قابل اجرا `BLOCKED` و تعویق مصوب به مرحله بعد `DEFERRED` است؛ هیچ‌یک PASS محسوب نمی‌شود. هیچ ادعای تکمیل بر اساس تعداد فایل، تعداد تست یا نتیجه CI خارج از همین مخزن مجاز نیست.
 
 ## 31. دامنه پوشش ابزارهای نمودار MetaTrader 5
 
@@ -1306,7 +1306,7 @@ dependency باید در گروه درست قرار گیرد: runtime، optional
 7. خطرات، محدودیت‌ها، رفتار شکست و اثر بر قابلیت‌های قبلی؛
 8. شواهد اجرا، نتیجه CI، commit SHA و وضعیت نهایی.
 
-برای هر CAP یا الزام، وضعیت فقط یکی از این مقادیر است: NOT STARTED، IN PROGRESS، PASS، FAIL، BLOCKED یا DEFERRED. مقدار DEFERRED باید دلیل، مالک تصمیم، وابستگی/پیش‌نیاز و شرط ورود مجدد داشته باشد. مورد FAIL یا BLOCKED نباید PASS گزارش شود. هیچ الزام ثبت‌شده‌ای با حذف از فهرست، خاموش‌کردن تست، کاهش assertion، تغییر نام یا انتقال بی‌صدا از نقشه خارج نمی‌شود.
+برای هر CAP یا الزام، دو فیلد مستقل ثبت می‌شود: **Work Status** فقط یکی از `NOT STARTED` یا `IN PROGRESS`؛ و **Acceptance Verdict** فقط یکی از `PASS`، `FAIL`، `BLOCKED`، `OPEN`، `NOT PROVEN`، `NOT APPLICABLE` یا `DEFERRED`. `NOT APPLICABLE` فقط با توجیه دامنه و تأیید صریح مالک مجاز است. `DEFERRED` باید دلیل، مالک تصمیم، وابستگی/پیش‌نیاز و شرط ورود مجدد داشته باشد و هرگز PASS نیست. تعریف پذیرش ناقص `OPEN`، شواهد غایب/ناکافی `NOT PROVEN` و پیش‌نیاز اجراییِ در دسترس‌نبودنی `BLOCKED` است. مورد FAIL یا BLOCKED نباید PASS گزارش شود. هیچ الزام ثبت‌شده‌ای با حذف از فهرست، خاموش‌کردن تست، کاهش assertion، تغییر نام یا انتقال بی‌صدا از نقشه خارج نمی‌شود.
 
 پیش از شروع هر مرحله باید پیش‌نیازها و خروجی مورد انتظار آن مرحله بررسی شود. پایان مرحله مستلزم تطبیق مجدد با کاتالوگ CAP، تست‌های پذیرش، معماری، امنیت، مستندات و وضعیت dependencyها است. مرحله بعد تا تعیین تکلیف موارد مسدودکننده و الزامات ایمنی شروع نمی‌شود. موارد غیرایمنی فقط با ثبت ریسک و تأیید صریح مالک می‌توانند طبق سیاست بخش 28 به تعویق بیفتند.
 
@@ -1426,7 +1426,8 @@ dependency باید در گروه درست قرار گیرد: runtime، optional
 | Dependencies | runtime/optional/dev و دلیل |
 | Test IDs | تست‌های مثبت، منفی و مرزی |
 | Evidence | CI run، log/test artifact و محیط |
-| Status | NOT STARTED / IN PROGRESS / PASS / FAIL / BLOCKED / DEFERRED |
+| Work Status | NOT STARTED / IN PROGRESS |
+| Acceptance Verdict | PASS / FAIL / BLOCKED / OPEN / NOT PROVEN / NOT APPLICABLE / DEFERRED |
 | Commit/PR | SHA و PR اثبات‌کننده |
 | Residual risk | محدودیت یا ریسک باز، مالک و موعد بازبینی |
 
@@ -1495,7 +1496,7 @@ FUTUREها وارد backlog اجرایی فاز فعلی نمی‌شوند و de
 
 قابلیت‌های اجباری شامل ساختار بازار و swingهای تأییدشده/موقت؛ تعریف عملیاتی و نسخه‌دار BOS و CHoCH؛ liquidity references و تشخیص محتاطانه sweepهای بصری؛ Order Block و Fair Value Gap صرفاً به‌عنوان candidate zone با قواعد قابل آزمون؛ dealing range و Premium/Discount با anchor و midpoint مستند؛ تحلیل مستقل هر timeframe و ترکیب واقعی چندتایم‌فریمی با ثبت هم‌راستایی، تعارض، شواهد مفقود و freshness؛ confluence آگاه از هم‌بستگی شواهد، بدون رأی‌گیری ساده یا امتیاز ساختگی؛ تعیین تکلیف مبتنی بر شواهد برای Volume Profile، VWAP و تمایز tick volume از real volume؛ و ترسیم و مدیریت کنترل‌شده overlayهای ساختار و نواحی با حفظ مالکیت اشیای کاربر است.
 
-تعریف اجرایی، ورودی/خروجی، provenance، تست‌ها و معیار پذیرش هر مورد در سند `docs/requirements/ADVANCED_MARKET_STRUCTURE_AND_MULTI_TIMEFRAME_ACCEPTANCE_PH01.md` الزام‌آور است.
+تعریف اجرایی، ورودی/خروجی، provenance، تست‌ها و معیار پذیرش هر مورد در سند `docs/requirements/ADVANCED_MARKET_STRUCTURE_AND_MULTI_TIMEFRAME_ACCEPTANCE_PH01.md` الزام‌آور است؛ نگاشت CAPها به قابلیت‌های پایه و جزئیات قرارداد/شواهد پذیرش در `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` ثبت می‌شود.
 
 ### 41.3 محدودیت داده و تفسیر
 
@@ -1505,7 +1506,7 @@ Volume Profile و VWAP فقط پس از اثبات منبع، معنای محا�
 
 ### 41.4 دروازه پذیرش
 
-پنج CAP اجباری `CAP-INTEL-002`، `CAP-INTEL-003`، `CAP-INTEL-004`، `CAP-TOOLS-003` و `CAP-ANALYTICS-001` باید همراه سایر CAPهای مرتبط PASS شوند. هر مورد OPEN، FAIL، BLOCKED یا DEFERRED، پذیرش کلی Level 4 و ادعای تکمیل محصول را متوقف می‌کند. هیچ میانگین یا درصدی مجاز نیست نقص یک قابلیت اجباری را جبران کند.
+پنج CAP اجباری `CAP-INTEL-002`، `CAP-INTEL-003`، `CAP-INTEL-004`، `CAP-TOOLS-003` و `CAP-ANALYTICS-001` باید همراه سایر CAPهای مرتبط PASS شوند. نتیجه پذیرش فقط با واژگان `PASS`، `FAIL`، `BLOCKED`، `OPEN`، `NOT PROVEN`، `NOT APPLICABLE` یا `DEFERRED` ثبت می‌شود؛ `NOT STARTED` و `IN PROGRESS` صرفاً وضعیت پیشرفت کار هستند. هر مورد اجباری با نتیجه‌ای غیر از PASS، از جمله OPEN، NOT PROVEN، FAIL، BLOCKED، NOT APPLICABLE یا DEFERRED، پذیرش کلی Level 4 و ادعای تکمیل محصول را متوقف می‌کند. هیچ میانگین یا درصدی مجاز نیست نقص یک قابلیت اجباری را جبران کند.
 
 تمام معیارهای عددی دقت، confidence، latency، false-positive/negative و clutter تا زمان corpus نماینده، روش اندازه‌گیری، توجیه نمونه و تصویب مستقل OPEN می‌مانند؛ عدد حدسی یا ظاهراً حرفه‌ای ممنوع است.
 
