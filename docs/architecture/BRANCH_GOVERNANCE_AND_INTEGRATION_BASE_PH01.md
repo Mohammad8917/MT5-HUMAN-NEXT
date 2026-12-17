@@ -1,9 +1,9 @@
 # Branch Governance and Integration Base — PH-01
 
-**Status:** PROPOSED — NOT ENFORCED  
+**Status:** APPROVED BY REPOSITORY OWNER — ENFORCEMENT NOT VERIFIED / NOT ENFORCED  
 **Scope:** Git collaboration, branch lifecycle, pull-request flow, and controlled integration for the ten declared workstreams.  
 **Working branch:** `docs/engineering-constitution-2026`  
-**Decision authority:** Repository owner approval is required before this proposal is treated as an approved operating policy.
+**Decision authority:** Repository owner approval recorded on 2026-12-17. This approval adopts the policy text; it does not claim that GitHub rulesets, branch protection, required checks, or administrative controls have been configured or verified.
 
 ## 1. Purpose and non-goals
 
@@ -48,9 +48,9 @@ At the snapshot, the open-PR collection returned 0, Actions runs returned `total
 
 The active branch's `.github/workflows/constitution-gate.yml` checks the exact PR revision for sequential sections 1–41 and the required acknowledgement. It is a constitution preflight gate only, not Engineering CI or Validation CI; no workflow run was observed.
 
-These are point-in-time observations, not an approval to move refs, change the integration base, delete branches or merge any work. The integration-base recommendation below remains PROPOSED and requires explicit repository-owner approval.
+These are point-in-time observations, not an approval to move refs, delete branches, create pull requests, or merge any work. The repository owner subsequently approved the integration-base and workflow policy recorded in this document on 2026-12-17. No ref movement or repository operation is authorized by that policy approval.
 
-## 3. Integration-base decision — recommended, pending approval
+## 3. Approved integration-base policy
 
 ### 3.1 Recommended topology
 
@@ -70,7 +70,7 @@ This is the least disruptive topology supported by the observed graph:
 
 Therefore, the recommended integration base is `development`, not the documentation branch and not `main`.
 
-**Approval gate:** This recommendation becomes the operating rule only after explicit repository-owner approval. Until then, it is a proposal, not an enforced policy.
+**Policy approval:** The repository owner approved `development` as the sole shared integration base and approved the associated PR/review/integration rules on 2026-12-17. This is policy approval only; it does not itself configure GitHub enforcement or authorize any implementation, branch/ref mutation, PR creation, or merge.
 
 ## 4. Branch lifecycle
 
@@ -186,7 +186,7 @@ No gate may be bypassed by relabeling, moving files, splitting commits, changing
 
 | Item | Disposition |
 |---|---|
-| `development` as integration base | RECOMMENDED; owner approval pending |
+| `development` as integration base | APPROVED BY REPOSITORY OWNER; GitHub enforcement not verified |
 | Ten feature refs | RESERVED at common base; no independent implementation proven |
 | Documentation branch | Dedicated documentation authoring line; no feature-base role |
 | PR inventory | Empty at audit time |
@@ -196,12 +196,14 @@ No gate may be bypassed by relabeling, moving files, splitting commits, changing
 | Package mapping | Not authorized by branch governance |
 | Implementation readiness | Still governed by PH-01 dependency and acceptance gates |
 
-## 11. Approval record required
+## 11. Owner approval record and enforcement status
 
-Before this proposal becomes approved policy, the repository owner must explicitly approve:
+The repository owner explicitly approved this policy on 2026-12-17, covering:
 1. `development` as the sole shared integration base for current-release workstreams;
 2. feature PRs targeting `development` and release integration targeting `main`;
 3. documentation PRs targeting `development` while keeping the documentation authoring branch separate;
 4. the review, merge, protection, and no-force-push rules in this document.
 
-Until that approval and the actual GitHub enforcement readback are recorded, this document remains PROPOSED and must not be represented as active protection.
+This record captures approval of the policy text only. It does not assert that GitHub controls are active. Enforcement remains **NOT VERIFIED / NOT ENFORCED** until an authorized administrator configures the required rulesets/branch protection and an independent readback confirms the effective settings, bypass permissions, and exact required checks. The historical repository snapshot in section 2 is not a substitute for that readback.
+
+Policy approval does not authorize implementation, branch creation/deletion/renaming, ref movement, rebasing, force-push, pull-request creation, or merging. Those actions require their own explicit authorization.
