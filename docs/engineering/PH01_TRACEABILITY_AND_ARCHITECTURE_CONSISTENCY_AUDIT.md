@@ -182,7 +182,7 @@ The PH-00 inventory record was refreshed to reference the inspected documentatio
 
 These values are a historical snapshot attached to that exact commit, not a claim that the branch has not advanced since. Branch heads and comparison counts must be refreshed before any integration decision.
 
-The inventory still shows no production `src/` tree, test suite, `pyproject.toml`, `uv.lock`, or Engineering/Validation CI workflow. PH-00 remains BLOCKED for reproducible implementation baseline and target-environment evidence.
+The inventory still shows no production `src/` tree, application test suite, `pyproject.toml`, `uv.lock`, or Engineering/Validation CI workflow. Their absence is recorded as the current greenfield baseline; it does not block PH-00. Reproducible build, test and package evidence belongs to PH-02, while supported Windows/MT5 target qualification belongs to PH-06 and the applicable runtime/release gates. The initial threat-model and target-evidence-plan traceability items remain OPEN under the PH-00/PH-01 registers.
 
 ## 5. Remaining unresolved items
 
