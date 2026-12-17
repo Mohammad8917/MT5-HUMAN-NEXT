@@ -275,22 +275,53 @@ No source code, tests, CI jobs, branch protection, branches, PRs, or merge state
 ## 8. Supplemental contract-by-contract semantic completeness and live governance re-audit — 2026-12-17
 
 **Audit status:** READ-ONLY semantic review recorded; contract approval remains OPEN; implementation authorization remains NOT GRANTED.  
-**Exact reviewed branch HEAD before the prior audit-record update:** `89aeabdbae20a50f1b310589e911dc075f5a73d5`. **Current correction baseline:** `ff2e0a29ce949f357dd090b3ebb5c001e1c12ac8`.
+**Historical original semantic-review snapshot:** `89aeabdbae20a50f1b310589e911dc075f5a73d5` (retained for provenance; superseded for current quantitative claims by the fresh review below). **Current correction baseline:** `61c2f7dcd1b8ef9a2db1827123dbae143639bd0c`.
 
 ### 8.1 Evidence and scope
 
-The review re-fetched the live branch files from the exact ref above:
+The review re-fetched the current documentation-branch files at the exact pre-update branch HEAD `61c2f7dcd1b8ef9a2db1827123dbae143639bd0c`. Exact blob identities:
 
-- `docs/architecture/CROSS_WORKSTREAM_CONTRACTS_AND_DEPENDENCY_DESIGN_2026.md` — blob `ca216cbe3b31fcfb1dc8fea7d0e3d1a19ff860c2`
-- `docs/architecture/DEPENDENCY_EDGE_AUTHORIZATION_MATRIX_PH01.md` — blob `2e402c6adfd1160298df830912df935b9273e41d`
-- `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md` — blob `8b1ff960ed62c01ea3f6f2f64e322581651ec29e`
-- `docs/architecture/DEPENDENCY_CYCLE_AUDIT_AND_INTEGRATION_SEQUENCE_PH01.md` — blob `d1c890232c4aea3c3ce3c6c47bdfc9b818b11dfc`
-- `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md` — blob `37bb847706ce38f02f26a009c80ffa8fc98cdda8`
-- `docs/engineering/DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` — blob `708a780d631d7c2d45e688111dbafc473b3e7f52`
-- `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` — blob `935e11c62edb355be36a188f065c94535b480cf5`
-- `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md` — blob `a31bf10eba98ec60fe43d13087c70f65bcb178fe`
+- `docs/architecture/CROSS_WORKSTREAM_CONTRACTS_AND_DEPENDENCY_DESIGN_2026.md` — `836cbfccda2bde5350043c0ff22bb46803bfec54`
+- `docs/architecture/DEPENDENCY_EDGE_AUTHORIZATION_MATRIX_PH01.md` — `f2abbd6131baa36b15d1f1ab644f10a15b392d2b`
+- `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md` — `8b1ff960ed62c01ea3f6f2f64e322581651ec29e`
+- `docs/architecture/DEPENDENCY_CYCLE_AUDIT_AND_INTEGRATION_SEQUENCE_PH01.md` — `4c478341ccbdbccf8038c38e81b9280664c72b95`
+- `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md` — `a0027837afe6123490d25740a57ca416a94c1eb4`
+- `docs/engineering/DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` — `5b5f144be5c1b33df23f28306b0260d79e2e5d2c`
+- `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` — `935e11c62edb355be36a188f065c94535b480cf5`
+- `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md` — `31ccdac95988b069aa4f5ede42d793a8810b1a05`
 
-The contract catalogue contains 21 CT headings. The current traceability audit records 21 CAP IDs/rows, 21 CT IDs, and 16 DEP records. These are identifier/structure observations only; they do not prove semantic completeness or executable conformance.
+The contract catalogue contains exactly 21 CT headings. The current traceability audit records 21 CAP identifiers/rows, 21 CT identifiers and 16 DEP records. These are identifier/structure observations only; they do not prove semantic completeness or executable conformance.
+
+### 8.1.1 Quantitative field-presence audit of all 21 CT entries — 2026-12-17
+
+A fresh field-by-field scan was performed against the 21 individual CT blocks in the exact contract-catalogue blob above. The counts below are literal structural/keyword-presence checks, not a quality score, acceptance verdict, or proof that a mentioned concept is fully specified.
+
+| Dimension | Explicit presence across 21 CT entries | Interpretation |
+|---|---:|---|
+| Explicit Inputs field | 10/21 | Ten entries have a separately labelled Inputs field; this does not establish a typed input schema. |
+| Explicit Outputs field | 0/21 | No entry has a separately labelled Outputs field. |
+| Minimum information | 21/21 | All entries describe minimum information, but field types, constraints and nullability are not defined by this label. |
+| Preconditions field | 3/21 | Preconditions are separately labelled in only three entries. |
+| Invariants field | 21/21 | All entries state invariants at design-outline level. |
+| Failure outcomes field | 21/21 | All entries name failure themes; this is not a stable error taxonomy. |
+| State/lifecycle field | 19/21 | Two entries do not have a separately labelled state/lifecycle field. |
+| Required tests field | 21/21 | All entries name test themes; no executed test evidence is implied. |
+| Explicit timeout mention | 6/21 | Timeout is mentioned in selected contracts only; no common deadline/result protocol is established. |
+| Explicit cancellation mention | 4/21 | Cancellation is mentioned in selected contracts only; propagation and race semantics remain unresolved. |
+| Retry/idempotency mention | 2/21 | Mentions occur as an open obligation/test theme; no complete operation-specific retry/idempotency semantics are defined. |
+| Version/versioning mention | 7/21 | Version-related wording exists; no common public API compatibility/deprecation policy is established. |
+| Serialization mention | 2/21 | Serialization appears as a test theme; no canonical representation/schema is selected. |
+| Concurrency/isolation mention | 2/21 | Concurrency appears as a test theme; no supported topology or isolation/conflict policy is selected. |
+
+The exact CT identifiers with separately labelled Inputs fields are: CT-CHART-001, CT-INTEL-001, CT-INTEL-002, CT-INTEL-003, CT-INTEL-004, CT-TOOLS-002, CT-TOOLS-003, CT-ANALYTICS-001, CT-INT-001 and CT-INT-003.
+
+The exact CT identifiers with separately labelled Preconditions fields are: CT-WIN-001, CT-WIN-002 and CT-VIS-001.
+
+The exact CT identifiers with separately labelled State/lifecycle fields are all entries except CT-ENG-001 and CT-VAL-001.
+
+**Schema/error-policy result:** 0/21 contracts are demonstrated by this scan to have a complete typed input/output schema; 0/21 define a stable, typed error-code taxonomy; and 0/21 establish a complete public API compatibility/deprecation policy. The phrase "typed proposal" or a version/provenance reference is not itself a schema or compatibility contract.
+
+**Interpretation:** the catalogue has consistent design-outline coverage for minimum information, invariants, failure themes and required test themes. Its weaker field-presence areas and missing executable schema/error policy are concrete blockers to calling the contracts implementation-ready. Each contract owner must resolve applicable dimensions or record a reasoned, approved NOT APPLICABLE decision; no missing field may be silently inferred as unnecessary.
 
 ### 8.2 Cross-contract completeness verdict
 
@@ -366,19 +397,43 @@ The current-phase prohibition remains absolute: no order placement, modification
 
 ### 8.6 Live repository/governance refresh and stale inventory warning
 
-Immediately before this audit-record update, GitHub returned:
+Immediately before this audit-record update, GitHub returned the following exact live state:
 
-- Documentation branch HEAD at the prior audit snapshot: `ff2e0a29ce949f357dd090b3ebb5c001e1c12ac8`.
-- Current live branch inventory before this correction: 16 refs; 10 feature refs point exactly to development; 3 docs refs and 1 archive ref remain separate.
-- Current live comparison before this correction: 96 ahead / 0 behind development; 114 ahead / 0 behind main.
-- Open PRs: 0. All 16 listed refs returned `protected=false`.
-- Ten `feature/*` refs all point to the development HEAD; no independent feature-branch commit history is demonstrated.
-- Actions workflow runs: `total_count=0`.
-- The recursive tree for the earlier exact documentation HEAD was complete (`truncated=false`): 26 tree entries, 19 files and 7 directories. It contains one workflow, `.github/workflows/constitution-gate.yml`, and no `src/`, `tests/`, `pyproject.toml`, `uv.lock` or executable application entry point.
+| Ref | HEAD | Relation to development | Relation to main |
+|---|---|---:|---:|
+| main | 50dc5c8967558825b053ae87227566aec0aeb16b | Baseline | Baseline |
+| development | b540987df9456c90ce67d9980f252d338f0a8126 | Baseline | 18 ahead / 0 behind |
+| docs/engineering-constitution-2026 | 61c2f7dcd1b8ef9a2db1827123dbae143639bd0c | 101 ahead / 0 behind | 119 ahead / 0 behind |
+| docs/live-baseline-and-python-policy-20261216 | 5c83746fbc5d065b9c6350bfcebfbc72737eb59b | 93 ahead / 0 behind | 111 ahead / 0 behind |
+| docs/python-policy-reconciliation-20261216 | e3515bf86a3bd6bf4c24194bf57033f34e631111 | 4 ahead / 0 behind | 22 ahead / 0 behind |
+| archive/docs-python-policy-reconciliation-20261216 | e3515bf86a3bd6bf4c24194bf57033f34e631111 | Same HEAD as Python-policy branch | Same HEAD as Python-policy branch |
+| Ten feature/* refs | b540987df9456c90ce67d9980f252d338f0a8126 | 0 ahead / 0 behind | 18 ahead / 0 behind |
 
-The previously recorded inventory snapshots in PH-00/branch-governance/cross-workstream documents refer to earlier SHAs and earlier ahead/behind/branch counts (including the 884e691 snapshot and 75/93 comparison). They are historical snapshots, not current live values. Do not reuse those values as the present branch state. The live count at this refresh is 16 branches; the earlier 13- and 15-branch inventories are historical snapshots.
+The repository lists 16 branch refs: main, development, three documentation refs, one archive ref and ten feature/* refs. All ten feature refs point to the exact development HEAD; no independent feature commits are demonstrated. This is a ref-topology fact, not authorization to delete them.
 
-The constitution workflow is a document preflight only; it is not Engineering CI or independent Validation CI. Zero workflow runs means there is no execution evidence. Branch-list `protected=false` is a material governance warning; full administrative protection configuration remains subject to authorized readback.
+The live comparison against the active documentation branch is:
+
+- docs/live-baseline-and-python-policy-20261216: 15 ahead / 23 behind; ten shared paths differ.
+- docs/python-policy-reconciliation-20261216: 4 ahead / 101 behind; two shared paths differ.
+- archive/docs-python-policy-reconciliation-20261216: 4 ahead / 101 behind; same HEAD and same two-path comparison as its Python-policy counterpart.
+
+The Python-policy and archive refs are two branch names pointing to one exact commit, not two independent histories. The live-baseline branch remains a distinct content/history line and must not be merged wholesale.
+
+Current repository execution/governance observations:
+
+- Open PRs: 0.
+- Actions workflow runs: total_count=0.
+- Repository rulesets endpoint: empty list.
+- Branch listing: all 16 refs returned protected=false.
+- No CODEOWNERS file appears in the complete active-branch tree.
+- The active branch contains one workflow, .github/workflows/constitution-gate.yml. It is a 41-section constitution/PR-attestation preflight, not Engineering CI or independent Validation CI. No execution evidence exists.
+- A prior direct read of main branch-protection details was denied to the active integration (HTTP 403). The branch-list and ruleset results are observable; complete administrative configuration still requires authorized readback.
+
+The inspected active, live-baseline, Python-policy, development and main trees contain no production src/ tree, application test suite, pyproject.toml, uv.lock or executable application entry point. Implementation-level code quality, reproducible build, runtime behavior and executable architecture conformance therefore remain BLOCKED or NOT PROVEN.
+
+The earlier inventory snapshots in PH-00, Branch Governance and this audit refer to earlier SHAs and earlier branch counts/ahead-behind values. They are historical evidence, not current live state. In particular, the prior 13-, 15- and 16-branch snapshots must not be mixed; use the exact SHA and timestamp associated with each snapshot. This section records the pre-update state at active HEAD 61c2f7dcd1b8ef9a2db1827123dbae143639bd0c; the audit-record update itself advances the active branch and does not change main, development or any other ref.
+
+The constitution workflow is a document preflight only; it is not Engineering CI or independent Validation CI. Zero workflow runs means there is no execution evidence. Branch-list protected=false is a material governance warning; full administrative protection configuration remains subject to authorized readback.
 
 ### 8.7 Required closure sequence — no speculative schema choices
 
