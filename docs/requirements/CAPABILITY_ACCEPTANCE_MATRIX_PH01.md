@@ -103,7 +103,7 @@ The following gates apply to every capability where relevant:
 | CAP-INTEL-003 | CT-INTEL-003, CT-CHART-001, CT-CHART-002, CT-VIS-002 | Real per-timeframe captures, MTF conflict/freshness and independent evaluation |
 | CAP-INTEL-004 | CT-INTEL-004, CT-INTEL-001, CT-INTEL-002, CT-INTEL-003 | Correlation-aware confluence, conflict, alternatives and calibration evidence |
 | CAP-TOOLS-003 | CT-TOOLS-001, CT-TOOLS-002, CT-TOOLS-003, CT-INTEL-001, CT-INTEL-002, CT-INTEL-003, CT-INTEL-004, CT-CHART-001, CT-CHART-002 | Native-build overlay inventory, accepted analysis inputs, ownership, anchors and post-action verification through Interaction-owned CT-INT-003 and MT5 Tools-owned CT-TOOLS-002 reconciliation; CT-INT-003 is not an MT5 Tools dependency. |
-| CAP-ANALYTICS-001 | CT-ANALYTICS-001, CT-TOOLS-001, CT-VIS-002 | Verified Volume/VWAP availability, source semantics and tick/real-volume distinction |
+| CAP-ANALYTICS-001 | CT-ANALYTICS-001, CT-TOOLS-001, CT-VIS-002 (visual evidence observation only; not an MT5 Tools dependency) | Verified Volume/VWAP availability, source semantics and tick/real-volume distinction |
 
 The contract IDs above are the intended traceability links. If a contract does not cover a required semantic, the gap must be resolved by a reviewed contract change before implementation relies on it.
 **Dependency-direction clarification:** MT5 Tools MUST NOT import or depend on Interaction-owned `CT-INT-003`. For `CAP-DRAW-001`, `CAP-IND-001`, and `CAP-TOOLS-003`, MT5 Interaction owns execution and post-action verification; MT5 Tools receives only its managed-object reconciliation result through MT5 Tools-owned `CT-TOOLS-002`. `CT-INT-003` may appear in end-to-end validation evidence, but not as a compile-time dependency of MT5 Tools.
