@@ -200,4 +200,4 @@ Do not turn these unknowns into assumptions. Record evidence, alternatives, trad
 
 After requirements traceability and architecture review, create a machine-readable dependency policy (for example, an import-boundary configuration) and architecture tests that enforce the approved graph. The configuration must be derived from the approved target package tree; do not invent package paths before ownership and contracts are settled.
 
-The next design review must validate every proposed row and edge against the approved product requirements and the 40-section Engineering Constitution. No implementation, merge, or branch-protection mutation is authorized by this matrix.
+The next design review must validate every proposed row and edge against the approved product requirements and the 41-section Engineering Constitution. No implementation, merge, or branch-protection mutation is authorized by this matrix.

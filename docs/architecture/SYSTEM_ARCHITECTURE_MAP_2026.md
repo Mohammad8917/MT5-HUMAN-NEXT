@@ -191,7 +191,7 @@ Before a boundary is considered implemented, evidence must include, as applicabl
 6. Integration tests for real boundary interactions.
 7. Evidence that no private implementation import or duplicate capability owner exists.
 8. Build/package tests proving the intended package boundaries can be installed and used.
-9. Review against the governing 40-section Engineering Constitution.
+9. Review against the governing 41-section Engineering Constitution.
 
 A green unit-test suite alone does not establish architectural conformance.
 

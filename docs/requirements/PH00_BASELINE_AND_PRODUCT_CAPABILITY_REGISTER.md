@@ -217,7 +217,7 @@ Therefore, implementation-level code quality, test quality, package build, runti
 - Rulesets endpoint returned an empty list.
 - Branch listing reported `protected=false` for all listed refs. A direct read of `main` branch protection returned HTTP 403 (integration permission denied); full administrative protection state is therefore BLOCKED, not conclusively absent.
 - No `CODEOWNERS` file appears anywhere in the complete documentation-branch recursive tree.
-- The constitution workflow blob is identical on `development` and the documentation branch; it is absent from the observed `main` tree. It checks the 40-section document structure and exact PR acknowledgement only; it is not Engineering CI or Validation CI.
+- At the historical inventory snapshot recorded above, the constitution workflow blob was identical on `development` and the documentation branch and absent from the observed `main` tree. At that snapshot it checked a 40-section document structure and exact PR acknowledgement; this is a historical observation and does not describe the current 41-section gate. The workflow is not Engineering CI or Validation CI.
 
 ### PH-00 inventory status
 

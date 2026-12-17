@@ -42,7 +42,7 @@ Observed behavior:
 - Runner: `ubuntu-latest`; timeout: five minutes.
 - Checkout action is pinned to a full commit SHA.
 - Checkout uses the pull request head SHA and disables persisted credentials.
-- The script checks that the constitution file exists and has sequential numbered sections 1–40.
+- The script checks that the constitution file exists, has exactly sequential numbered sections 1–41, and retains the canonical Level 4 section-41 heading.
 - The script requires the exact checked acknowledgement in the PR body.
 - The workflow explicitly states that a checkbox is a human attestation and cannot prove that the document was actually read.
 

@@ -243,7 +243,7 @@ The file-path ownership map must be reviewed against the approved workstream/sem
 ## 9. Current repository evidence and activation blockers
 
 At the time of this design review:
-- The constitution workflow exists on the documentation branch and checks the exact PR revision for sequential sections 1–40 plus the required acknowledgement.
+- The constitution workflow exists on the documentation branch and checks the exact PR revision for sequential sections 1–41, preserves the canonical Level 4 section-41 heading, and requires the exact acknowledgement.
 - That workflow proves document structure and presence of an attestation only; it does not prove that a person read the document or that code quality/safety gates pass.
 - The workflow is present on the observed `development` ref and documentation branch, but absent from `main`. A PR targeting `development` is eligible to run it; a PR targeting `main` cannot be assumed to run it until approved integration. No run has yet been observed.
 - No GitHub Actions workflow runs were returned by the repository query.
@@ -304,7 +304,7 @@ Each decision requires options, evidence, trade-offs, an accountable owner, acce
 ## 12. Acceptance of this design
 
 This document is accepted as an implementation design only when:
-- its responsibilities are reconciled with the 40-section Engineering Constitution and PH-01 ownership/contract decisions;
+- its responsibilities are reconciled with the 41-section Engineering Constitution and PH-01 ownership/contract decisions;
 - every job maps to a real requirement and produces meaningful evidence;
 - Engineering and Validation responsibilities remain separate;
 - all trust boundaries and runner permissions are reviewed;

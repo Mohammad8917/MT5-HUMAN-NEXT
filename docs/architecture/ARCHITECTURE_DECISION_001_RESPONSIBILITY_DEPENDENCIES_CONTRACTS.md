@@ -4,7 +4,7 @@
 **Decision date:** 2026-12-16  
 **Repository:** `Mohammad8917/MT5-HUMAN-NEXT`  
 **Decision branch:** `docs/engineering-constitution-2026`  
-**Related governing document:** `docs/ENGINEERING_CONSTITUTION_2026.md` (version 0.6.0; 40 sections)
+**Related governing document:** `docs/ENGINEERING_CONSTITUTION_2026.md` (version 0.6.2; 41 sections; controlled baseline candidate pending explicit project-owner approval)
 
 ## 1. Decision
 
@@ -107,4 +107,4 @@ This decision does not define the final ownership map for the ten feature branch
 
 ## 10. Governance
 
-This decision supplements and does not override `docs/ENGINEERING_CONSTITUTION_2026.md`. In case of conflict, stop the affected work and resolve the conflict through the constitution's approved change-control process. The governing 40-section preflight remains mandatory.
+This decision supplements and does not override `docs/ENGINEERING_CONSTITUTION_2026.md`. In case of conflict, stop the affected work and resolve the conflict through the constitution's approved change-control process. The governing 41-section preflight remains mandatory.
