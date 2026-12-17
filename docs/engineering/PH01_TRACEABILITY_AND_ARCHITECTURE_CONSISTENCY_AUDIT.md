@@ -270,3 +270,136 @@ No source code, tests, CI jobs, branch protection, branches, PRs, or merge state
 **Level 4 product acceptance:** NOT GRANTED.  
 **Implementation authorization:** NOT GRANTED.
 
+
+
+## 8. Supplemental contract-by-contract semantic completeness and live governance re-audit — 2026-12-17
+
+**Audit status:** READ-ONLY semantic review recorded; contract approval remains OPEN; implementation authorization remains NOT GRANTED.  
+**Exact reviewed branch HEAD before this audit-record update:** `89aeabdbae20a50f1b310589e911dc075f5a73d5`.
+
+### 8.1 Evidence and scope
+
+The review re-fetched the live branch files from the exact ref above:
+
+- `docs/architecture/CROSS_WORKSTREAM_CONTRACTS_AND_DEPENDENCY_DESIGN_2026.md` — blob `ca216cbe3b31fcfb1dc8fea7d0e3d1a19ff860c2`
+- `docs/architecture/DEPENDENCY_EDGE_AUTHORIZATION_MATRIX_PH01.md` — blob `2e402c6adfd1160298df830912df935b9273e41d`
+- `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md` — blob `8b1ff960ed62c01ea3f6f2f64e322581651ec29e`
+- `docs/architecture/DEPENDENCY_CYCLE_AUDIT_AND_INTEGRATION_SEQUENCE_PH01.md` — blob `d1c890232c4aea3c3ce3c6c47bdfc9b818b11dfc`
+- `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md` — blob `37bb847706ce38f02f26a009c80ffa8fc98cdda8`
+- `docs/engineering/DATA_STORAGE_AND_EVIDENCE_LIFECYCLE_AUDIT_PH01.md` — blob `708a780d631d7c2d45e688111dbafc473b3e7f52`
+- `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` — blob `935e11c62edb355be36a188f065c94535b480cf5`
+- `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md` — blob `a31bf10eba98ec60fe43d13087c70f65bcb178fe`
+
+The contract catalogue contains 21 CT headings. The current traceability audit records 21 CAP IDs/rows, 21 CT IDs, and 16 DEP records. These are identifier/structure observations only; they do not prove semantic completeness or executable conformance.
+
+### 8.2 Cross-contract completeness verdict
+
+The contract catalogue consistently provides a semantic owner, consumer intent, minimum-information description, invariants, failure themes, lifecycle ownership and test themes. That is a useful design skeleton, not a complete public interface.
+
+The following are global blockers across the 21-contract set:
+
+1. No approved per-contract typed input/output schema, immutable representation, serialization format, field constraints, units, nullability, identity format or schema evolution rule.
+2. No single approved error taxonomy with stable error codes, retryability, terminal/non-terminal classification, partial-result representation and unknown-outcome semantics at every boundary.
+3. No consistent per-contract deadline, timeout, cancellation propagation, ordering and concurrency contract. Mentioning timeout/cancellation in selected entries does not establish a system-wide protocol.
+4. No complete idempotency/reconciliation policy for operations that can be retried after timeout, process interruption or lost acknowledgement. Sensitive UI actions must never be replayed merely because an acknowledgement is missing.
+5. No complete compatibility/deprecation policy tying producer and consumer versions to supported schema versions and migration windows.
+6. No approved trust model for every evidence reference, approval identity, capability token, ownership marker and cross-process boundary.
+7. No package/import/runtime graph exists in this branch to prove the documented dependency rules are enforced.
+
+### 8.3 Contract-by-contract unresolved semantic obligations
+
+The table below identifies the next decision/evidence required. It does not prescribe arbitrary types or implementation defaults.
+
+| Contract | Unresolved high-risk obligation before approval |
+|---|---|
+| CT-WIN-001 | Define process/window identity generation, verification lifetime, stale-handle invalidation, PID/HWND reuse handling and atomic revalidation semantics. Timeout, cancellation and concurrent identity-observation behavior are not explicit. |
+| CT-WIN-002 | Define exact frame ownership/transfer, byte and dimension bounds, immutable buffer contract, capture generation, queue/backpressure policy and source-change atomicity. Timeout/cancellation are named but their terminal outcomes and cleanup guarantees are not specified. |
+| CT-WIN-003 | Approve the exact bounded primitive catalogue, coordinate units/origin/rounding, capability lifetime, focus-loss invalidation and failure/unknown-result semantics. The contract must remain free of Interaction approval policy. |
+| CT-VIS-001 | Define token/region schema, confidence semantics and calibration evidence, OCR engine/version compatibility, supported-language disposition, cancellation and deterministic malformed-output handling. |
+| CT-VIS-002 | Define observation identity, source-frame binding, freshness/expiry rules, immutable serialization, provenance verification and behavior when source evidence is deleted, unavailable or superseded. |
+| CT-CHART-001 | Define chart identity and generation semantics, evidence precedence/conflict representation, multi-chart disambiguation and the conditions under which symbol/timeframe remain unknown. |
+| CT-CHART-002 | Define transform representation, coordinate units, anchor sufficiency/error bounds, generation invalidation and atomic revalidation immediately before a dependent action; address the validation-to-action race. |
+| CT-INTEL-001 | Define versioned descriptive-result schema, per-claim confidence/abstention semantics, evaluation thresholds, reproducibility metadata and explicit prohibition of recommendation/order-intent fields. |
+| CT-INTEL-002 | Approve the versioned rulebook and exact event/zone semantics, candle/time boundary rules, confirmation versus provisional states, anchor precision, invalidation/expiry and no-look-ahead test oracle. |
+| CT-INTEL-003 | Define allowed timeframe-role configuration, per-timeframe capture identity, maximum evidence skew, symbol/layout comparability, ordering and behavior when a timeframe changes during synthesis. |
+| CT-INTEL-004 | Define correlation-group identity and evidence deduplication semantics, approved calibration method, alternative-claim representation and abstention behavior when dependence is unknown. |
+| CT-TOOLS-001 | Define catalog record identity, target terminal/build/locale compatibility, verification expiry and invalidation after terminal update; distinguish observed availability from verified parameter/operation support. |
+| CT-TOOLS-002 | Define stable managed-object identity and proof of system ownership, proposal/result operation boundaries, reconciliation after unknown UI outcomes, and protection against duplicate or destructive retry. |
+| CT-TOOLS-003 | Define the exact overlay proposal/lifecycle schema, timeframe-specific style/visibility rules, anchor freshness, invalidation/expiry, object reconciliation and postcondition linkage. No visual style or tool availability may be assumed without target-build evidence. |
+| CT-ANALYTICS-001 | Define evidence schema for native/custom status, volume-source type, formula/parameter provenance, session semantics, build/locale validity and freshness; require negative tests against fabricated volume-at-price or tick/real-volume conflation. |
+| CT-INT-001 | Define approval principal/assurance, exact action-target-state binding, one-time consumption, nonce/replay protection, expiry, revocation and atomic approval-to-execution handoff. Revocation and race semantics remain a security blocker. |
+| CT-INT-002 | Approve the exact action allowlist and primitive argument constraints; define deadline/cancellation race behavior, execution acknowledgement, unknown outcome and prohibition of automatic replay. |
+| CT-INT-003 | Define action correlation identity, pre/post evidence ordering and freshness bounds, explicit postcondition schema, confidence threshold, terminal-state persistence and stop behavior after unknown verification. |
+| CT-DATA-001 | Complete the domain-owned repository-port register, per-operation transaction/atomicity rules, uniqueness and idempotency keys, isolation/concurrency model, error taxonomy, migration compatibility, evidence-byte lifecycle, deletion, privacy, encryption and recovery objectives. The separate Data Storage audit records these as OPEN/BLOCKED. |
+| CT-ENG-001 | Define dependency readiness semantics, startup ordering, partial-start rollback, cancellation/shutdown ordering, resource ownership proofs, health-loss behavior and repeated-start/stop guarantees without creating a service locator or taking over domain policy. |
+| CT-VAL-001 | Define independent reviewer/evidence authority, immutable artifact identity, reproducible environment manifest, test-to-CAP/CT trace, failure/blocked decision rules and protection against self-certification or stale-SHA evidence. |
+
+**Result:** 21/21 contracts have a design entry; 0/21 are demonstrated here as fully approved, typed, versioned, implementation-ready public contracts. This is a maturity assessment, not a claim that every contract needs identical fields: each contract must resolve only the obligations relevant to its boundary, with explicit rationale for exclusions.
+
+### 8.4 Cross-document dependency-direction discrepancies requiring correction
+
+**CD-01 — CT-WIN-002 consumer omission.** CT-INT-003 explicitly requires a fresh CT-WIN-002 frame for post-action verification, and DEP-011 includes CT-WIN-002 on the MT5 Interaction → Windows Platform edge. However, the CT-WIN-002 consumer list names Vision and approved diagnostics/evidence persistence, but omits MT5 Interaction. Resolve the published consumer list and edge together; do not silently infer a consumer.
+
+**CD-02 — CT-WIN-001 on DEP-001.** DEP-001 lists CT-WIN-001 and CT-WIN-002 on the Vision → Windows Platform dependency. CT-WIN-001's consumer list does not name Vision, while CT-WIN-002 carries a source-window identity reference and requires CT-WIN-001 validity as a precondition. Decide whether Vision directly consumes CT-WIN-001 or whether it receives identity only as part of CT-WIN-002. The dependency register must represent the actual public dependency, not merely a transitive precondition.
+
+**CD-03 — CT-TOOLS-002 request/reconciliation semantics.** The contract correctly keeps Interaction as execution/authorization owner and MT5 Tools as managed-object semantic owner. However, CT-TOOLS-002 describes both proposal consumption and return of observed reconciliation outcomes. Before implementation, define the direction of each operation, which side owns each payload, and how unknown outcomes are reconciled without a callback, reverse import or direct dependency on CT-INT-003.
+
+**CD-04 — CT-DATA-001 repository-port inventory.** DEP-013 authorizes the Storage adapter to implement domain-owned repository ports, but no complete record-family-to-port inventory, operation set or per-port conformance contract is yet approved. The generic CT-DATA-001 entry is not sufficient to authorize arbitrary CRUD access or cross-domain transactions.
+
+**CD-05 — DEP-015 evidence boundary.** DEP-015 lists 21 CAPs and the relevant contract-validation role, but this is an authorization/design entry, not proof that independent contract tests exist or execute. Keep test-only status and do not infer CI coverage.
+
+### 8.5 Cycle and prohibited-path assessment
+
+The documented consumer-to-provider graph and CYC-001 through CYC-009 threat register express the intended acyclic direction. In particular:
+
+- Vision publishes observations and does not consume Intelligence.
+- Intelligence consumes Vision/Chart context and does not consume MT5 Tools catalog internals.
+- MT5 Tools consumes Intelligence and Chart proposals/context; it does not own UI authorization or execution.
+- MT5 Interaction owns approval, execution sequencing and post-action verification.
+- Windows Platform exposes bounded OS capabilities and does not consume Interaction policy.
+- Domain semantic owners own their repository ports; Data Storage implements adapters.
+- Engineering is the outer composition boundary; Validation remains test-only.
+
+The graph is **design-level acyclic only**. Since the live tree contains no production source tree, no test suite and no approved package/import map, import cycles, callback cycles, hidden event channels and runtime reach-through are **NOT PROVEN absent**. No architecture-conformance PASS is granted.
+
+The current-phase prohibition remains absolute: no order placement, modification, closure or account-changing operation; no policy bypass; no automatic execution. No MT5 Python API or MQL5 bridge is authorized. Human approval remains action-bound and mandatory for sensitive permitted UI actions.
+
+### 8.6 Live repository/governance refresh and stale inventory warning
+
+Immediately before this audit-record update, GitHub returned:
+
+- Documentation branch HEAD: `89aeabdbae20a50f1b310589e911dc075f5a73d5`.
+- Comparison with `development`: 95 ahead, 0 behind; development SHA `b540987df9456c90ce67d9980f252d338f0a8126`.
+- Comparison with `main`: 113 ahead, 0 behind; main SHA `50dc5c8967558825b053ae87227566aec0aeb16b`.
+- Open PRs: 0.
+- Repository branch listing: 15 refs; all listed refs returned `protected=false`.
+- Ten `feature/*` refs all point to the development HEAD; no independent feature-branch commit history is demonstrated.
+- Actions workflow runs: `total_count=0`.
+- The recursive tree for the exact documentation HEAD was complete (`truncated=false)): 26 tree entries, 19 files and 7 directories. It contains one workflow, `.github/workflows/constitution-gate.yml`, and no `src/`, `tests/`, `pyproject.toml`, `uv.lock` or executable application entry point.
+
+The previously recorded inventory snapshots in PH-00/branch-governance/cross-workstream documents refer to earlier SHAs and earlier ahead/behind/branch counts (including the 884e691 snapshot and 75/93 comparison). They are historical snapshots, not current live values. Do not reuse those values as the present branch state. The live count is 15 branches, not the earlier 13-branch inventory.
+
+The constitution workflow is a document preflight only; it is not Engineering CI or independent Validation CI. Zero workflow runs means there is no execution evidence. Branch-list `protected=false` is a material governance warning; full administrative protection configuration remains subject to authorized readback.
+
+### 8.7 Required closure sequence — no speculative schema choices
+
+1. Resolve CD-01 and CD-02 jointly in the contract catalogue and DEP matrix.
+2. Specify CT-TOOLS-002 request/reconciliation operation direction without transferring execution authority from Interaction.
+3. Complete per-contract schema, version, error, deadline/cancellation, concurrency, retry/idempotency and security decisions only where applicable; record justified exclusions.
+4. Complete the domain repository-port inventory and storage transaction/concurrency/privacy/recovery decisions.
+5. Re-run the 21-CAP ↔ 21-CT ↔ 16-DEP ↔ ownership crosswalk from one exact commit and report both positive and negative edge checks.
+6. Approve package mapping before creating import-boundary rules; then prove allowed and forbidden edges with executable architecture tests.
+7. Reconcile stale inventory snapshots with a dated live snapshot, without rewriting historical evidence.
+8. Keep target Windows/MT5 verification, independent Validation, Engineering CI and repository protection BLOCKED until their real evidence exists.
+
+**Supplemental verdict:**
+- Identifier/structural coverage: PASS only for the recorded counts and exact reviewed refs.
+- Semantic completeness of 21 contracts: OPEN / NOT APPROVED.
+- CD-01 through CD-04: OPEN; dependency authorization must not be interpreted as implementation approval.
+- Design-level cycle review: documented acyclic intent; runtime/import acyclicity NOT PROVEN.
+- Executable architecture conformance: NOT PROVEN.
+- Target MT5 build and UI behavior: NOT PROVEN.
+- Engineering CI / Validation CI: NOT PROVEN; no workflow runs.
+- Repository governance enforcement: NOT ENFORCED by the available evidence.
+- Implementation authorization: NOT GRANTED.
+- Merge, PR creation, main/development mutation and branch deletion: NOT PERFORMED.
