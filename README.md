@@ -158,4 +158,4 @@ Work must follow the repository's approved branch and pull-request process.
 
 ## Current release statement
 
-**There is no production-ready MT5-HUMAN-NEXT application in this repository yet.** This README describes the approved target and current documented plan, not a claim of implemented functionality.
+**There is no production-ready MT5-HUMAN-NEXT application in this repository yet.** This README describes the proposed target and current documented plan, not a claim of implemented functionality.
