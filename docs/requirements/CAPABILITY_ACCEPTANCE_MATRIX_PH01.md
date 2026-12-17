@@ -83,6 +83,22 @@ The following gates apply to every capability where relevant:
 
 ## 3. Capability-to-contract traceability
 
+### 3.1 Crosswalk to the constitution's core CAP register
+
+The following table links the five specialized Level 4 CAPs to the supporting foundational capabilities in Section 24.2 of `ENGINEERING_CONSTITUTION_2026.md`. These are traceability relationships, not one-to-one equivalences: the specialized CAP remains independently mandatory and its detailed acceptance assertions are not satisfied merely by passing a foundational CAP. A core CAP may support more than one specialized CAP.
+
+| Specialized Level 4 CAP | Related foundational CAPs | Traceability rationale |
+|---|---|---|
+| CAP-INTEL-002 | CAP-08, CAP-09, CAP-10, CAP-11, CAP-20, CAP-21 | Visual quality/OCR provenance, chart identity/region, descriptive analysis and confidence support market-structure and zone interpretation. |
+| CAP-INTEL-003 | CAP-10, CAP-11, CAP-20, CAP-21 | Chart identity/viewport and evidence-based descriptive analysis/confidence support independent timeframe analysis and synthesis. |
+| CAP-INTEL-004 | CAP-20, CAP-21 | Evidence-grounded descriptive reporting and component-level confidence support confluence, conflict and abstention. |
+| CAP-TOOLS-003 | CAP-11, CAP-12, CAP-17, CAP-18, CAP-19, CAP-26, CAP-27, CAP-28 | Chart region/coordinates, native drawing, ownership/style, lifecycle/recovery and safe presentation support managed overlays. |
+| CAP-ANALYTICS-001 | CAP-08, CAP-09, CAP-17, CAP-20, CAP-21 | Visual quality/provenance, verified native-tool availability, descriptive reporting and confidence support safe volume/auction-context disposition. |
+
+The foundational CAP links are supporting prerequisites only. They do not prove that the specialized market-structure, MTF, confluence, advanced-overlay or volume/auction semantics have been implemented or accepted. Specialized CAP acceptance still requires every assertion and evidence artifact in this matrix and the Level 4 specification.
+
+### 3.2 Capability-to-contract traceability
+
 | Capability | Primary contract IDs | Required independent validation |
 |---|---|---|
 | CAP-OBS-001 | CT-WIN-001, CT-ENG-001 | Identity adapter conformance; wrong-target and restart tests |
