@@ -1,8 +1,8 @@
 # MT5-HUMAN-NEXT — Data Storage and Evidence Lifecycle Audit (PH-01)
 
 **Status:** DOCUMENT AUDIT — FINDINGS RECORDED / POLICY AND IMPLEMENTATION BLOCKED  
-**Date:** 2026-12-16  
-**Branch:** `docs/engineering-constitution-2026`  
+**Date:** 2026-12-17  
+**Branch:** `docs/live-baseline-and-python-policy-20261216`  
 **Scope:** Semantic repository ownership, persistence boundaries, evidence lifecycle, transaction and failure semantics, concurrency, integrity, migration, privacy, deletion, backup and recovery.  
 **Authority:** This audit does not authorize implementation, select a database, approve a data-retention policy, or close ADR-PH01-012.
 
@@ -34,7 +34,7 @@ However, the current CT-DATA-001 is still a high-level boundary summary. The exa
 - `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md` — CAP-DATA-001 and CAP-OPS-001.
 - `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md` — CAP-DATA-001 acceptance assertions and required evidence.
 
-The reviewed branch head was `3380af5eddcf2de081b0de562ced04a349230e59`. The relevant document blob identities are recorded by Git history; this audit is a new documentation artifact and does not claim runtime verification.
+The reviewed documentation-branch HEAD was `0194f0ae47e4a25b817c36b2d1d6edcd76568304`. Exact source blob identities are recorded in Section 5A. This remains a document-level review and does not claim runtime verification.
 
 ## 3. Confirmed ownership and dependency rules
 
@@ -261,6 +261,40 @@ A successful backup command is not proof of recoverability. Only a verified rest
 **Required resolution:** Define a structured error taxonomy and telemetry policy that records operation identity, failure class, timing and correlation without dumping sensitive payloads. Diagnostic access and export must follow the same classification and retention controls as the underlying evidence.
 
 **Status:** OPEN.
+
+## 5A. CAP / CT / ADR traceability crosswalk (live-document review)
+
+This crosswalk was added after re-reading the source documents from the current documentation-branch HEAD. It distinguishes (a) requirements already stated by CAP/CT/ADR, (b) the additional operation-level specification still required by each DS finding, and (c) matters that cannot be resolved by documentation alone. Presence of a related phrase in a source document is not proof that the corresponding control is implemented or accepted.
+
+**Exact reviewed Git refs and source blobs**
+- Documentation branch HEAD reviewed: `0194f0ae47e4a25b817c36b2d1d6edcd76568304`.
+- CT-DATA-001 source: `docs/architecture/CROSS_WORKSTREAM_CONTRACTS_AND_DEPENDENCY_DESIGN_2026.md`, blob `8029bf3a90b238dc54a9f9ffb69e2ee137900dee`.
+- ADR-PH01-001 / ADR-PH01-012 source: `docs/architecture/PH01_ARCHITECTURE_DECISIONS_AND_OWNERSHIP_RESOLUTION.md`, blob `105c3bfcccdbbbf389e96eaa61700f7214412ee4`.
+- Domain ownership source: `docs/architecture/DOMAIN_OWNERSHIP_DEPENDENCY_MATRIX_2026.md`, blob `12c2cfacf3be79c3f6205616b8baa434f9a55f08`.
+- CAP-DATA-001 / CAP-OPS-001 acceptance source: `docs/requirements/CAPABILITY_ACCEPTANCE_MATRIX_PH01.md`, blob `7cb4e912944116fefd19303485bc1055a1765932`.
+- Product capability register source: `docs/requirements/PH00_BASELINE_AND_PRODUCT_CAPABILITY_REGISTER.md`, blob `56fe7488d883706069bd71d2173ed91b9e523626`.
+
+| Finding | Existing normative source coverage | Remaining design specification / proof | Current status |
+|---|---|---|---|
+| DS-01 Ports | ADR-PH01-001 assigns semantic ports to each domain; CT-DATA-001 requires domain-owned ports; Domain Ownership Matrix names candidate owners. | Complete persisted-record inventory; use-case justification; minimal operations; identity and uniqueness rules; expected volume/retention classification; adapter conformance mapping. Do not infer that every candidate record must persist. | OPEN — inventory and use-case evidence absent |
+| DS-02 Atomicity | CAP-DATA-001 requires per-operation atomicity/consistency and detectable/recoverable partial writes; CT requires explicit transaction scope; ADR rejects implicit cross-domain transactions. | Operation-by-operation commit unit, invariants, independently durable facts, rollback/unknown-commit outcomes and consistency-check timing. | OPEN — no approved operation matrix |
+| DS-03 Idempotency | CAP requires duplicate-ID negative tests; CT requires stable identity and visible partial failure. Neither defines retry identity semantics. | For each retryable operation: operation key, scope, same-key/same-payload and same-key/different-payload behavior, retention, unknown commit handling and reconciliation-before-retry rules. | OPEN — semantics not specified |
+| DS-04 Concurrency | CAP explicitly requires real-adapter concurrent reader/writer and isolation tests; CT lists concurrent writes. | Supported process topology, writer count, isolation/conflict policy, lock deadline/cancellation and multi-instance support or explicit rejection. | OPEN — workload/topology not approved |
+| DS-05 Evidence lifecycle | CAP requires evidence references, hash validation, missing/corrupt-reference tests; CT requires provenance and integrity. | Byte-vs-metadata lifecycle states, publication protocol, crash points, orphan reconciliation, read verification and referenced-evidence deletion behavior. | OPEN — byte lifecycle unspecified |
+| DS-06 Integrity/provenance | CAP requires read-time hash verification and detection of missing/corrupt/mismatched references; CT requires verifiable provenance. | Algorithm/version, structured-record canonicalization, source identity linkage, verification points and quarantine/stop/repair response to mismatch. Hash equality alone is not capture authenticity. | OPEN — threat model and response contract absent |
+| DS-07 Migration | CAP requires representative prior-schema migration and recovery tests; destructive migration requires approved backup/recovery; CT includes schema/version metadata. | Authoritative schema-version source, supported upgrade matrix, interruption recovery, compatibility/expand-contract rules and historical fixtures. | OPEN — supported migration policy absent |
+| DS-08 Privacy/security | CAP requires approved privacy, encryption/access, retention and deletion policies before production persistence; CT requires retention classification and approved access/retention. ADR-PH01-012 remains open. | Approved classification, purpose/minimization, key lifecycle, least privilege, redaction, retention/legal hold, deletion scope including backups/derived copies and auditable verification. | BLOCKED — product/security/privacy approval required |
+| DS-09 Backup/recovery | CAP requires backup/restore evidence, damaged-backup fault tests and clean-environment restore; CT assigns backup/restore mechanics to Data Storage. | Workload-derived RPO/RTO, backup consistency scope including evidence bytes, encryption/key recovery, retention, independent failure domain, restore drill schedule and measured transcripts. | BLOCKED — workload and recovery-risk approval required |
+| DS-10 Observability | CAP-OPS-001 and CAP-DATA-001 require actionable diagnostics without protected-data disclosure; the audit records correlation and payload-minimization concerns. | Structured telemetry allowlist, error taxonomy, correlation/operation identifiers, redaction rules, diagnostic access/export controls and leakage tests against real log output. | OPEN — telemetry contract and leakage proof absent |
+
+### Traceability interpretation and non-claims
+
+1. The source documents establish the ownership direction: domain semantic owners own their own repository ports; Data Storage owns concrete adapters and storage mechanisms; Engineering composition wires them. This is a document-level decision, not proof of implemented adapters.
+2. CAP-DATA-001 is a product acceptance contract. CT-DATA-001 is a boundary contract. DS-01 through DS-10 refine their requirements into design and evidence obligations; they do not replace, narrow or waive CAP acceptance assertions.
+3. DS-03 and DS-04 are not fully specified merely because duplicate-ID and concurrent-write tests are named. Retry semantics and supported process topology remain separate decisions.
+4. DS-05 and DS-06 are distinct: a durable byte lifecycle does not establish source authenticity, and a hash does not establish trustworthy capture identity.
+5. DS-08 and DS-09 remain blockers. No retention period, encryption/key-management design, RPO/RTO, database, blob store or backup technology is selected by this crosswalk.
+6. No DS finding is closed by this traceability update. Adapter-level, target-topology, privacy approval, recovery-drill and independent Validation evidence remain required where applicable.
 
 ## 6. Required storage conformance test groups
 
