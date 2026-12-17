@@ -135,6 +135,39 @@ Where a repository port's exact owner is not yet established, this document mark
 - **State/lifecycle:** Intelligence owns interpretation and confidence semantics; it does not own chart capture, tool execution, or persistence.
 - **Required tests:** labeled evaluation corpus, false-confidence cases, conflicting evidence, unseen layouts, low-quality observations, and prohibition of recommendation/order outputs.
 
+### CT-INTEL-002 — Level 4 market-structure events and zones
+
+- **Semantic owner:** `feature/intelligence`.
+- **Consumers:** `feature/mt5-tools`, `feature/validation`.
+- **Inputs:** validated CT-VIS-002 observations and CT-CHART-001/002 context.
+- **Minimum information:** versioned rule identity; confirmed/provisional swing references; BOS/CHoCH event state; visible liquidity reference/sweep candidates; OB/FVG zone candidates; dealing-range and Premium/Discount boundaries; timeframe; exact anchors; source evidence; confidence/uncertainty; invalidation and expiry.
+- **Invariants:** no look-ahead; wick-only and close-confirmed events remain distinct; candidate zones do not imply institutional orders; no unseen data; no trading recommendation; insufficient precision/evidence produces abstention.
+- **Failure outcomes:** ambiguous structure, unreadable axis, insufficient candles, conflicting evidence, invalid anchors, unsupported chart layout or rule-version mismatch.
+- **State/lifecycle:** Intelligence owns rule semantics and versioning; Chart Engine owns geometry; MT5 Tools consumes proposals, not raw private analysis state.
+- **Required tests:** no-look-ahead, rule boundary, false break, overlapping zones, mitigation/invalidation, precision and OOD cases.
+
+### CT-INTEL-003 — Multi-timeframe analysis synthesis
+
+- **Semantic owner:** `feature/intelligence`.
+- **Consumers:** `feature/mt5-tools`, approved presentation/diagnostics, `feature/validation`.
+- **Inputs:** independently validated CT-VIS-002 and CT-CHART-001/002 evidence for each timeframe.
+- **Minimum information:** timeframe set and roles; per-timeframe chart identity and evidence IDs; independent structural result; capture/freshness metadata; alignment/conflict/missing state; synthesis rule version and abstention reason.
+- **Invariants:** each timeframe is interpreted independently before synthesis; no universal hard-coded timeframe set; no forced agreement; stale/mismatched observations are rejected; no unseen candles or external data.
+- **Failure outcomes:** missing timeframe, symbol mismatch, stale evidence, incomparable viewport or unresolved conflict.
+- **State/lifecycle:** Intelligence owns synthesis semantics; Chart Engine owns chart/viewport validity; capture and UI switching remain in their existing owners.
+- **Required tests:** aligned, contradictory, partial, missing, stale, delayed, reordered and viewport-invalidated timeframe evidence.
+
+### CT-INTEL-004 — Evidence confluence and conflict result
+
+- **Semantic owner:** `feature/intelligence`.
+- **Consumers:** `feature/mt5-tools`, approved presentation/diagnostics, `feature/validation`.
+- **Inputs:** CT-INTEL-001/002/003 and their provenance-linked observations.
+- **Minimum information:** claim under evaluation; supporting/opposing/missing evidence; correlation groups; alternative interpretations; per-claim uncertainty; calibration status; abstention reason.
+- **Invariants:** correlated evidence is not double-counted; no naïve majority vote; no uncalibrated probability or arbitrary score; conflicts remain visible.
+- **Failure outcomes:** evidence dependency unknown, contradictory claims, missing provenance or unapproved score definition.
+- **State/lifecycle:** Intelligence owns semantic synthesis; consumers receive immutable/versioned results and cannot mutate source evidence.
+- **Required tests:** correlated indicators, contradictory timeframes, duplicate observations, alternative interpretations and no-conclusion cases.
+
 ### CT-TOOLS-001 — Native tool and indicator capability catalogue
 
 - **Semantic owner:** `feature/mt5-tools`.
@@ -156,6 +189,28 @@ Where a repository port's exact owner is not yet established, this document mark
 - **Failure outcomes:** unsupported tool, insufficient evidence, invalid anchors, stale geometry, ambiguous existing object, parameter mismatch, or ownership uncertainty.
 - **State/lifecycle:** MT5 Tools owns tool specification and managed-object lifecycle semantics; Interaction owns execution, authorization and verification. Interaction reports the relevant observed outcome through the MT5 Tools-owned CT-TOOLS-002 reconciliation boundary; MT5 Tools does not import or depend on CT-INT-003.
 - **Required tests:** unsupported proposal, parameter boundaries, duplicate detection, object identity loss, user-object protection, stale anchors, and lifecycle reconciliation.
+
+### CT-TOOLS-003 — Level 4 advanced overlay proposal and lifecycle
+
+- **Semantic owner:** `feature/mt5-tools`.
+- **Consumers:** `feature/chart-engine`, `feature/mt5-interaction`, `feature/validation`.
+- **Inputs:** CT-INTEL-001/002/003/004, CT-CHART-001/002 and CT-TOOLS-001.
+- **Minimum information:** verified native object identity; analytical purpose; source CAP/evidence; timeframe; price/time anchors; style/color/visibility; ownership identity; freshness; expected postconditions; invalidation/expiry.
+- **Invariants:** proposal is not authorization; unknown tools/anchors are rejected; geometry must be fresh; minimum sufficient overlays only; user-owned/ambiguous objects are protected; only approved UI interaction can mutate the chart.
+- **Failure outcomes:** unsupported build/tool, stale geometry, ambiguous ownership, clutter, invalid analysis evidence or unverified postcondition.
+- **State/lifecycle:** MT5 Tools owns tool meaning and managed-object identity; Chart Engine owns geometry; Interaction owns authorization/execution/verification.
+- **Required tests:** actual-build inventory, anchor accuracy, duplicate/clutter, timeframe visibility, ownership, viewport invalidation and post-action verification.
+
+### CT-ANALYTICS-001 — Verified native volume/auction tool availability
+
+- **Semantic owner:** `feature/mt5-tools`.
+- **Consumers:** `feature/validation`; displayed output is observed through existing CT-VIS-001/002 contracts.
+- **Inputs:** actual installed MT5 build, verified native catalog and visible chart/indicator evidence.
+- **Minimum information:** exact indicator/tool identity; native/custom status; source type; tick/real-volume semantics; formula/definition; parameters; session/anchor; build/locale; availability; screenshot/evidence and verification date.
+- **Invariants:** no invented volume-at-price; no tick/real-volume conflation; no assumed native availability; no custom/EX5/external/API source without explicit scope approval; Intelligence does not import catalog internals.
+- **Failure outcomes:** unavailable indicator, unknown formula, missing volume source, ambiguous session, build mismatch or unverifiable visual output.
+- **State/lifecycle:** MT5 Tools owns catalog/availability semantics; Vision owns observations of the resulting visible chart; Validation independently reviews provenance.
+- **Required tests:** real-build inventory, missing/renamed item, tick-versus-real-volume, unsupported parameters, session changes, stale output and no-fabrication negatives.
 
 ### CT-INT-001 — Authorized interaction request and approval decision
 
