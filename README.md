@@ -14,9 +14,9 @@
 
 **A safety-first, visual-only intelligence system for MetaTrader 5.**
 
-> **Project status: Architecture and engineering constitution in progress. Product implementation has not started in this repository.**
+> **Project status: Engineering Constitution v0.6.4 and Branch Governance policy are approved by the repository owner. Product implementation has not started in this repository.**
 >
-> This repository currently contains a controlled engineering-constitution candidate and implementation roadmap, pending explicit project-owner approval. A documented capability is not evidence that it has been implemented, tested, or released.
+> Owner approval adopts the governing policy documents; it does not close PH-00/PH-01 readiness items, authorize implementation, or prove executable capabilities. A documented capability is not evidence that it has been implemented, tested, or released.
 
 ## Project overview illustration
 
