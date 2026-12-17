@@ -193,7 +193,8 @@ Where a repository port's exact owner is not yet established, this document mark
 ### CT-TOOLS-003 — Level 4 advanced overlay proposal and lifecycle
 
 - **Semantic owner:** `feature/mt5-tools`.
-- **Consumers:** `feature/chart-engine`, `feature/mt5-interaction`, `feature/validation`.
+- **Consumers:** `feature/mt5-interaction`, `feature/validation`.
+- **Providers:** `feature/chart-engine` through CT-CHART-001/002; `feature/intelligence` through CT-INTEL-001/002/003/004.
 - **Inputs:** CT-INTEL-001/002/003/004, CT-CHART-001/002 and CT-TOOLS-001.
 - **Minimum information:** verified native object identity; analytical purpose; source CAP/evidence; timeframe; price/time anchors; style/color/visibility; ownership identity; freshness; expected postconditions; invalidation/expiry.
 - **Invariants:** proposal is not authorization; unknown tools/anchors are rejected; geometry must be fresh; minimum sufficient overlays only; user-owned/ambiguous objects are protected; only approved UI interaction can mutate the chart.
